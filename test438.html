@@ -277,7 +277,7 @@ const endings = {
   ],
   deadPlatform: [
     '경성역의 총구',
-    '거사 당일, 사토 신이치와 후쿠다 앞에서 밀정이라는 정체가 완전히 탄로 났다. 승강장 한가운데서 후쿠다의 총성이 울렸고, 나는 뉴욕행 기차를 눈앞에 둔 채 쓰러졌다.'
+    '거사 당일, 사토 신이치와 후쿠다 앞에서 밀정이라는 정체가 완전히 탄로 났다. 승강장 한가운데서 후쿠다의 총성이 울렸고, 나는 경성을 떠날 마지막 열차를 눈앞에 둔 채 쓰러졌다.'
   ]
 };
 
@@ -320,11 +320,24 @@ function nameOf(s) {
 
 function intelCount(s) {
   const f = s.flags;
-  return Number(Boolean(f.intel1)) + Number(Boolean(f.intel2)) + Number(Boolean(f.intel3)) + Number(Boolean(f.intel4)) + Number(Boolean(f.smuggled));
+  return Number(Boolean(f.intel1)) + Number(Boolean(f.m2Sent)) + Number(Boolean(f.intel3)) + Number(Boolean(f.intel4)) + Number(Boolean(f.smuggled));
 }
 
 function replaceHideoName(text) {
   return text;
+}
+
+function coupleEndingChoices() {
+  return [
+    {
+      label: '김태웅의 손을 잡고 꿈꾸던 뉴욕 엠파이어 스테이트 빌딩으로 떠난다',
+      run: (s) => { s.ending = 'truePairNY'; return null; }
+    },
+    {
+      label: '김태웅과 함께 경성에 남아 가면을 벗고 진짜 이름으로 살아간다',
+      run: (s) => { s.ending = 'truePairKyungseong'; return null; }
+    }
+  ];
 }
 
 const sceneDefs = {
@@ -491,7 +504,7 @@ const sceneDefs = {
     speaker: () => '후쿠다',
     actor: () => 'fukuda',
     body: () =>
-      '후쿠다가 책상 위 경비 교대표와 내 손에 들린 연필을 번갈아 노려본다.\n“통역생이 점심시간에 남의 서무실에서 뭘 하고 있지?”\n심장이 목까지 차오른다. 지금 내뱉는 한 마디에 목숨이 달렸다.',
+      '후쿠다가 책상 위 경비 교대표와 내 손에 들린 연필을 번갈아 노려본다.\n“통역관이 점심시간에 남의 서무실에서 뭘 하고 있지?”\n심장이 목까지 차오른다. 지금 내뱉는 한 마디에 목숨이 달렸다.',
     options: () => [
       {
         label: '“통역실 잉크가 떨어져 빌리러 왔는데, 바람에 서류가 날려 정리하던 중입니다.”',
@@ -644,8 +657,6 @@ const sceneDefs = {
           if (s.R >= 4) { s.ending = 'deadTrap'; return null; }
           s.flags.spottedTrap = true;
           s.flags.intel2 = true;
-          s.flags.m2Start = true;
-          s.flags.m2Sent = true;
           s.R += 2;
           s.notice = '심장이 터질 듯 뛰었다! 미끼 사이에 섞여 있던 사토의 호위 습관을 먼저 알아냈다.';
           return 's09_body_search';
@@ -756,7 +767,6 @@ const sceneDefs = {
         label: '호위 차량 수와 이동 경로만 빠르게 외우고 서류를 제자리에 돌려놓는다',
         run: (s) => {
           s.flags.intel2 = true;
-          s.flags.m2Sent = true;
           s.R += 1;
           s.notice = '사토 신이치의 비공식 동선과 호위 규모를 확보했다.';
           return 's11_tail_chase';
@@ -766,7 +776,6 @@ const sceneDefs = {
         label: '돌아온 히데오에게 “비서실 서류가 섞였네요”라며 웃고, 그가 정리하는 사이 눈으로 핵심을 읽는다',
         run: (s) => {
           s.flags.intel2 = true;
-          s.flags.m2Sent = true;
           s.H += 2;
           s.T += 1;
           s.notice = '히데오는 아무 의심 없이 고맙다며 웃었다. 안전하게 동선을 파악했다.';
@@ -778,7 +787,9 @@ const sceneDefs = {
         run: (s) => {
           if (!s.flags.intel2) s.flags.m2Miss = true;
           s.R = Math.max(0, s.R - 1);
-          s.notice = '의심은 피했지만 사토의 동선 정보는 확보하지 못했다.';
+          s.notice = s.flags.intel2
+            ? '동선표는 그대로 돌려보냈다. 붉은 봉투에서 알아낸 내용만 소란에게 전하기로 했다.'
+            : '의심은 피했지만 사토의 동선 정보는 확보하지 못했다.';
           return 's11_tail_chase';
         }
       }
@@ -792,7 +803,7 @@ const sceneDefs = {
     speaker: () => '',
     actor: () => null,
     body: () =>
-      '구국단에 정보를 전하러 가는 퇴근길. 어두운 골목 뒤편에서 일정한 간격으로 따라오는 구두 소리가 들린다. 후쿠다가 붙인 미행이다!\n이대로 한성한의원에 들어가면 구국단 동지들까지 몰살당한다.',
+      '오늘 일을 구국단에 알리러 가는 퇴근길. 어두운 골목 뒤편에서 일정한 간격으로 따라오는 구두 소리가 들린다. 후쿠다가 붙인 미행이다!\n이대로 한성한의원에 들어가면 구국단 동지들까지 몰살당한다.',
     options: () => [
       {
         label: '번화가 백화점 인파 속으로 섞여 겉옷을 벗어 들고 반대편 전차에 올라탄다',
@@ -828,35 +839,44 @@ const sceneDefs = {
     heading: '손전등 불빛 아래의 접선',
     speaker: () => '',
     actor: () => null,
-    body: () =>
-      '한의원 대신 소란과 정해 둔 비밀 장소—낡은 우체통 밑 틈새에 동선 지도를 숨기려던 찰나!\n골목 끝에서 야간 순찰 헌병의 손전등 불빛이 이쪽을 향해 휙 돌아온다. “거기 누구냐!”',
-    options: () => [
-      {
-        label: '지도를 재빨리 틈새에 밀어 넣고, 바닥에 동전을 떨어뜨린 척 허리를 숙여 “귀걸이를 잃어버렸어요”라고 말한다',
-        run: (s) => {
-          s.O += 1;
-          s.notice = '헌병이 불빛으로 바닥을 비춰 보더니 “늦었으니 빨리 귀가하라”며 지나갔다. 지도는 무사히 숨겼다.';
-          return 's12_mansion_reveal';
+    body: (s) =>
+      '소란과 약속한 뒷골목의 낡은 우체통 앞에 섰다. ' +
+      (s.flags.intel2 ? '알아낸 동선을 그린 지도를' : '동선을 알아내지 못했다는 쪽지를') +
+      ' 우체통 아래 틈에 끼워 넣으려던 순간, 손전등 불빛이 이쪽으로 돌아왔다.\n“거기 누구냐!” 야간 순찰을 돌던 헌병이었다.',
+    options: (s) => {
+      const note = s.flags.intel2 ? '지도' : '쪽지';
+      return [
+        {
+          label: note + '를 틈에 밀어 넣고, 바닥을 더듬으며 “귀걸이를 잃어버렸어요”라고 말한다',
+          run: (st) => {
+            st.O += 1;
+            st.flags.m2Sent = Boolean(st.flags.intel2);
+            st.flags.m2Miss = !st.flags.intel2;
+            st.notice = '헌병이 바닥을 한 번 비춰 보더니 “늦었으니 빨리 귀가하라”며 지나갔다. 우체통 아래에 ' + note + '를 무사히 남겼다.';
+            return 's12_mansion_reveal';
+          }
+        },
+        {
+          label: note + '를 도로 품에 넣고 반대편 담장 쪽으로 달린다',
+          run: (st) => {
+            st.flags.m2Miss = true;
+            if (st.R >= 4) { st.ending = 'deadTail'; return null; }
+            st.R += 2;
+            st.notice = '호루라기 소리를 등지고 간신히 도망쳤지만, 골목에 내 손수건을 흘리고 말았다.';
+            return 's12_mansion_reveal';
+          }
+        },
+        {
+          label: '우체통 뒤에 바짝 숨어 헌병이 지나가길 기다린다',
+          run: (st) => {
+            st.R += 2;
+            st.flags.m2Miss = true;
+            st.notice = '헌병이 우체통 옆까지 다가왔다가 고양이 소리에 시선을 돌려 겨우 위기를 넘겼다.';
+            return 's12_mansion_reveal';
+          }
         }
-      },
-      {
-        label: '지도를 품에 도로 넣고 반대편 담장을 향해 전속력으로 달린다',
-        run: (s) => {
-          if (s.R >= 4) { s.ending = 'deadTail'; return null; }
-          s.R += 2;
-          s.notice = '호루라기 소리를 등지고 간신히 도망쳤지만, 골목에 내 손수건을 흘리고 말았다.';
-          return 's12_mansion_reveal';
-        }
-      },
-      {
-        label: '우체통 뒤에 바짝 숨어 헌병이 지나가길 기다린다',
-        run: (s) => {
-          s.R += 2;
-          s.notice = '헌병이 우체통 옆까지 다가왔다가 고양이 소리에 시선을 돌려 겨우 위기를 넘겼다.';
-          return 's12_mansion_reveal';
-        }
-      }
-    ]
+      ];
+    }
   },
 
   s12_mansion_reveal: {
@@ -1238,7 +1258,7 @@ const sceneDefs = {
             return null;
           }
           s.R += 3;
-          s.notice = '히데오가 순간 당황하는 기색을 보였고, 후쿠다의 눈빛이 날카롭게 번뜩였다.';
+          s.notice = (s.flags.name ? '태웅이' : '히데오가') + ' 순간 당황하는 기색을 보였고, 후쿠다의 눈빛이 날카롭게 번뜩였다.';
           return 's16c_mole_rumor';
         }
       },
@@ -1295,7 +1315,7 @@ const sceneDefs = {
     speaker: () => '후쿠다',
     actor: () => 'fukuda',
     body: () =>
-      '경무국 복도를 지나다 문틈으로 후쿠다의 작전 명령을 엿들었다!\n“내일 새벽, 구국단 아지트인 한성한의원을 급습한다. 소란과 필립을 전원 사살하라!”\n지금 경고를 보내지 않으면 구국단이 몰살당한다. 하지만 내가 움직이면 후쿠다가 눈치챌 수 있다.',
+      '경무국 복도를 지나다 문틈으로 후쿠다의 작전 명령을 엿들었다!\n“내일 새벽, 구국단 아지트인 한성한의원을 급습한다. 소란과 필립도 현장에 있을 거다. 한 명도 놓치지 마라.”\n지금 경고를 보내지 않으면 구국단이 몰살당한다. 하지만 내가 움직이면 후쿠다가 눈치챌 수 있다.',
     options: (s) => {
       const list = [
         {
@@ -1421,7 +1441,7 @@ const sceneDefs = {
       }
       return [
         {
-          label: '눈 하나 깜짝 않고 웃으며 “물증도 없이 사토 총감님 통역생을 의심하십니까?”라고 맞받아친다',
+          label: '눈 하나 깜짝 않고 웃으며 “물증도 없이 사토 총감님 통역관을 의심하십니까?”라고 맞받아친다',
           run: (st) => {
             st.R = Math.max(0, st.R - 1);
             st.notice = '결정적 증거가 없던 후쿠다는 이를 갈며 문을 열어 주었다.';
@@ -1429,7 +1449,7 @@ const sceneDefs = {
           }
         },
         {
-          label: '“저는 미국 갈 돈 모으는 통역생일 뿐입니다. 의심스러우면 해고하세요.”',
+          label: '“저는 미국 갈 돈 모으는 통역관일 뿐입니다. 의심스러우면 해고하세요.”',
           run: (st) => {
             st.notice = '후쿠다가 한참 나를 노려보더니 일단 풀어 주었다. 등줄기에 식은땀이 흘렀다.';
             return 's18b_sato_summon';
@@ -1494,7 +1514,13 @@ const sceneDefs = {
         return '급습 이후 살아남은 건 부상당한 필립뿐이다.\n“소란과 단원들이 모두 잡혀갔어… 이제 경성역 거사는 불가능해. 미국행 배표를 구해 뒀으니 오늘 밤 경성을 떠나자.”';
       }
       if (count >= 3) {
-        return '새 아지트인 인쇄소에 소란과 필립, 구국단원들이 무사히 모였다.\n“네가 빼내 온 경비 교대표, 동선, 경호 배치도 덕분에 완벽한 작전이 섰어! 경성역 환송식에서 네가 신호만 보내면 사각지대에서 사토 신이치를 처단한다!”';
+        const reports = [
+          s.flags.intel1 && '총독부 경비 교대표',
+          s.flags.m2Sent && '사토의 비공식 동선',
+          (s.flags.intel3 || s.flags.intel4) && '경성역 경호 배치도'
+        ].filter(Boolean).join(', ');
+        return '새 아지트인 인쇄소에 소란과 필립, 구국단원들이 무사히 모였다.\n소란이 탁자 위에 자료를 펼쳤다. 내가 가져온 ' + reports +
+          '였다.\n“네가 가져온 자료로 작전을 짰어. 환송식 당일엔 네 신호를 기다릴게. 서로 무사히 돌아오자.”';
       }
       return '구국단은 무사히 살아남았지만, 소란의 표정이 어둡다.\n“네 덕분에 우리가 살았지만, 사토의 경호 빈틈 정보가 부족해. 이번 거사는 성공을 장담하기 어려워… 그래도 끝까지 가 볼 건가?”';
     },
@@ -1574,12 +1600,17 @@ const sceneDefs = {
     heading: '백일 전날의 약속',
     speaker: (s) => nameOf(s),
     actor: () => 'tae',
-    body: (s) =>
-      s.flags.love
-        ? '태웅이 내 손을 꼭 잡는다.\n“내일 경성역에서 무슨 일이 벌어질지 압니다. 아버지는 끝내 멈추지 않을 분이에요. 제가 경비대 무전을 교란하고 당신의 탈출로를 열겠습니다. 끝나면… 반드시 함께 뉴욕으로 갑시다.”'
-        : '퇴근길에 마주친 ' + (s.flags.name ? '태웅이' : '히데오가') + ' 걱정스러운 눈으로 말한다.\n“내일 경성역 경비가 유난히 삼엄합니다. 후쿠다 국장이 당신을 계속 주시하고 있으니, 부디 위험한 일에 휘말리지 마십시오.”',
-    options: (s) => {
+    body: (s) => {
+      if (s.flags.hideoAlly) {
+        return '태웅이 내 손을 꼭 잡는다.\n“내일 경성역에서 무슨 일이 벌어질지 압니다. 아버지는 끝내 멈추지 않을 분이에요. 제가 경비대 무전을 교란하고 당신의 탈출로를 열겠습니다. 끝나면… 반드시 함께 뉴욕으로 갑시다.”';
+      }
       if (s.flags.love) {
+        return '찻집을 나서려는데 태웅이 내 손을 잡았다.\n“내일 경성역에는 경비가 더 늘어난답니다. 요즘 국장님이 자꾸 당신을 찾으시던데… 일이 끝나면 여기서 다시 봐요. 기다릴게요.”';
+      }
+      return '퇴근길에 마주친 ' + (s.flags.name ? '태웅이' : '히데오가') + ' 걱정스러운 눈으로 말한다.\n“내일 경성역 경비가 유난히 삼엄합니다. 후쿠다 국장이 당신을 계속 주시하고 있으니, 부디 위험한 일에 휘말리지 마십시오.”';
+    },
+    options: (s) => {
+      if (s.flags.hideoAlly) {
         return [
           {
             label: '“약속해요. 절대 무리하지 말고 살아서 승강장 뒤편에서 만나요.”',
@@ -1593,7 +1624,9 @@ const sceneDefs = {
       }
       return [
         {
-          label: '“신경 써 주셔서 감사합니다. 내일 행사장에서 뵙겠습니다.”',
+          label: s.flags.love
+            ? '“일이 끝나면 여기서 봐요.” 그의 손을 한 번 더 꼭 잡는다'
+            : '“신경 써 주셔서 감사합니다. 내일 행사장에서 뵙겠습니다.”',
           run: (st) => { st.notice = '이제 백일째, 마지막 날이 밝아온다.'; return 's21_dday_sato'; }
         }
       ];
@@ -1674,13 +1707,14 @@ const sceneDefs = {
           run: (st) => {
             if (st.flags.promiseLive && st.R <= 5) {
               st.tae = 'alive';
+              st.flags.escapedWithTae = true;
               st.notice = st.flags.orgWiped
                 ? '태웅이 경비대 시선을 끊고 내 손을 잡아 열차에 올라탔다!'
                 : '태웅이 경비대 시선을 끊고 내 손을 잡아 열차에 올라탔다! 구국단도 무사히 빠져나갔다!';
               return 's23_final_choice';
             }
             st.tae = 'dead';
-            st.notice = '탕! 후쿠다의 총알을 태웅이 대신 막아섰다… “어서 가경 씨… 살아남으세요…”';
+            st.notice = '태웅이 내 앞을 가로막는 순간, 총성이 울렸다. “어서 가경 씨… 살아남으세요…”';
             return 's23_final_choice';
           }
         });
@@ -1744,11 +1778,17 @@ const sceneDefs = {
 
   s23_final_choice: {
     day: 100,
-    place: '경성 외곽 · 새벽',
+    place: (s) => s.flags.orgWiped && s.flags.escapedWithTae ? '경성역발 열차 · 새벽' : '경성 외곽 · 새벽',
     heading: '백일의 끝',
     speaker: () => '',
     actor: () => null,
     body: (s) => {
+      if (s.flags.orgWiped && s.tae === 'dead') {
+        return '사토 신이치는 쓰러졌다. 하지만 나를 기다리는 동지는 이제 없다. 경성역에서 나를 감싸고 쓰러진 태웅에게 끝내 돌아가지 못했다. 날이 밝도록 나는 그의 이름을 소리 내 부르지 못했다.';
+      }
+      if (s.flags.orgWiped && s.flags.escapedWithTae) {
+        return '경성을 벗어난 열차 안에서 날이 밝았다. 사토 신이치는 쓰러졌지만, 구국단 동지들은 돌아오지 못했다. 창에 비친 내 얼굴을 바라보고 있는데, 옆에 앉은 태웅이 말없이 내 손을 잡았다.';
+      }
       if (s.flags.orgWiped) {
         return '사토 신이치는 쓰러졌고 나는 살아남았다. 하지만 급습을 막지 못해 구국단 동지들을 잃은 죄책감이 가슴을 짓누른다. 새벽 바다 위로 붉은 해가 떠오른다.';
       }
@@ -1760,7 +1800,11 @@ const sceneDefs = {
     options: (s) => {
       if (s.flags.orgWiped) {
         return [{
-          label: '구국단 동지들의 이름을 가슴에 묻고 살아간다',
+          label: s.tae === 'dead'
+            ? '태웅과 구국단 동지들의 이름을 기억하며 살아간다'
+            : s.flags.escapedWithTae
+              ? '태웅의 손을 잡고 동지들을 기억하며 살아간다'
+              : '구국단 동지들의 이름을 가슴에 묻고 살아간다',
           run: (st) => { st.ending = 'satoDeadOrgLost'; return null; }
         }];
       }
@@ -1771,17 +1815,13 @@ const sceneDefs = {
         }];
       }
       const list = [];
-      if (s.flags.love) {
-        list.push(
-          {
-            label: '김태웅의 손을 잡고 꿈꾸던 뉴욕 엠파이어 스테이트 빌딩으로 떠난다',
-            run: (st) => { st.ending = 'truePairNY'; return null; }
-          },
-          {
-            label: '김태웅과 함께 경성에 남아 가면을 벗고 진짜 이름으로 살아간다',
-            run: (st) => { st.ending = 'truePairKyungseong'; return null; }
-          }
-        );
+      if (s.flags.love && s.flags.hideoAlly) {
+        list.push(...coupleEndingChoices());
+      } else if (s.flags.love) {
+        list.push({
+          label: '약속한 찻집으로 돌아가 태웅에게 그동안 숨긴 이야기를 털어놓는다',
+          run: () => 's24_hideo_truth'
+        });
       }
       list.push(
         {
@@ -1795,6 +1835,17 @@ const sceneDefs = {
       );
       return list;
     }
+  },
+
+  s24_hideo_truth: {
+    day: 100,
+    place: '경성 · 찻집',
+    heading: '뒤늦게 건넨 이름',
+    speaker: () => '김태웅',
+    actor: () => 'tae',
+    body: () =>
+      '찻집 문을 열자 어제와 같은 자리에 태웅이 앉아 있었다. 손도 대지 않은 차가 식어 있었다.\n“태웅 씨, 그동안 못 한 말이 있어요. 전 구국단 사람이에요. 제 진짜 이름은 이가경이에요.”\n태웅은 한참 말이 없었다. 그러다 내 쪽으로 찻잔을 밀어 주며 말했다.\n“가경 씨. 이제 어디로 가고 싶어요?”',
+    options: coupleEndingChoices
   }
 };
 
@@ -1802,6 +1853,16 @@ function load() {
   try {
     const data = JSON.parse(localStorage.getItem(key));
     if (data && data.schema === 8 && sceneDefs[data.sceneId] && Array.isArray(data.records) && data.flags) {
+      if (data.flags.m2Sent) {
+        data.flags.m2Start = data.records.some((entry) => entry?.day === 30);
+        data.flags.m2Sent = data.records.some((entry) => entry?.day === 40 && entry.label?.startsWith('지도를 ') && /틈에|틈새에/.test(entry.label));
+        if (data.records.some((entry) => entry?.day === 40)) data.flags.m2Miss = !data.flags.m2Sent;
+      }
+      if (data.flags.escapedWithTae === undefined && data.tae === 'alive' &&
+          (data.sceneId === 's23_final_choice' || data.sceneId === 's24_hideo_truth')) {
+        data.flags.escapedWithTae = data.records.some((entry) =>
+          entry?.day === 100 && entry.label?.includes('태웅 씨, 같이 가요!'));
+      }
       return data;
     }
     return null;
@@ -1855,8 +1916,9 @@ function showScene() {
   progress.setAttribute('aria-valuenow', scene.day);
   progress.firstElementChild.style.width = scene.day + '%';
 
-  $('location').textContent = scene.place;
-  $('stageArt').setAttribute('data-art', artFor(scene.place));
+  const place = typeof scene.place === 'function' ? scene.place(state) : scene.place;
+  $('location').textContent = place;
+  $('stageArt').setAttribute('data-art', artFor(place));
   const heading = typeof scene.heading === 'function' ? scene.heading(state) : scene.heading;
   $('sceneTitle').textContent = heading;
   $('playScreen').setAttribute('data-alert', state.R >= 5 ? 'caught' : '');
@@ -1942,7 +2004,15 @@ function showScene() {
 }
 
 function resultDetails(s) {
-  const [heading, description] = endings[s.ending];
+  const [heading, endingDescription] = endings[s.ending];
+  const isPatrolDeath = s.ending === 'deadTail' && s.sceneId === 's11b_midnight_drop';
+  const description = isPatrolDeath
+    ? '낡은 우체통 앞에서 순찰 헌병의 손전등 불빛과 마주쳤다. 몸을 돌려 담장 쪽으로 달렸지만, 골목을 벗어나기 전에 등 뒤에서 총성이 울렸다. 나는 그 자리에서 쓰러졌다.'
+    : s.ending === 'satoDeadOrgLost' && s.tae === 'dead'
+      ? '사토 신이치는 쓰러졌지만 한성한의원에서 구국단 동지들을 잃었고, 경성역에서는 태웅이 내 앞을 막아서다 쓰러졌다. 엽서 속 뉴욕의 풍경을 오래 바라봤다. 살아서 거기까지 가고 싶었던 이유를, 이제 누구에게 말해야 할까.'
+      : s.ending === 'satoDeadOrgLost' && s.flags.escapedWithTae
+        ? '사토 신이치는 쓰러졌지만 구국단 동지들은 돌아오지 못했다. 경성을 벗어난 열차에서 태웅은 내 곁을 지켰다. 차창 밖으로 날이 밝아 올 때까지, 우리는 잡은 손을 놓지 않았다.'
+        : endingDescription;
   const isDeath = s.ending.startsWith('dead') || s.ending === 'satoDeadSelfSacrifice';
   const isTrue = s.ending.startsWith('true');
   const mission = isTrue
@@ -1955,16 +2025,17 @@ function resultDetails(s) {
           ? '정체 발각 · 임무 실패'
           : '사토 암살 실패';
 
+  const escapedTogether = s.ending === 'satoDeadOrgLost' && s.flags.escapedWithTae;
   const hasHideoBond = Boolean(s.flags.love || s.flags.hideoAlly || s.tae === 'dead');
   const secondLabel = hasHideoBond ? nameOf(s) : '구국단';
   const secondValue = hasHideoBond
     ? (s.tae === 'dead'
         ? '사망 (희생)'
-        : s.ending === 'truePairNY' || s.ending === 'truePairKyungseong' || s.ending === 'failEscapePair'
+        : escapedTogether || s.ending === 'truePairNY' || s.ending === 'truePairKyungseong' || s.ending === 'failEscapePair'
           ? '생존 · 함께 동행'
           : isDeath
             ? '생존 · 연락 두절'
-            : '생존 · 조력자')
+            : s.flags.hideoAlly ? '생존 · 조력자' : '생존')
     : (s.flags.orgSaved
         ? '전원 생존'
         : s.flags.orgWiped
@@ -1972,32 +2043,34 @@ function resultDetails(s) {
           : s.ending === 'doubleAgent'
             ? '배신 · 위태로움'
             : s.ending === 'deadTail'
-              ? '아지트 노출 위기'
+              ? (isPatrolDeath ? '아지트 미노출' : '아지트 노출 위기')
               : isDeath
                 ? '비밀 유지 · 생존'
                 : '생존');
 
-  const destination = s.ending === 'trueProclaim'
-    ? '경성 · 대한독립만세'
-    : s.ending === 'truePairNY'
-      ? '뉴욕 · 태웅과 함께'
-      : s.ending === 'truePairKyungseong'
-        ? '경성 · 태웅과 함께'
-        : s.ending === 'trueSoloNY' || s.ending === 'failEscapeSolo'
-          ? '뉴욕 · 홀로 도착'
-          : s.ending === 'trueComrades'
-            ? '경성 · 구국단과 함께'
-            : s.ending === 'failEscapePair'
-              ? '도주 · 태웅과 함께'
-              : s.ending === 'failEscapeGroup'
-                ? '탈출 · 구국단과 함께'
-                : s.ending === 'satoDeadPrison'
-                  ? '조선 · 수감 후 광복'
-                  : s.ending === 'doubleAgent'
-                    ? '총독부 · 후쿠다 밑'
-                    : isDeath
-                      ? '사망 (정체 발각/희생)'
-                      : '경성 · 생존';
+  const destination = escapedTogether
+    ? '열차 · 태웅과 함께'
+    : s.ending === 'trueProclaim'
+      ? '경성 · 대한독립만세'
+      : s.ending === 'truePairNY'
+        ? '뉴욕 · 태웅과 함께'
+        : s.ending === 'truePairKyungseong'
+          ? '경성 · 태웅과 함께'
+          : s.ending === 'trueSoloNY' || s.ending === 'failEscapeSolo'
+            ? '뉴욕 · 홀로 도착'
+            : s.ending === 'trueComrades'
+              ? '경성 · 구국단과 함께'
+              : s.ending === 'failEscapePair'
+                ? '도주 · 태웅과 함께'
+                : s.ending === 'failEscapeGroup'
+                  ? '탈출 · 구국단과 함께'
+                  : s.ending === 'satoDeadPrison'
+                    ? '조선 · 수감 후 광복'
+                    : s.ending === 'doubleAgent'
+                      ? '총독부 · 후쿠다 밑'
+                      : isDeath
+                        ? '사망 (정체 발각/희생)'
+                        : '경성 · 생존';
 
   const art = isDeath || s.ending === 'satoDeadPrison' || s.ending === 'doubleAgent'
     ? 'hall'
@@ -2018,7 +2091,7 @@ function resultDetails(s) {
   };
 }
 
-function writeWrapped(ctx, text, x, y, width, lineHeight) {
+function wrapCardText(ctx, text, width) {
   let current = '';
   const lines = [];
   for (const word of text.split(' ')) {
@@ -2029,25 +2102,32 @@ function writeWrapped(ctx, text, x, y, width, lineHeight) {
     } else current = joined;
   }
   if (current) lines.push(current);
-  lines.forEach((line, i) => ctx.fillText(line, x, y + i * lineHeight));
-  return y + lines.length * lineHeight;
+  return lines;
 }
 
 function renderCard(d, art) {
   const canvas = document.createElement('canvas');
   canvas.width = 840;
-  canvas.height = 1050;
   const ctx = canvas.getContext('2d');
-  ctx.scale(2, 2);
-  ctx.imageSmoothingEnabled = false;
   const paper = '#f7f2e6', ink = '#2c3028', green = '#303b32', darkBox = '#1e251e', gold = '#e1bf7b', red = '#8b352d', rule = '#bdb39e';
   const body = 'Galmuri14, "Malgun Gothic", monospace';
+  const descriptionFont = '15px ' + body;
+  const descriptionY = 238;
+  const lineHeight = 24;
+  ctx.font = descriptionFont;
+  const descriptionLines = wrapCardText(ctx, d.description, 360);
+  const lastLineY = descriptionY + (descriptionLines.length - 1) * lineHeight;
+  const firstFieldY = Math.max(374, lastLineY + 40);
+  const extraHeight = firstFieldY - 374;
+  canvas.height = (525 + extraHeight) * 2;
+  ctx.scale(2, 2);
+  ctx.imageSmoothingEnabled = false;
 
   // Card background & outer frame
   ctx.fillStyle = paper;
-  ctx.fillRect(0, 0, 420, 525);
+  ctx.fillRect(0, 0, 420, 525 + extraHeight);
   ctx.strokeStyle = rule;
-  ctx.strokeRect(10.5, 10.5, 399, 504);
+  ctx.strokeRect(10.5, 10.5, 399, 504 + extraHeight);
 
   // 1. Dedicated top title rectangle box
   ctx.fillStyle = darkBox;
@@ -2087,8 +2167,10 @@ function renderCard(d, art) {
   ctx.fillStyle = ink;
   ctx.font = '26px ' + body;
   ctx.fillText(d.heading, 30, 208, 360);
-  ctx.font = '15px ' + body;
-  writeWrapped(ctx, d.description, 30, 238, 360, 24);
+  ctx.font = descriptionFont;
+  descriptionLines.forEach((line, i) => {
+    ctx.fillText(line, 30, descriptionY + i * lineHeight);
+  });
 
   // 4. Status breakdown rows
   const fields = [
@@ -2097,7 +2179,7 @@ function renderCard(d, art) {
     [d.destinationLabel, d.destination]
   ];
   fields.forEach(([label, value], i) => {
-    const y = 374 + i * 34;
+    const y = firstFieldY + i * 34;
     ctx.strokeStyle = rule;
     ctx.beginPath();
     ctx.moveTo(30, y - 20.5);
@@ -2114,7 +2196,7 @@ function renderCard(d, art) {
   // 5. Footer
   ctx.fillStyle = green;
   ctx.font = '12px ' + body;
-  ctx.fillText('TEST-IT.CO.KR/TEST438', 30, 500);
+  ctx.fillText('TEST-IT.CO.KR/TEST438', 30, 500 + extraHeight);
   return canvas;
 }
 
@@ -2167,6 +2249,8 @@ async function showResult(withTransition = false) {
     const [, art] = await Promise.all([prepFont, prepArt, blackout]);
     if (state !== displayedState) return;
     const canvas = renderCard(details, art);
+    resultImage.width = canvas.width;
+    resultImage.height = canvas.height;
     resultImage.src = canvas.toDataURL('image/png');
     if (animate && resultImage.decode) await resultImage.decode().catch(() => {});
     if (state !== displayedState) return;

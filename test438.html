@@ -76,6 +76,7 @@ h2{font:400 clamp(23px,5.5vw,34px)/1.22 var(--game);letter-spacing:-.045em;margi
 .journal ol{margin:6px 0 0;padding-left:24px}
 .result-image{display:block;width:100%;height:auto;background:var(--panel);border:1px solid var(--edge);-webkit-touch-callout:default;user-select:auto}
 #resultScreen{max-width:495px;margin:auto}
+.ending-shade{position:fixed;inset:0;z-index:1000;background:#000}
 .ad{width:min(350px,100%);margin:25px auto;min-height:150px;display:flex;justify-content:center;overflow:hidden}
 dialog{width:min(490px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:15px;overflow:auto;border:1px solid #8d7b50;background:var(--surface);color:var(--ink)}
 dialog::backdrop{background:#0d0f0bd8}
@@ -101,7 +102,7 @@ dialog::backdrop{background:#0d0f0bd8}
 <a class="brand" href="https://test-it.co.kr/">테스트잇</a>
 <nav aria-label="카테고리"><a href="https://test-it.co.kr/test.html">성격</a><a href="https://test-it.co.kr/face.html">얼굴</a><a href="https://test-it.co.kr/etc.html">그외</a><a href="https://test-it.co.kr/saju.html">사주</a></nav>
 </div></header>
-<main>
+<main id="game">
 <section id="startScreen">
 <h1 class="visually-hidden">테스트잇 백일의 거짓말 밀정 테스트</h1>
 <img class="cover-image" src="img_main438.png" alt="" width="1227" height="1282" fetchpriority="high">
@@ -138,6 +139,7 @@ dialog::backdrop{background:#0d0f0bd8}
 <p class="toast" id="status" role="status"></p>
 </section>
 </main>
+<div class="ending-shade" id="endingShade" aria-hidden="true" hidden></div>
 <dialog id="preview"><div class="save-head"><p>이미지를 꾹 눌러 저장해 주세요.</p><form method="dialog"><button class="close">닫기</button></form></div><img class="result-image" id="previewImage" alt="저장할 결과 이미지"></dialog>
 <dialog class="archive" id="archive"><div class="archive-head"><h2>기록 보관함</h2><form method="dialog"><button class="close">닫기</button></form></div>
 <h3>구국단 임무 기록</h3><p id="noReports">아직 받은 임무가 없어요.</p><ul id="reportList"></ul>
@@ -1904,6 +1906,7 @@ function showScene() {
     label.textContent = replaceHideoName(option.label, state);
     button.append(number, label);
     button.addEventListener('click', () => {
+      if (state.ending) return;
       state.records.push({
         day: scene.day,
         heading,
@@ -1920,7 +1923,8 @@ function showScene() {
         state.sceneId = nextId;
       }
       store();
-      showScene();
+      if (state.ending) showResult(true);
+      else showScene();
     });
     $('choices').append(button);
   });
@@ -2114,13 +2118,27 @@ function renderCard(d, art) {
   return canvas;
 }
 
-function showResult() {
+async function showResult(withTransition = false) {
   rememberEnding(state.ending);
   const details = resultDetails(state);
   const displayedState = state;
-  show('resultScreen');
+  const shade = $('endingShade');
+  const main = $('game');
+  const animate = withTransition && typeof shade.animate === 'function' &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let blackout;
+  if (animate) {
+    main.inert = true;
+    shade.hidden = false;
+    blackout = shade.animate({ opacity: [0, 1] }, {
+      duration: 2500,
+      easing: 'ease-in'
+    }).finished.then(() => new Promise((resolve) => setTimeout(resolve, 500)));
+  }
+
+  const resultImage = $('resultImage');
   $('resultTitle').textContent = details.heading;
-  $('resultImage').alt = [
+  resultImage.alt = [
     details.heading,
     details.day,
     details.description,
@@ -2131,19 +2149,7 @@ function showResult() {
   $('status').textContent = '';
   $('save').disabled = true;
   resultBlob = null;
-  $('resultImage').removeAttribute('src');
-  $('resultTitle').focus({ preventScroll: true });
-
-  const paint = (art) => {
-    if (state !== displayedState || $('resultScreen').hidden) return;
-    const canvas = renderCard(details, art);
-    $('resultImage').src = canvas.toDataURL('image/png');
-    canvas.toBlob((blob) => {
-      if (state !== displayedState || $('resultScreen').hidden) return;
-      resultBlob = blob;
-      $('save').disabled = false;
-    }, 'image/png');
-  };
+  resultImage.removeAttribute('src');
 
   const prepFont = document.fonts
     ? Promise.race([document.fonts.load('15px Galmuri14', '테스트잇'), new Promise((resolve) => setTimeout(resolve, 800))]).catch(() => null)
@@ -2156,7 +2162,38 @@ function showResult() {
         art.src = backgrounds[details.art];
       })
     : Promise.resolve(null);
-  Promise.all([prepFont, prepArt]).then(([, art]) => paint(art));
+  let reveal;
+  try {
+    const [, art] = await Promise.all([prepFont, prepArt, blackout]);
+    if (state !== displayedState) return;
+    const canvas = renderCard(details, art);
+    resultImage.src = canvas.toDataURL('image/png');
+    if (animate && resultImage.decode) await resultImage.decode().catch(() => {});
+    if (state !== displayedState) return;
+    show('resultScreen');
+    canvas.toBlob((blob) => {
+      if (state !== displayedState || $('resultScreen').hidden) return;
+      resultBlob = blob;
+      $('save').disabled = !blob;
+    }, 'image/png');
+    if (animate) {
+      reveal = shade.animate({ opacity: [1, 0] }, {
+        duration: 520,
+        easing: 'ease-out',
+        fill: 'forwards'
+      });
+      await reveal.finished;
+    }
+  } finally {
+    if (animate) {
+      shade.hidden = true;
+      reveal?.cancel();
+      main.inert = false;
+    }
+    if (state === displayedState && !$('resultScreen').hidden) {
+      $('resultTitle').focus({ preventScroll: true });
+    }
+  }
 }
 
 function collection() {

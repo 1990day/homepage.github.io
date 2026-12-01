@@ -311,8 +311,7 @@ function blank() {
 }
 
 let state = blank();
-let resultBlob = null;
-let previewUrl = null;
+let resultPngUrl = null;
 
 function nameOf(s) {
   return s.flags.name ? '김태웅' : '사토 히데오';
@@ -2230,7 +2229,7 @@ async function showResult(withTransition = false) {
   ].filter(Boolean).join('. ');
   $('status').textContent = '';
   $('save').disabled = true;
-  resultBlob = null;
+  resultPngUrl = null;
   resultImage.removeAttribute('src');
 
   const prepFont = document.fonts
@@ -2251,15 +2250,17 @@ async function showResult(withTransition = false) {
     const canvas = renderCard(details, art);
     resultImage.width = canvas.width;
     resultImage.height = canvas.height;
-    resultImage.src = canvas.toDataURL('image/png');
+    const pngUrl = canvas.toDataURL('image/png');
+    resultImage.src = pngUrl;
     if (animate && resultImage.decode) await resultImage.decode().catch(() => {});
     if (state !== displayedState) return;
     show('resultScreen');
-    canvas.toBlob((blob) => {
-      if (state !== displayedState || $('resultScreen').hidden) return;
-      resultBlob = blob;
-      $('save').disabled = !blob;
-    }, 'image/png');
+    if (pngUrl.startsWith('data:image/png;base64,')) {
+      resultPngUrl = pngUrl;
+      $('save').disabled = false;
+    } else {
+      $('status').textContent = 'PNG 이미지를 만들지 못했어요.';
+    }
     if (animate) {
       reveal = shade.animate({ opacity: [1, 0] }, {
         duration: 520,
@@ -2361,18 +2362,12 @@ $('again').addEventListener('click', () => {
 });
 
 $('save').addEventListener('click', () => {
-  if (!resultBlob) return;
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  const filename = 'test438-' + state.ending + '.png';
-  const pngFile = new File([resultBlob], filename, { type: 'image/png' });
-  previewUrl = URL.createObjectURL(pngFile);
-  $('previewImage').src = previewUrl;
+  if (!resultPngUrl) return;
+  $('previewImage').src = resultPngUrl;
   $('preview').showModal();
 });
 $('preview').addEventListener('close', () => {
   $('previewImage').removeAttribute('src');
-  if (previewUrl) URL.revokeObjectURL(previewUrl);
-  previewUrl = null;
 });
 $('share').addEventListener('click', async () => {
   const message = title + '\n' + url;

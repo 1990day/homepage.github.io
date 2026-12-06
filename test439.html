@@ -1,0 +1,909 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5522499110435321" crossorigin="anonymous"></script>
+  <title>테스트잇 크리스마스 이상형 테이블 테스트</title>
+  <meta name="description" content="크리스마스 테이블엔 딱 네 자리. 마지막까지 함께 앉을 사람은?">
+  <link rel="canonical" href="https://test-it.co.kr/test439">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://test-it.co.kr/test439">
+  <meta property="og:title" content="테스트잇 크리스마스 이상형 테이블 테스트">
+  <meta property="og:description" content="크리스마스 테이블엔 딱 네 자리. 마지막까지 함께 앉을 사람은?">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+  <style>
+    :root {
+      --ink: #263b30;
+      --muted: #645442;
+      --cream: #fff5e2;
+      --white: #fffbf1;
+      --pine: #244c3b;
+      --pine-dark: #193a2d;
+      --evergreen: #32604a;
+      --line: #a68759;
+      --pink: #f7d5d4;
+      --red: #ae2937;
+      --wine: #811a2a;
+      --gold: #e4bd73;
+      --yellow: #f5e4b9;
+      --trim: repeating-linear-gradient(135deg, var(--red) 0 4px, var(--cream) 4px 8px, var(--evergreen) 8px 12px, var(--cream) 12px 16px);
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background-color: #f7eee0;
+      background-image: radial-gradient(circle, #ad896330 1px, transparent 1.5px);
+      background-size: 18px 18px;
+      font: 15px/1.55 Galmuri14, "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulation; }
+    button:disabled { cursor: default; opacity: .45; }
+    :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+    a { color: inherit; text-decoration: none; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { font-weight: 400; word-break: keep-all; }
+    .site-header { background: var(--wine); color: var(--white); border-bottom: 1px solid var(--gold); }
+    .site-header :focus-visible { outline-color: var(--gold); }
+    .header-inner {
+      max-width: 1000px;
+      margin: auto;
+      padding: 0 20px;
+      height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { color: var(--white); font-size: 16px; white-space: nowrap; }
+    .site-nav { display: flex; gap: clamp(10px, 3.5vw, 25px); font-size: 13px; white-space: nowrap; }
+    main { width: min(100% - 24px, 570px); margin: 22px auto 36px; }
+    .window { border: 1px solid var(--line); background: var(--white); }
+    .bar {
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 12px;
+      font-size: 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--red);
+      color: var(--white);
+      letter-spacing: .06em;
+    }
+    .bar-mark { display: flex; align-items: center; gap: 7px; }
+    .bar-mark canvas { width: 14px; height: auto; }
+    .cover {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      background-color: #fff0e4;
+      padding: 33px 12px 26px;
+      border-bottom: 4px solid transparent;
+      border-image: var(--trim) 1;
+      isolation: isolate;
+    }
+    .cover::before {
+      content: ""; position: absolute; z-index: -1;
+      inset: 9px 9px 8px; border: 1px solid #d5b986; pointer-events: none;
+    }
+    .cover h1 { font-size: clamp(23px, 6.4vw, 40px); line-height: 1.3; letter-spacing: -.025em; color: var(--wine); }
+    .cover h1 span { display: block; margin-bottom: 8px; font-size: .46em; color: var(--red); letter-spacing: .08em; }
+    .cover p { font-size: clamp(11px, 3.2vw, 14px); color: var(--muted); margin: 18px 8px 0; }
+    .evergreen-sprig {
+      position: absolute; top: 12px; left: 12px; z-index: -1;
+      width: clamp(56px, 18vw, 108px); height: clamp(41px, 12vw, 64px);
+    }
+    .evergreen-sprig.right { left: auto; right: 12px; transform: scaleX(-1); }
+    .evergreen-sprig::before, .evergreen-sprig::after {
+      content: ""; position: absolute; top: 0; left: 0; width: 64%; height: 72%; background: var(--pine);
+      clip-path: polygon(0 0, 32% 16%, 27% 4%, 55% 31%, 52% 10%, 77% 49%, 75% 25%, 100% 85%, 55% 74%, 63% 62%, 26% 51%, 38% 40%, 9% 28%, 17% 21%);
+    }
+    .evergreen-sprig::after { left: 12%; top: 16%; transform: rotate(-39deg); background: var(--evergreen); }
+    .evergreen-sprig i { position: absolute; z-index: 1; width: 6px; height: 6px; top: 14px; left: 17px; border-radius: 50%; background: var(--red); }
+    .evergreen-sprig i:nth-child(2) { top: 20px; left: 21px; }
+    .evergreen-sprig i:nth-child(3) { top: 14px; left: 26px; }
+    [data-pixel] { display: block; image-rendering: pixelated; }
+    .cover-pixels { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
+    .cover-pixels canvas { position: absolute; width: clamp(17px, 5vw, 31px); height: auto; }
+    .cover-pixels .top-left { left: 13%; top: 31%; }
+    .cover-pixels .top-right { right: 13%; top: 31%; }
+    .cover-pixels .middle-left { left: 9%; top: 52%; }
+    .cover-pixels .middle-right { right: 9%; top: 52%; }
+    .cover-pixels .bottom-left { left: 14%; bottom: 12%; }
+    .cover-pixels .bottom-right { right: 14%; bottom: 12%; }
+    .table-candles { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
+    .table-candles canvas { width: 16px; height: auto; }
+    .table-candles canvas:nth-child(2) { width: 22px; }
+    .table-top .table-candles { gap: 2px; }
+    .table-top .table-candles canvas { width: 10px; }
+    .table-top .table-candles canvas:nth-child(2) { width: 14px; }
+    .illustration { width: min(76%, 275px); margin: 24px auto 0; }
+    .place-row { display: flex; justify-content: space-around; padding: 0 13%; }
+    .place-row i {
+      display: block; width: 28%; height: 18px; border: 1px solid var(--line);
+      border-radius: 5px 5px 1px 1px; background: var(--red);
+    }
+    .place-row:last-child i { transform: rotate(180deg); }
+    .place-row:last-child i:first-child, .place-row:first-child i:last-child { background: var(--evergreen); }
+    .illustration-table, .table-top {
+      color: var(--gold);
+      background-color: var(--wine);
+      background-image: repeating-conic-gradient(#ffd0b344 0% 25%, transparent 0% 50%);
+      background-size: 16px 16px;
+    }
+    .illustration-table {
+      width: 100%; height: 72px; margin: 6px auto; border: 1px solid var(--line);
+      border-radius: 50%; display: flex; align-items: center; justify-content: space-evenly;
+    }
+    .illustration-table i { width: 22px; height: 17px; border: 1px solid var(--gold); border-radius: 50%; background: var(--cream); }
+    .outside { display: grid; gap: 8px; width: min(100%, 380px); margin: 14px auto 0; }
+    .button {
+      display: grid; place-items: center;
+      min-height: 46px; padding: 9px 10px; border: 1px solid var(--line);
+      background: var(--white); text-align: center; font-size: 14px;
+    }
+    .button.primary { background: var(--red); border-color: #73232b; color: var(--white); }
+    .button.primary:hover:not(:disabled) { background: #7b242d; }
+    #sit, #save { background: var(--red); border-color: var(--wine); }
+    #sit:hover, #save:hover { background: var(--wine); }
+    .button.pink { background: var(--pink); }
+    .button.yellow { background: var(--yellow); }
+    .button:hover:not(:disabled), .seat-button:hover:not(:disabled) { border-color: var(--red); }
+    .setup-content { padding: 20px 15px; background: var(--cream); }
+    .setup-content h2 { text-align: center; font-size: 23px; }
+    .review-question { margin-top: 8px; text-align: center; font-size: 13px; word-break: keep-all; }
+    .setup-options { width: min(100%, 380px); margin: 15px auto 0; }
+    .setup-options fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+    .setup-options fieldset + fieldset { margin-top: 14px; }
+    .setup-options legend { padding: 0; margin-bottom: 6px; font-size: 13px; }
+    .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .mode-option { position: relative; }
+    .mode-option .button { cursor: pointer; }
+    .mode-option input:checked + .button { background: var(--pine); border-color: var(--pine-dark); color: var(--white); }
+    .mode-option input:focus-visible + .button { outline: 2px solid var(--red); outline-offset: 3px; }
+    .game-track { width: 100%; height: 5px; background: #ead9b8; }
+    .game-fill { height: 100%; background: var(--trim); transition: width .15s; }
+    .game-content {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: clamp(7px, 2.1vw, 14px); padding: clamp(8px, 2.6vw, 15px); align-items: stretch;
+      background: var(--white);
+    }
+    .candidate, .table-panel { min-width: 0; border: 1px solid var(--line); }
+    .panel-label {
+      padding: 5px 4px; background: var(--red); color: var(--white); border-bottom: 1px solid var(--line);
+      text-align: center; font-size: clamp(10px, 3vw, 13px); font-weight: 400;
+    }
+    .candidate { display: flex; flex-direction: column; background: var(--white); }
+    .photo {
+      position: relative; display: grid; place-items: center; overflow: hidden;
+      aspect-ratio: 1; background: #f3e7d0; color: var(--red);
+    }
+    .photo::before { content: "✧"; font-size: clamp(17px, 5vw, 28px); }
+    .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .candidate-photo { margin: 6px; aspect-ratio: 4 / 5; max-height: 232px; }
+    .candidate-photo::before { font-size: 42px; }
+    .candidate-number { text-align: center; margin: auto 0 5px; font-size: 12px; }
+    .table-panel { background: var(--cream); }
+    .table-panel .panel-label { background: var(--wine); }
+    .seats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(3px, 1vw, 8px); align-items: center;
+      padding: clamp(4px, 1.5vw, 10px);
+    }
+    .seat-button {
+      min-width: 0; display: block; width: 100%; padding: 2px;
+      background: var(--white); border: 1px solid var(--line); text-align: center;
+    }
+    .seat-button:disabled { opacity: 1; }
+    .seat-button[data-empty="true"] { border-style: dashed; background: transparent; }
+    .seat-button[data-empty="true"] .photo { background: transparent; }
+    .seat-button[data-empty="true"] .photo::before { content: "·"; color: var(--muted); }
+    .seat-button:not(:disabled) { border: 1px solid var(--red); background: var(--pink); }
+    .seat-label { display: block; margin-top: 2px; font-size: clamp(9px, 2.7vw, 11px); white-space: nowrap; }
+    .table-top {
+      grid-column: 1 / -1; grid-row: 2;
+      width: 91%; margin: 2px auto; height: clamp(22px, 7vw, 42px);
+      border: 1px solid var(--line); border-radius: 50%;
+      display: grid; place-items: center; font-size: 11px;
+    }
+    .decision {
+      min-height: 49px; display: grid; place-items: center; padding: 6px;
+      text-align: center; background: var(--cream); border-top: 1px solid #e6d0aa;
+      font-size: clamp(12px, 3.7vw, 15px); word-break: keep-all;
+    }
+    .decision[data-replacing="true"] { background: var(--pink); color: #713b39; }
+    .game-actions { width: 100%; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .game-actions .cancel:not([hidden]) { grid-column: 1 / -1; }
+    .secondary-actions { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; }
+    .plain { padding: 9px 5px; border: 0; background: transparent; color: var(--muted); font-size: 12px; }
+    .loading {
+      text-align: center; padding: 0 16px 25px;
+      color: var(--white); background: var(--wine);
+      border-color: var(--gold);
+    }
+    .party-lights {
+      display: flex; justify-content: space-between;
+      width: min(100%, 410px); height: 25px; margin: 10px auto 7px;
+      padding: 0 9px; border-top: 1px solid var(--gold);
+    }
+    .party-lights i {
+      width: 8px; height: 12px; margin-top: -1px; background: #ffe1a0;
+      clip-path: polygon(24% 0, 76% 0, 76% 30%, 100% 30%, 100% 74%, 76% 74%, 76% 100%, 24% 100%, 24% 74%, 0 74%, 0 30%, 24% 30%);
+      animation: party-twinkle 1.5s ease-in-out infinite alternate;
+    }
+    .party-lights i:nth-child(3n+2) { background: #ff9ea3; animation-delay: -.5s; }
+    .party-lights i:nth-child(3n) { background: #a6d38d; animation-delay: -1s; }
+    .loading-stickers {
+      display: flex; align-items: flex-end; justify-content: center;
+      gap: clamp(7px, 3vw, 20px); margin: 5px auto 17px;
+    }
+    .loading-stickers canvas {
+      width: clamp(23px, 8vw, 46px); height: auto;
+      animation: party-bob 1.35s ease-in-out infinite alternate;
+    }
+    .loading-stickers canvas:nth-child(2n) { animation-delay: -.7s; }
+    .loading-stickers canvas:nth-child(3) { width: clamp(38px, 12vw, 63px); }
+    .loading h2 { font-size: clamp(16px, 4.5vw, 26px); }
+    .loading .game-track {
+      margin: 14px auto 0; max-width: 235px;
+      height: 7px; background: #5f1724; outline: 1px solid var(--gold);
+    }
+    .loading .game-fill { animation: load 3s linear forwards; }
+    @keyframes load { from { width: 0; } to { width: 100%; } }
+    @keyframes party-twinkle { from { opacity: .67; } to { opacity: 1; } }
+    @keyframes party-bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    .result-image { display: block; width: 100%; height: auto; background: var(--cream); }
+    .message { margin-top: 5px; font-size: 12px; text-align: center; color: var(--muted); }
+    .message:empty { display: none; }
+    .coupang-ad { width: min(100%, 350px); min-height: 150px; overflow: hidden; margin: 25px auto 0; }
+    dialog { padding: 0; color: var(--ink); border: 1px solid var(--line); background: var(--white); width: min(420px, 100% - 24px); }
+    dialog::backdrop { background: #193a2dbb; }
+    dialog .bar { display: flex; }
+    dialog .plain { padding: 0 6px; font-size: 19px; color: var(--white); }
+    dialog .plain:focus-visible { outline-color: var(--gold); }
+    .guide { text-align: center; font-size: 12px; padding: 7px 10px; }
+    .save-preview { display: block; width: 100%; height: auto; max-height: calc(86dvh - 80px); object-fit: contain; -webkit-touch-callout: default; user-select: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    @media (max-width: 350px) {
+      .header-inner { padding: 0 10px; }
+      .site-nav { font-size: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://test-it.co.kr/">테스트잇</a>
+      <nav class="site-nav" aria-label="카테고리">
+        <a href="https://test-it.co.kr/test.html">성격</a>
+        <a href="https://test-it.co.kr/face.html">얼굴</a>
+        <a href="https://test-it.co.kr/etc.html">그외</a>
+        <a href="https://test-it.co.kr/saju.html">사주</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" aria-labelledby="home-title">
+      <div class="window">
+        <div class="bar"><span>테스트잇</span><span class="bar-mark" aria-hidden="true"><canvas data-pixel="gift"></canvas><canvas data-pixel="flake"></canvas></span></div>
+        <div class="cover">
+          <div class="evergreen-sprig" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="evergreen-sprig right" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="cover-pixels" aria-hidden="true"><canvas class="top-left" data-pixel="flake"></canvas><canvas class="top-right" data-pixel="star"></canvas><canvas class="middle-left" data-pixel="tree"></canvas><canvas class="middle-right" data-pixel="gift"></canvas><canvas class="bottom-left" data-pixel="gift"></canvas><canvas class="bottom-right" data-pixel="tree"></canvas></div>
+          <h1 id="home-title"><span>테스트잇</span>크리스마스 이상형<br>테이블 테스트</h1>
+          <div class="illustration" aria-hidden="true">
+            <div class="place-row"><i></i><i></i></div>
+            <div class="illustration-table"><i></i><span class="table-candles"><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas></span><i></i></div>
+            <div class="place-row"><i></i><i></i></div>
+          </div>
+          <p>크리스마스 테이블에 앉힐 수 있는 사람은 딱 네 명.</p>
+        </div>
+      </div>
+      <div class="outside"><button id="start" type="button" class="button primary">테스트 시작하기</button></div>
+    </section>
+
+    <section id="setup" aria-labelledby="setup-title" hidden>
+      <form id="setup-form">
+        <div class="window">
+          <div class="bar"><span>테스트 설정</span><span class="bar-mark" aria-hidden="true"><canvas data-pixel="gift"></canvas><canvas data-pixel="flake"></canvas></span></div>
+          <div class="setup-content">
+            <h2 id="setup-title" tabindex="-1">어떤 후보를 만나볼까요?</h2>
+            <div class="setup-options">
+              <fieldset>
+                <legend>후보 성별</legend>
+                <div class="modes">
+                  <label class="mode-option"><input class="sr-only" type="radio" name="group" value="men" required><span class="button">남자 후보</span></label>
+                  <label class="mode-option"><input class="sr-only" type="radio" name="group" value="women" required><span class="button">여자 후보</span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend>참가 인원</legend>
+                <div class="modes">
+                  <label class="mode-option"><input class="sr-only" type="radio" name="count" value="32" required><span class="button">32강</span></label>
+                  <label class="mode-option"><input class="sr-only" type="radio" name="count" value="64" required><span class="button">64강</span></label>
+                </div>
+              </fieldset>
+            </div>
+          </div>
+        </div>
+        <div class="outside">
+          <button type="submit" class="button primary">선택 완료</button>
+          <button id="setup-back" type="button" class="plain">첫 화면으로</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="game" aria-labelledby="game-title" hidden>
+      <div class="window">
+        <div class="bar">
+          <h2 id="game-title" tabindex="-1" style="font-size: inherit">이상형 테이블</h2>
+          <span id="progress-label"></span>
+        </div>
+        <div class="game-track" aria-hidden="true"><div id="progress-fill" class="game-fill"></div></div>
+        <div class="game-content">
+          <div class="candidate">
+            <h3 class="panel-label">지금 온 후보</h3>
+            <figure class="photo candidate-photo"><img id="candidate-photo" alt="" hidden></figure>
+            <p id="candidate-number" class="candidate-number"></p>
+          </div>
+          <div class="table-panel">
+            <h3 class="panel-label">내 테이블 <span id="seat-count"></span></h3>
+            <div id="seats" class="seats">
+              <div class="table-top" aria-hidden="true"><span class="table-candles"><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas></span></div>
+            </div>
+          </div>
+        </div>
+        <p id="decision" class="decision" aria-live="polite"></p>
+      </div>
+      <div class="outside game-actions">
+        <button id="sit" type="button" class="button primary">앉아</button>
+        <button id="skip" type="button" class="button pink">비켜</button>
+        <button id="cancel-replacement" type="button" class="button cancel" hidden>교체 취소</button>
+      </div>
+      <div class="secondary-actions">
+        <button id="undo" type="button" class="plain">← 이전 선택</button>
+        <button id="restart" type="button" class="plain">처음부터</button>
+      </div>
+    </section>
+
+    <section id="review" aria-labelledby="review-title" hidden>
+      <div class="window">
+        <div class="bar"><span>테이블 확인</span><span class="bar-mark" aria-hidden="true"><canvas data-pixel="gift"></canvas><canvas data-pixel="flake"></canvas></span></div>
+        <div class="setup-content">
+          <h2 id="review-title" tabindex="-1">아직 빈자리가 있어요</h2>
+          <p class="review-question">다시 한번 돌아보고 앉힐 사람을 고를까요?</p>
+        </div>
+      </div>
+      <div class="outside modes">
+        <button id="review-candidates" type="button" class="button primary">다시 돌아보기</button>
+        <button id="finish-with-empty" type="button" class="button pink">그냥 끝내기</button>
+      </div>
+    </section>
+
+    <section id="loading" aria-labelledby="loading-title" hidden>
+      <div class="window loading">
+        <div class="party-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="loading-stickers" aria-hidden="true">
+          <canvas data-pixel="gift"></canvas><canvas data-pixel="cocoa"></canvas><canvas data-pixel="tree"></canvas><canvas data-pixel="cake"></canvas><canvas data-pixel="star"></canvas>
+        </div>
+        <h2 id="loading-title" tabindex="-1">크리스마스 파티 준비 중</h2>
+        <div class="game-track" aria-hidden="true"><div class="game-fill"></div></div>
+      </div>
+    </section>
+
+    <section id="result" aria-labelledby="result-title" hidden>
+      <h2 id="result-title" class="sr-only" tabindex="-1">완성된 크리스마스 테이블</h2>
+      <img id="result-image" class="result-image" width="1080" height="1180" alt="">
+      <div class="outside">
+        <button id="save" type="button" class="button primary">결과 이미지 저장하기</button>
+        <button id="replay" type="button" class="button pink">다시 해보기</button>
+        <a class="button" href="https://test-it.co.kr/">다른 테스트 해보기</a>
+        <button id="share" type="button" class="button yellow">테스트 공유하기</button>
+        <p id="message" class="message" role="status"></p>
+      </div>
+    </section>
+
+    <div class="coupang-ad">
+      <script src="https://ads-partners.coupang.com/g.js"></script>
+      <script>
+        if (window.PartnersCoupang) {
+          new PartnersCoupang.G({id: 798186, trackingCode: "AF4391881", subId: null, template: "carousel", width: "350", height: "150"});
+        }
+      </script>
+    </div>
+  </main>
+
+  <dialog id="save-dialog" aria-labelledby="save-title">
+    <div class="bar">
+      <span id="save-title">결과 이미지</span>
+      <form method="dialog"><button type="submit" class="plain" aria-label="닫기">×</button></form>
+    </div>
+    <p class="guide">모바일은 이미지를 꾹 눌러 저장<br>PC는 이미지 위에서 우클릭해서 저장</p>
+    <img id="save-preview" class="save-preview" alt="저장할 결과 이미지">
+  </dialog>
+
+  <script>
+    const TITLE = document.title;
+    const TEST_URL = document.querySelector('link[rel="canonical"]').href;
+    const SEATS = 4;
+    const PORTRAIT_COUNT = 64;
+    // HTML과 같은 위치에 두 사진 폴더를 만들고 각 폴더에 01.png부터 64.png까지 넣습니다.
+    const PORTRAIT_GROUPS = {
+      men: {folder: "./faces"},
+      women: {folder: "./faces_women"}
+    };
+    const PORTRAIT_EXTENSION = "png";
+
+    const $ = id => document.getElementById(id);
+    const screens = ["home", "setup", "game", "review", "loading", "result"];
+    const portraits = new Map();
+    let game;
+    let replacing = false;
+    let resultUrl = "";
+
+    function showScreen(name, focusId) {
+      for (const screen of screens) $(screen).hidden = screen !== name;
+      if (focusId) $(focusId).focus({preventScroll: true});
+    }
+
+    function code(id) {
+      return String(id).padStart(2, "0");
+    }
+
+    function portraitPath(group, id) {
+      return PORTRAIT_GROUPS[group].folder + "/" + code(id) + "." + PORTRAIT_EXTENSION;
+    }
+
+    function loadPortrait(path) {
+      if (!portraits.has(path)) {
+        portraits.set(path, new Promise(resolve => {
+          const image = new Image();
+          image.onload = () => resolve(image);
+          image.onerror = () => resolve(null);
+          image.src = path;
+        }));
+      }
+      return portraits.get(path);
+    }
+
+    async function paintPhoto(element, group, id) {
+      const path = id === null ? "" : portraitPath(group, id);
+      if (element.dataset.person === path) return;
+      element.dataset.person = path;
+      element.hidden = true;
+      element.removeAttribute("src");
+      if (!path) return;
+      const portrait = await loadPortrait(path);
+      if (element.dataset.person !== path || !portrait) return;
+      element.src = portrait.src;
+      element.hidden = false;
+    }
+
+    function shuffledIds() {
+      const ids = Array.from({length: PORTRAIT_COUNT}, (_, index) => index + 1);
+      for (let index = ids.length - 1; index > 0; index--) {
+        const choice = Math.floor(Math.random() * (index + 1));
+        [ids[index], ids[choice]] = [ids[choice], ids[index]];
+      }
+      return ids;
+    }
+
+    const seatButtons = Array.from({length: SEATS}, (_, index) => {
+      const button = document.createElement("button");
+      button.className = "seat-button";
+      button.type = "button";
+      button.innerHTML = '<span class="photo"><img alt="" hidden></span><span class="seat-label"></span>';
+      button.addEventListener("click", () => {
+        if (replacing && game.seats[index] !== null) choose(index);
+      });
+      $("seats").append(button);
+      return button;
+    });
+
+    function startGame(group, count) {
+      const candidates = shuffledIds().slice(0, count);
+      game = {group, candidates, ids: candidates, index: 0, seats: Array(SEATS).fill(null), history: []};
+      replacing = false;
+      showScreen("game", "game-title");
+      renderGame();
+    }
+
+    function renderGame() {
+      const current = game.ids[game.index];
+      const empty = game.seats.filter(id => id === null).length;
+      $("progress-label").textContent = (game.index + 1) + " / " + game.ids.length;
+      $("progress-fill").style.width = ((game.index + 1) / game.ids.length * 100) + "%";
+      $("seat-count").textContent = (SEATS - empty) + "/" + SEATS;
+      $("candidate-number").textContent = code(current) + "번";
+      paintPhoto($("candidate-photo"), game.group, current);
+      for (const next of game.ids.slice(game.index + 1, game.index + 3)) {
+        loadPortrait(portraitPath(game.group, next));
+      }
+
+      seatButtons.forEach((button, index) => {
+        const id = game.seats[index];
+        button.dataset.empty = String(id === null);
+        button.disabled = !replacing || id === null;
+        const label = id === null ? "빈자리" : code(id) + "번";
+        button.querySelector(".seat-label").textContent = label;
+        button.setAttribute("aria-label", replacing && id !== null ? label + " 내보내기" : (index + 1) + "번 자리, " + label);
+        paintPhoto(button.querySelector("img"), game.group, id);
+      });
+
+      $("decision").dataset.replacing = String(replacing);
+      $("decision").textContent = replacing
+        ? "이미 4명이 찼어요. 누굴 쫓아낼까요?"
+        : "이 사람을 내 테이블에 앉힐까요?";
+      $("sit").hidden = replacing;
+      $("skip").hidden = replacing;
+      $("cancel-replacement").hidden = !replacing;
+      $("undo").disabled = game.history.length === 0;
+    }
+
+    function choose(seatIndex) {
+      game.history.push(game.seats.slice());
+      if (seatIndex !== null) game.seats[seatIndex] = game.ids[game.index];
+      game.index++;
+      replacing = false;
+      if (game.index === game.ids.length) {
+        if (game.seats.includes(null)) {
+          showScreen("review", "review-title");
+        } else {
+          finishGame();
+        }
+        return;
+      }
+      renderGame();
+      $("sit").focus({preventScroll: true});
+    }
+
+    $("start").addEventListener("click", () => showScreen("setup", "setup-title"));
+    $("setup-back").addEventListener("click", () => showScreen("home", "start"));
+    $("setup-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const settings = new FormData(event.currentTarget);
+      startGame(settings.get("group"), Number(settings.get("count")));
+    });
+
+    $("sit").addEventListener("click", () => {
+      const emptySeat = game.seats.indexOf(null);
+      if (emptySeat !== -1) {
+        choose(emptySeat);
+        return;
+      }
+      replacing = true;
+      renderGame();
+      seatButtons[0].focus({preventScroll: true});
+    });
+    $("skip").addEventListener("click", () => choose(null));
+    $("review-candidates").addEventListener("click", () => {
+      game.ids = game.candidates.filter(id => !game.seats.includes(id));
+      game.index = 0;
+      game.history = [];
+      showScreen("game", "game-title");
+      renderGame();
+    });
+    $("finish-with-empty").addEventListener("click", finishGame);
+    $("cancel-replacement").addEventListener("click", () => {
+      replacing = false;
+      renderGame();
+      $("sit").focus({preventScroll: true});
+    });
+    $("undo").addEventListener("click", () => {
+      if (!game.history.length) return;
+      game.seats = game.history.pop();
+      game.index--;
+      replacing = false;
+      renderGame();
+      $("sit").focus({preventScroll: true});
+    });
+
+    function reset() {
+      $("setup-form").reset();
+      game = null;
+      replacing = false;
+      if ($("save-dialog").open) $("save-dialog").close();
+      $("save-preview").removeAttribute("src");
+      $("result-image").removeAttribute("src");
+      if (resultUrl) URL.revokeObjectURL(resultUrl);
+      resultUrl = "";
+      $("message").textContent = "";
+      showScreen("home", "start");
+    }
+    $("restart").addEventListener("click", reset);
+    $("replay").addEventListener("click", reset);
+
+    $("share").addEventListener("click", async () => {
+      const url = TEST_URL;
+      const shareText = TITLE + "\n" + url;
+      if (navigator.share) {
+        try {
+          await navigator.share({text: TITLE, url});
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(shareText);
+        $("message").textContent = "테스트 링크를 복사했어요.";
+      } catch {
+        window.prompt("공유할 테스트 링크를 복사해 주세요.", shareText);
+      }
+    });
+
+    const PIXEL_COLORS = {
+      R: "#bc3544", D: "#831a2c", G: "#347451", L: "#5ea56e",
+      Y: "#e3aa51", F: "#fff0b9", W: "#fff9e9", B: "#9f755f", I: "#82a5a0"
+    };
+    const PIXEL_ART = {
+      tree: [
+        ".....F.....", "....FYF....", ".....Y.....", "....LGL....",
+        "...LGYGL...", "..LGLGLGL..", "...GYGGR...", "..GRGGLGG..",
+        ".GGLGYGLGG.", "GGGRGGGGGGG", "....BBB....", "....BBB...."
+      ],
+      gift: [
+        "..RR...RR..", ".R..R.R..R.", "..RR.R.RR..", "....RRR....",
+        "RRRRYYRRRRR", "DDDDYYDDDDD", ".RRRYYRRRR.", ".RRRYYRRRR.",
+        ".RRRYYRRRR.", ".RRRYYRRRR.", ".DDDDDDDDD."
+      ],
+      flake: [
+        ".....I.....", "..I..I..I..", "...I.I.I...", "..IIIIIII..",
+        "...IIWII...", "IIIIWWWIIII", "...IIWII...", "..IIIIIII..",
+        "...I.I.I...", "..I..I..I..", ".....I....."
+      ],
+      star: [
+        ".....Y.....", ".....F.....", "....FFF....", "....FFF....",
+        "YFFFFWFFFFY", "..FFFFFFF..", "....FFF....", "....FFF....",
+        ".....F.....", ".....Y....."
+      ],
+      cake: [
+        ".....R.....", "....RYR....", ".....G.....", "..WWWWWWW..",
+        ".WWWFWWWWW.", ".RRWFRWWRR.", ".RRRRRRRRR.", ".WWWWWWWWW.",
+        ".RDRRDRRDR.", ".DDDDDDDDD.", "YYYYYYYYYYY", ".IIIIIIIII."
+      ],
+      cocoa: [
+        "..W.....W..", "...W...W...", "..W.....W..", ".FFFFFFFF..",
+        ".FBBBBBBF..", ".GRGGRGGGR.", ".GGGRGGGGRR", ".GRGGRGGG.R",
+        ".GGGGGGGRR.", "..GGGGGGG..", "YYYYYYYYYYY"
+      ],
+      candle: [
+        "....Y....", "...YY....", "...YFY...", "..YFWY...", "...YY....",
+        "....D....", "..WWWWW..", "..WWFWW..", "..RRFWW..", "..WRRWW..",
+        "..WWRRW..", "..WWFWW..", ".GGGGGGG.", "GGGYYGGGG", ".GGGGGGG."
+      ]
+    };
+
+    function paintPixels(ctx, icon, x, y, scale) {
+      PIXEL_ART[icon].forEach((row, dy) => {
+        for (let dx = 0; dx < row.length; dx++) {
+          const color = PIXEL_COLORS[row[dx]];
+          if (color) {
+            ctx.fillStyle = color;
+            ctx.fillRect(x + dx * scale, y + dy * scale, scale, scale);
+          }
+        }
+      });
+    }
+
+    document.querySelectorAll("canvas[data-pixel]").forEach(canvas => {
+      const icon = canvas.dataset.pixel;
+      canvas.width = PIXEL_ART[icon][0].length;
+      canvas.height = PIXEL_ART[icon].length;
+      paintPixels(canvas.getContext("2d"), icon, 0, 0, 1);
+    });
+
+    function drawResult(ids, images, group) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1180;
+      const ctx = canvas.getContext("2d");
+
+      function rectangle(x, y, w, h, fill, stroke) {
+        ctx.fillStyle = fill;
+        ctx.fillRect(x, y, w, h);
+        if (!stroke) return;
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x + 1, y + 1, w - 2, h - 2);
+      }
+
+      const fontFamily = 'Galmuri14, "Noto Sans CJK KR", "Malgun Gothic", sans-serif';
+
+      function label(value, x, y, size, color, align = "center") {
+        ctx.font = size + "px " + fontFamily;
+        ctx.fillStyle = color;
+        ctx.textAlign = align;
+        ctx.textBaseline = "middle";
+        ctx.fillText(value, x, y);
+      }
+
+      const pine = "#244c3b";
+      const red = "#ae2937";
+      const theme = group === "women"
+        ? {base: "#153d2d", accent: "#235c43", emptyFill: "#2d674d", paper: "#922f3e"}
+        : {base: "#811a2a", accent: red, emptyFill: "#a73443", paper: "#244e38"};
+      const gold = "#e4bd73";
+      const line = "#a68759";
+      const cream = "#fff2e4";
+
+      function drawGarland() {
+        ctx.beginPath();
+        ctx.moveTo(141, 174);
+        ctx.quadraticCurveTo(540, 227, 939, 174);
+        ctx.strokeStyle = gold;
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        const greeting = "MERRY CHRISTMAS";
+        for (let index = 0; index < greeting.length; index++) {
+          const letter = greeting[index];
+          if (letter === " ") continue;
+          const x = 204 + index * 48;
+          const offset = (x - 141) / 798;
+          const y = 174 + 106 * offset * (1 - offset) - 1;
+          ctx.beginPath();
+          ctx.moveTo(x - 19, y);
+          ctx.lineTo(x + 19, y);
+          ctx.lineTo(x + 19, y + 37);
+          ctx.lineTo(x, y + 31);
+          ctx.lineTo(x - 19, y + 37);
+          ctx.closePath();
+          ctx.fillStyle = index % 2 ? pine : red;
+          ctx.fill();
+          ctx.lineWidth = 1;
+          ctx.stroke();
+          label(letter, x, y + 15, 23, "#fff9e9");
+        }
+
+        paintPixels(ctx, "star", 119, 156, 4);
+        paintPixels(ctx, "star", 917, 156, 4);
+      }
+
+      rectangle(0, 0, 1080, 1180, theme.base, line);
+      rectangle(16, 126, 1048, 1038, theme.paper, gold);
+      rectangle(28, 138, 1024, 1014, theme.paper, gold);
+      rectangle(0, 121, 1080, 5, gold);
+
+      const preferredTitleSize = 47;
+      ctx.font = preferredTitleSize + "px " + fontFamily;
+      const titleWidth = ctx.measureText(TITLE).width;
+      const titleSize = Math.floor(preferredTitleSize * Math.min(1, 835 / titleWidth));
+      label(TITLE, 540, 60, titleSize, "#fffbf1");
+      paintPixels(ctx, "star", 50, 45, 3);
+      paintPixels(ctx, "star", 997, 45, 3);
+
+      ctx.save();
+      ctx.translate(0, -13);
+      drawGarland();
+      ctx.restore();
+      label("완성된 크리스마스 테이블", 540, 287, 44, cream);
+      for (const [icon, x, y, scale] of [
+        ["flake", 104, 252, 4], ["flake", 932, 252, 4],
+        ["star", 82, 413, 5], ["flake", 914, 444, 5],
+        ["gift", 91, 525, 5], ["tree", 923, 531, 6],
+        ["flake", 81, 788, 5], ["star", 926, 790, 5],
+        ["tree", 76, 932, 7], ["gift", 918, 952, 7]
+      ]) {
+        paintPixels(ctx, icon, x, y, scale);
+      }
+
+      const positions = [[204, 338], [598, 338], [204, 760], [598, 760]];
+      for (let index = 0; index < ids.length; index++) {
+        const [x, y] = positions[index];
+        const id = ids[index];
+        const image = images[index];
+        const size = 250;
+        const seatColor = index === 0 || index === 3 ? theme.accent : theme.base;
+        rectangle(x, y, 278, 318, seatColor, line);
+        rectangle(x + 14, y + 14, size, size, id === null ? theme.emptyFill : "#f3e7d0", gold);
+        if (id === null) {
+          paintPixels(ctx, "flake", x + 122, y + 75, 3);
+          label("텅", x + 139, y + 162, 62, cream);
+        } else if (image) {
+          const side = Math.min(image.naturalWidth, image.naturalHeight);
+          const left = (image.naturalWidth - side) / 2;
+          const top = (image.naturalHeight - side) / 2;
+          ctx.drawImage(image, left, top, side, side, x + 14, y + 14, size, size);
+        } else {
+          paintPixels(ctx, "star", x + 112, y + 114, 5);
+        }
+        if (id !== null) label(code(id) + "번", x + 139, y + 290, 28, cream);
+      }
+
+      ctx.beginPath();
+      ctx.ellipse(540, 718, 290, 33, 0, 0, Math.PI * 2);
+      ctx.save();
+      ctx.clip();
+      rectangle(250, 685, 580, 66, "#811a2a");
+      for (let x = 250; x < 830; x += 16) {
+        for (let y = 685; y < 751; y += 16) {
+          if (((x - 250 + y - 685) / 16) % 2 === 0) rectangle(x, y, 16, 16, "#bc4150");
+        }
+      }
+      ctx.restore();
+      ctx.strokeStyle = gold;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      for (const x of [367, 713]) {
+        ctx.beginPath();
+        ctx.ellipse(x, 721, 19, 10, 0, 0, Math.PI * 2);
+        ctx.fillStyle = cream;
+        ctx.fill();
+        ctx.stroke();
+      }
+      paintPixels(ctx, "cake", 345, 675, 4);
+      paintPixels(ctx, "cocoa", 691, 677, 4);
+      paintPixels(ctx, "candle", 463, 672, 4);
+      paintPixels(ctx, "candle", 518, 657, 5);
+      paintPixels(ctx, "candle", 581, 672, 4);
+      const resultAddress = TEST_URL.replace(/^https?:\/\//, "").toUpperCase();
+      rectangle(204, 1100, 672, 1, gold);
+      label(resultAddress, 540, 1127, 23, cream);
+      return canvas;
+    }
+
+    function pngBlob(canvas) {
+      return new Promise((resolve, reject) => {
+        canvas.toBlob(blob => {
+          if (blob) resolve(blob);
+          else reject(new Error("PNG encoding failed"));
+        }, "image/png");
+      });
+    }
+
+    async function finishGame() {
+      showScreen("loading", "loading-title");
+      const {group, seats} = game;
+      const ids = seats.slice();
+      const presentation = Promise.all([
+        new Promise(resolve => setTimeout(resolve, 3000)),
+        document.fonts.load("30px Galmuri14").catch(() => [])
+      ]);
+      const photos = ids.map(id => id === null ? null : loadPortrait(portraitPath(group, id)));
+      const [images] = await Promise.all([Promise.all(photos), presentation]);
+      try {
+        const blob = await pngBlob(drawResult(ids, images, group));
+        const file = new File([blob], "test439.png", {type: "image/png"});
+        resultUrl = URL.createObjectURL(file);
+      } catch {
+        if (location.protocol === "file:") {
+          $("loading-title").textContent = "사진이 담긴 결과는 웹 주소에서 열어 주세요.";
+        } else {
+          $("loading-title").textContent = "결과 이미지를 만들지 못했어요.";
+        }
+        const back = document.createElement("button");
+        back.className = "button outside";
+        back.type = "button";
+        back.textContent = "처음부터";
+        back.addEventListener("click", () => {
+          back.remove();
+          $("loading-title").textContent = "크리스마스 파티 준비 중";
+          reset();
+        });
+        $("loading").append(back);
+        back.focus({preventScroll: true});
+        return;
+      }
+      $("result-image").alt = "완성된 크리스마스 테이블. " + ids.map(id => id === null ? "빈자리" : code(id) + "번").join(", ");
+      $("result-image").src = resultUrl;
+      showScreen("result", "result-title");
+    }
+
+    $("save").addEventListener("click", () => {
+      if (!resultUrl) return;
+      $("save-preview").src = resultUrl;
+      $("save-dialog").showModal();
+    });
+  </script>
+</body>
+</html>

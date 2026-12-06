@@ -11,6 +11,8 @@
   <meta property="og:url" content="https://test-it.co.kr/test439">
   <meta property="og:title" content="테스트잇 크리스마스 이상형 테이블 테스트">
   <meta property="og:description" content="크리스마스 테이블엔 딱 네 자리. 마지막까지 함께 앉을 사람은?">
+  <meta property="og:image" content="https://test-it.co.kr/img_main439.png">
+  <meta property="og:image:alt" content="테스트잇 크리스마스 이상형 테이블 테스트">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
   <style>
@@ -77,70 +79,20 @@
     }
     .bar-mark { display: flex; align-items: center; gap: 7px; }
     .bar-mark canvas { width: 14px; height: auto; }
-    .cover {
-      position: relative;
-      overflow: hidden;
-      text-align: center;
-      background-color: #fff0e4;
-      padding: 33px 12px 26px;
-      border-bottom: 4px solid transparent;
-      border-image: var(--trim) 1;
-      isolation: isolate;
-    }
-    .cover::before {
-      content: ""; position: absolute; z-index: -1;
-      inset: 9px 9px 8px; border: 1px solid #d5b986; pointer-events: none;
-    }
-    .cover h1 { font-size: clamp(23px, 6.4vw, 40px); line-height: 1.3; letter-spacing: -.025em; color: var(--wine); }
-    .cover h1 span { display: block; margin-bottom: 8px; font-size: .46em; color: var(--red); letter-spacing: .08em; }
-    .cover p { font-size: clamp(11px, 3.2vw, 14px); color: var(--muted); margin: 18px 8px 0; }
-    .evergreen-sprig {
-      position: absolute; top: 12px; left: 12px; z-index: -1;
-      width: clamp(56px, 18vw, 108px); height: clamp(41px, 12vw, 64px);
-    }
-    .evergreen-sprig.right { left: auto; right: 12px; transform: scaleX(-1); }
-    .evergreen-sprig::before, .evergreen-sprig::after {
-      content: ""; position: absolute; top: 0; left: 0; width: 64%; height: 72%; background: var(--pine);
-      clip-path: polygon(0 0, 32% 16%, 27% 4%, 55% 31%, 52% 10%, 77% 49%, 75% 25%, 100% 85%, 55% 74%, 63% 62%, 26% 51%, 38% 40%, 9% 28%, 17% 21%);
-    }
-    .evergreen-sprig::after { left: 12%; top: 16%; transform: rotate(-39deg); background: var(--evergreen); }
-    .evergreen-sprig i { position: absolute; z-index: 1; width: 6px; height: 6px; top: 14px; left: 17px; border-radius: 50%; background: var(--red); }
-    .evergreen-sprig i:nth-child(2) { top: 20px; left: 21px; }
-    .evergreen-sprig i:nth-child(3) { top: 14px; left: 26px; }
+    .main-image { display: block; width: 100%; height: auto; }
     [data-pixel] { display: block; image-rendering: pixelated; }
-    .cover-pixels { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
-    .cover-pixels canvas { position: absolute; width: clamp(17px, 5vw, 31px); height: auto; }
-    .cover-pixels .top-left { left: 13%; top: 31%; }
-    .cover-pixels .top-right { right: 13%; top: 31%; }
-    .cover-pixels .middle-left { left: 9%; top: 52%; }
-    .cover-pixels .middle-right { right: 9%; top: 52%; }
-    .cover-pixels .bottom-left { left: 14%; bottom: 12%; }
-    .cover-pixels .bottom-right { right: 14%; bottom: 12%; }
     .table-candles { display: flex; align-items: flex-end; justify-content: center; gap: 5px; }
     .table-candles canvas { width: 16px; height: auto; }
     .table-candles canvas:nth-child(2) { width: 22px; }
     .table-top .table-candles { gap: 2px; }
     .table-top .table-candles canvas { width: 10px; }
     .table-top .table-candles canvas:nth-child(2) { width: 14px; }
-    .illustration { width: min(76%, 275px); margin: 24px auto 0; }
-    .place-row { display: flex; justify-content: space-around; padding: 0 13%; }
-    .place-row i {
-      display: block; width: 28%; height: 18px; border: 1px solid var(--line);
-      border-radius: 5px 5px 1px 1px; background: var(--red);
-    }
-    .place-row:last-child i { transform: rotate(180deg); }
-    .place-row:last-child i:first-child, .place-row:first-child i:last-child { background: var(--evergreen); }
-    .illustration-table, .table-top {
+    .table-top {
       color: var(--gold);
       background-color: var(--wine);
       background-image: repeating-conic-gradient(#ffd0b344 0% 25%, transparent 0% 50%);
       background-size: 16px 16px;
     }
-    .illustration-table {
-      width: 100%; height: 72px; margin: 6px auto; border: 1px solid var(--line);
-      border-radius: 50%; display: flex; align-items: center; justify-content: space-evenly;
-    }
-    .illustration-table i { width: 22px; height: 17px; border: 1px solid var(--gold); border-radius: 50%; background: var(--cream); }
     .outside { display: grid; gap: 8px; width: min(100%, 380px); margin: 14px auto 0; }
     .button {
       display: grid; place-items: center;
@@ -293,21 +245,9 @@
 
   <main>
     <section id="home" aria-labelledby="home-title">
-      <div class="window">
-        <div class="bar"><span>테스트잇</span><span class="bar-mark" aria-hidden="true"><canvas data-pixel="gift"></canvas><canvas data-pixel="flake"></canvas></span></div>
-        <div class="cover">
-          <div class="evergreen-sprig" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="evergreen-sprig right" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="cover-pixels" aria-hidden="true"><canvas class="top-left" data-pixel="flake"></canvas><canvas class="top-right" data-pixel="star"></canvas><canvas class="middle-left" data-pixel="tree"></canvas><canvas class="middle-right" data-pixel="gift"></canvas><canvas class="bottom-left" data-pixel="gift"></canvas><canvas class="bottom-right" data-pixel="tree"></canvas></div>
-          <h1 id="home-title"><span>테스트잇</span>크리스마스 이상형<br>테이블 테스트</h1>
-          <div class="illustration" aria-hidden="true">
-            <div class="place-row"><i></i><i></i></div>
-            <div class="illustration-table"><i></i><span class="table-candles"><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas><canvas data-pixel="candle"></canvas></span><i></i></div>
-            <div class="place-row"><i></i><i></i></div>
-          </div>
-          <p>크리스마스 테이블에 앉힐 수 있는 사람은 딱 네 명.</p>
-        </div>
-      </div>
+      <h1 id="home-title">
+        <img class="main-image" src="img_main439.png" width="1254" height="1254" alt="테스트잇 크리스마스 이상형 테이블 테스트" fetchpriority="high">
+      </h1>
       <div class="outside"><button id="start" type="button" class="button primary">테스트 시작하기</button></div>
     </section>
 
@@ -402,7 +342,7 @@
 
     <section id="result" aria-labelledby="result-title" hidden>
       <h2 id="result-title" class="sr-only" tabindex="-1">완성된 크리스마스 테이블</h2>
-      <img id="result-image" class="result-image" width="1080" height="1180" alt="">
+      <img id="result-image" class="result-image" width="1080" height="1552" alt="">
       <div class="outside">
         <button id="save" type="button" class="button primary">결과 이미지 저장하기</button>
         <button id="replay" type="button" class="button pink">다시 해보기</button>
@@ -442,13 +382,36 @@
       women: {folder: "./faces_women"}
     };
     const PORTRAIT_EXTENSION = "png";
+    // 각 사진에서 가장 두드러지는 인상. 배열의 첫 항목은 01.png에 해당합니다.
+    const FACE_TYPES = {
+      men: [
+        "여우상", "고양이상", "순둥상", "고양이상", "강아지상", "사슴상", "여우상", "토끼상",
+        "배우상", "모델상", "늑대상", "순둥상", "강아지상", "배우상", "사막여우상", "순둥상",
+        "배우상", "늑대상", "고양이상", "배우상", "토끼상", "사슴상", "순둥상", "늑대상",
+        "강아지상", "사막여우상", "강아지상", "사슴상", "토끼상", "양아치상", "고양이상", "토끼상",
+        "순둥상", "여우상", "고양이상", "늑대상", "강아지상", "배우상", "강아지상", "여우상",
+        "사막여우상", "배우상", "강아지상", "배우상", "사슴상", "순둥상", "강아지상", "배우상",
+        "강아지상", "여우상", "사슴상", "모델상", "늑대상", "사막여우상", "모델상", "토끼상",
+        "강아지상", "모델상", "양아치상", "강아지상", "배우상", "사슴상", "강아지상", "배우상"
+      ],
+      women: [
+        "강아지상", "강아지상", "모델상", "고양이상", "늑대상", "토끼상", "사슴상", "배우상",
+        "고양이상", "모델상", "여우상", "사막여우상", "고양이상", "여우상", "늑대상", "강아지상",
+        "순둥상", "고양이상", "배우상", "여우상", "강아지상", "토끼상", "고양이상", "사막여우상",
+        "순둥상", "순둥상", "토끼상", "배우상", "모델상", "순둥상", "배우상", "토끼상",
+        "강아지상", "사슴상", "고양이상", "사슴상", "사슴상", "강아지상", "순둥상", "여우상",
+        "강아지상", "강아지상", "모델상", "사슴상", "순둥상", "여우상", "늑대상", "순둥상",
+        "여우상", "배우상", "토끼상", "토끼상", "배우상", "강아지상", "순둥상", "고양이상",
+        "사막여우상", "늑대상", "사막여우상", "배우상", "사막여우상", "강아지상", "배우상", "토끼상"
+      ]
+    };
 
     const $ = id => document.getElementById(id);
     const screens = ["home", "setup", "game", "review", "loading", "result"];
     const portraits = new Map();
     let game;
     let replacing = false;
-    let resultUrl = "";
+    let resultPngUrl = "";
 
     function showScreen(name, focusId) {
       for (const screen of screens) $(screen).hidden = screen !== name;
@@ -614,8 +577,7 @@
       if ($("save-dialog").open) $("save-dialog").close();
       $("save-preview").removeAttribute("src");
       $("result-image").removeAttribute("src");
-      if (resultUrl) URL.revokeObjectURL(resultUrl);
-      resultUrl = "";
+      resultPngUrl = "";
       $("message").textContent = "";
       showScreen("home", "start");
     }
@@ -702,10 +664,43 @@
       paintPixels(canvas.getContext("2d"), icon, 0, 0, 1);
     });
 
-    function drawResult(ids, images, group) {
+    function summarizeFaceTaste(ids, group) {
+      const counts = new Map();
+      for (const id of ids) {
+        if (id === null) continue;
+        const type = FACE_TYPES[group][id - 1];
+        counts.set(type, (counts.get(type) || 0) + 1);
+      }
+      const total = ids.filter(id => id !== null).length;
+      const ranked = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+      const peak = ranked[0]?.[1] ?? 0;
+      const leaders = ranked.filter(([, count]) => count === peak).map(([type]) => type);
+      let headline = leaders.join(" · ");
+      if (!total) headline = "앉힌 사람이 없어요";
+      else if (total === 1) headline += "을 골랐어요";
+      else if (total > 1 && peak === 1) headline = "여러 얼굴상을 골랐어요";
+      else if (leaders.length === 1) headline += "을 가장 많이 골랐어요";
+      else headline += " 공동 1위";
+
+      const detail = ranked.map(([type, count]) => type + " " + count + "명").join("  ·  ");
+      const grades = [
+        "아직 판단하기 어려워요", "골고루 끌리는 편", "겹치는 취향이 있어요",
+        "소나무에 가까운 취향", "완전한 소나무 취향"
+      ];
+      let level = 0;
+      if (total >= 2) {
+        if (peak === total) level = 4;
+        else if (peak / total >= .75) level = 3;
+        else if (peak > 1) level = 2;
+        else level = 1;
+      }
+      return {total, headline, detail, level, grade: grades[level]};
+    }
+
+    function drawResult(ids, images, group, taste) {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1180;
+      canvas.height = 1552;
       const ctx = canvas.getContext("2d");
 
       function rectangle(x, y, w, h, fill, stroke) {
@@ -769,9 +764,9 @@
         paintPixels(ctx, "star", 917, 156, 4);
       }
 
-      rectangle(0, 0, 1080, 1180, theme.base, line);
-      rectangle(16, 126, 1048, 1038, theme.paper, gold);
-      rectangle(28, 138, 1024, 1014, theme.paper, gold);
+      rectangle(0, 0, 1080, 1552, theme.base, line);
+      rectangle(16, 126, 1048, 1410, theme.paper, gold);
+      rectangle(28, 138, 1024, 1386, theme.paper, gold);
       rectangle(0, 121, 1080, 5, gold);
 
       const preferredTitleSize = 47;
@@ -846,25 +841,37 @@
       paintPixels(ctx, "candle", 463, 672, 4);
       paintPixels(ctx, "candle", 518, 657, 5);
       paintPixels(ctx, "candle", 581, 672, 4);
-      const resultAddress = TEST_URL.replace(/^https?:\/\//, "").toUpperCase();
-      rectangle(204, 1100, 672, 1, gold);
-      label(resultAddress, 540, 1127, 23, cream);
-      return canvas;
-    }
+      rectangle(104, 1103, 872, 1, gold);
+      label("나의 크리스마스 취향 카드", 540, 1150, 38, cream);
+      paintPixels(ctx, "star", 166, 1131, 3);
+      paintPixels(ctx, "star", 881, 1131, 3);
 
-    function pngBlob(canvas) {
-      return new Promise((resolve, reject) => {
-        canvas.toBlob(blob => {
-          if (blob) resolve(blob);
-          else reject(new Error("PNG encoding failed"));
-        }, "image/png");
-      });
+      label("최종 선택 " + taste.total + "명 기준", 540, 1192, 24, gold);
+      label(taste.headline, 540, 1240, 44, cream);
+      if (taste.detail) label(taste.detail, 540, 1288, 27, cream);
+      rectangle(194, 1320, 692, 1, gold);
+
+      label("취향 소나무", 540, 1351, 27, gold);
+      if (taste.level) {
+        for (let index = 0; index < 4; index++) {
+          ctx.globalAlpha = index < taste.level ? 1 : .23;
+          paintPixels(ctx, "tree", 452 + index * 48, 1375, 3);
+        }
+        ctx.globalAlpha = 1;
+      }
+      label(taste.grade, 540, taste.level ? 1442 : 1400, 33, cream);
+
+      const resultAddress = TEST_URL.replace(/^https?:\/\//, "").toUpperCase();
+      rectangle(204, 1475, 672, 1, gold);
+      label(resultAddress, 540, 1501, 23, cream);
+      return canvas;
     }
 
     async function finishGame() {
       showScreen("loading", "loading-title");
       const {group, seats} = game;
       const ids = seats.slice();
+      const taste = summarizeFaceTaste(ids, group);
       const presentation = Promise.all([
         new Promise(resolve => setTimeout(resolve, 3000)),
         document.fonts.load("30px Galmuri14").catch(() => [])
@@ -872,9 +879,9 @@
       const photos = ids.map(id => id === null ? null : loadPortrait(portraitPath(group, id)));
       const [images] = await Promise.all([Promise.all(photos), presentation]);
       try {
-        const blob = await pngBlob(drawResult(ids, images, group));
-        const file = new File([blob], "test439.png", {type: "image/png"});
-        resultUrl = URL.createObjectURL(file);
+        const pngUrl = drawResult(ids, images, group, taste).toDataURL("image/png");
+        if (!pngUrl.startsWith("data:image/png;base64,")) throw new Error("PNG encoding failed");
+        resultPngUrl = pngUrl;
       } catch {
         if (location.protocol === "file:") {
           $("loading-title").textContent = "사진이 담긴 결과는 웹 주소에서 열어 주세요.";
@@ -894,16 +901,18 @@
         back.focus({preventScroll: true});
         return;
       }
-      $("result-image").alt = "완성된 크리스마스 테이블. " + ids.map(id => id === null ? "빈자리" : code(id) + "번").join(", ");
-      $("result-image").src = resultUrl;
+      $("result-image").alt = "완성된 크리스마스 테이블. " + ids.map(id => id === null ? "빈자리" : code(id) + "번").join(", ")
+        + ". 크리스마스 취향 카드. " + taste.headline + ". " + (taste.detail ? taste.detail + ". " : "") + "취향 소나무. " + taste.grade;
+      $("result-image").src = resultPngUrl;
       showScreen("result", "result-title");
     }
 
     $("save").addEventListener("click", () => {
-      if (!resultUrl) return;
-      $("save-preview").src = resultUrl;
+      if (!resultPngUrl) return;
+      $("save-preview").src = resultPngUrl;
       $("save-dialog").showModal();
     });
+    $("save-dialog").addEventListener("close", () => $("save-preview").removeAttribute("src"));
   </script>
 </body>
 </html>

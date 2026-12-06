@@ -77,6 +77,9 @@
       color: var(--white);
       letter-spacing: .06em;
     }
+    #game .bar { gap: 8px; }
+    #game-title { font-size: clamp(9px, 3.1vw, 15px); letter-spacing: 0; white-space: nowrap; }
+    #progress-label { flex: none; white-space: nowrap; }
     .bar-mark { display: flex; align-items: center; gap: 7px; }
     .bar-mark canvas { width: 14px; height: auto; }
     .main-image { display: block; width: 100%; height: auto; }
@@ -285,7 +288,7 @@
     <section id="game" aria-labelledby="game-title" hidden>
       <div class="window">
         <div class="bar">
-          <h2 id="game-title" tabindex="-1" style="font-size: inherit">이상형 테이블</h2>
+          <h2 id="game-title" tabindex="-1">테스트잇 크리스마스 이상형 테이블 테스트</h2>
           <span id="progress-label"></span>
         </div>
         <div class="game-track" aria-hidden="true"><div id="progress-fill" class="game-fill"></div></div>
@@ -342,7 +345,7 @@
 
     <section id="result" aria-labelledby="result-title" hidden>
       <h2 id="result-title" class="sr-only" tabindex="-1">완성된 크리스마스 테이블</h2>
-      <img id="result-image" class="result-image" width="1080" height="1680" alt="">
+      <img id="result-image" class="result-image" width="1080" height="1638" alt="">
       <div class="outside">
         <button id="save" type="button" class="button primary">결과 이미지 저장하기</button>
         <button id="replay" type="button" class="button pink">다시 해보기</button>
@@ -700,7 +703,7 @@
     function drawResult(ids, images, group, taste) {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1680;
+      canvas.height = 1638;
       const ctx = canvas.getContext("2d");
 
       function rectangle(x, y, w, h, fill, stroke) {
@@ -852,9 +855,9 @@
       ctx.save();
       ctx.translate(0, 128);
       rectangle(104, 1103, 872, 1, gold);
-      label("나의 크리스마스 취향 카드", 540, 1150, 38, cream);
-      paintPixels(ctx, "star", 166, 1131, 3);
-      paintPixels(ctx, "star", 881, 1131, 3);
+      ctx.translate(0, -42);
+      paintPixels(ctx, "star", 166, 1173, 3);
+      paintPixels(ctx, "star", 881, 1173, 3);
 
       label("최종 선택 " + taste.total + "명 기준", 540, 1192, 24, gold);
       label(taste.headline, 540, 1240, 44, cream);
@@ -913,7 +916,7 @@
         return;
       }
       $("result-image").alt = "완성된 크리스마스 테이블. " + ids.map(id => id === null ? "빈자리" : code(id) + "번").join(", ")
-        + ". 크리스마스 취향 카드. " + taste.headline + ". " + (taste.detail ? taste.detail + ". " : "") + "취향 소나무. " + taste.grade;
+        + ". " + taste.headline + ". " + (taste.detail ? taste.detail + ". " : "") + "취향 소나무. " + taste.grade;
       $("result-image").src = resultPngUrl;
       showScreen("result", "result-title");
     }

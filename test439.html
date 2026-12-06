@@ -342,7 +342,7 @@
 
     <section id="result" aria-labelledby="result-title" hidden>
       <h2 id="result-title" class="sr-only" tabindex="-1">완성된 크리스마스 테이블</h2>
-      <img id="result-image" class="result-image" width="1080" height="1552" alt="">
+      <img id="result-image" class="result-image" width="1080" height="1680" alt="">
       <div class="outside">
         <button id="save" type="button" class="button primary">결과 이미지 저장하기</button>
         <button id="replay" type="button" class="button pink">다시 해보기</button>
@@ -700,7 +700,7 @@
     function drawResult(ids, images, group, taste) {
       const canvas = document.createElement("canvas");
       canvas.width = 1080;
-      canvas.height = 1552;
+      canvas.height = 1680;
       const ctx = canvas.getContext("2d");
 
       function rectangle(x, y, w, h, fill, stroke) {
@@ -764,9 +764,9 @@
         paintPixels(ctx, "star", 917, 156, 4);
       }
 
-      rectangle(0, 0, 1080, 1552, theme.base, line);
-      rectangle(16, 126, 1048, 1410, theme.paper, gold);
-      rectangle(28, 138, 1024, 1386, theme.paper, gold);
+      rectangle(0, 0, canvas.width, canvas.height, theme.base, line);
+      rectangle(16, 126, 1048, canvas.height - 142, theme.paper, gold);
+      rectangle(28, 138, 1024, canvas.height - 166, theme.paper, gold);
       rectangle(0, 121, 1080, 5, gold);
 
       const preferredTitleSize = 47;
@@ -784,37 +784,43 @@
       label("완성된 크리스마스 테이블", 540, 287, 44, cream);
       for (const [icon, x, y, scale] of [
         ["flake", 104, 252, 4], ["flake", 932, 252, 4],
-        ["star", 82, 413, 5], ["flake", 914, 444, 5],
-        ["gift", 91, 525, 5], ["tree", 923, 531, 6],
-        ["flake", 81, 788, 5], ["star", 926, 790, 5],
-        ["tree", 76, 932, 7], ["gift", 918, 952, 7]
+        ["star", 66, 413, 5], ["flake", 965, 444, 5],
+        ["gift", 67, 525, 5], ["tree", 966, 531, 6],
+        ["flake", 66, 848, 5], ["star", 966, 850, 5],
+        ["tree", 54, 995, 7], ["gift", 965, 1015, 7]
       ]) {
         paintPixels(ctx, icon, x, y, scale);
       }
 
-      const positions = [[204, 338], [598, 338], [204, 760], [598, 760]];
+      const photoSize = 320;
+      const photoInset = 14;
+      const seatWidth = photoSize + 2 * photoInset;
+      const seatHeight = photoSize + 68;
+      const positions = [[136, 338], [596, 338], [136, 818], [596, 818]];
       for (let index = 0; index < ids.length; index++) {
         const [x, y] = positions[index];
         const id = ids[index];
         const image = images[index];
-        const size = 250;
+        const centerX = x + seatWidth / 2;
         const seatColor = index === 0 || index === 3 ? theme.accent : theme.base;
-        rectangle(x, y, 278, 318, seatColor, line);
-        rectangle(x + 14, y + 14, size, size, id === null ? theme.emptyFill : "#f3e7d0", gold);
+        rectangle(x, y, seatWidth, seatHeight, seatColor, line);
+        rectangle(x + photoInset, y + photoInset, photoSize, photoSize, id === null ? theme.emptyFill : "#f3e7d0", gold);
         if (id === null) {
-          paintPixels(ctx, "flake", x + 122, y + 75, 3);
-          label("텅", x + 139, y + 162, 62, cream);
+          paintPixels(ctx, "flake", centerX - 17, y + 110, 3);
+          label("텅", centerX, y + photoInset + photoSize / 2, 62, cream);
         } else if (image) {
           const side = Math.min(image.naturalWidth, image.naturalHeight);
           const left = (image.naturalWidth - side) / 2;
           const top = (image.naturalHeight - side) / 2;
-          ctx.drawImage(image, left, top, side, side, x + 14, y + 14, size, size);
+          ctx.drawImage(image, left, top, side, side, x + photoInset, y + photoInset, photoSize, photoSize);
         } else {
-          paintPixels(ctx, "star", x + 112, y + 114, 5);
+          paintPixels(ctx, "star", centerX - 27, y + 149, 5);
         }
-        if (id !== null) label(code(id) + "번", x + 139, y + 290, 28, cream);
+        if (id !== null) label(code(id) + "번", centerX, y + photoSize + 40, 28, cream);
       }
 
+      ctx.save();
+      ctx.translate(0, 58);
       ctx.beginPath();
       ctx.ellipse(540, 718, 290, 33, 0, 0, Math.PI * 2);
       ctx.save();
@@ -841,6 +847,10 @@
       paintPixels(ctx, "candle", 463, 672, 4);
       paintPixels(ctx, "candle", 518, 657, 5);
       paintPixels(ctx, "candle", 581, 672, 4);
+      ctx.restore();
+
+      ctx.save();
+      ctx.translate(0, 128);
       rectangle(104, 1103, 872, 1, gold);
       label("나의 크리스마스 취향 카드", 540, 1150, 38, cream);
       paintPixels(ctx, "star", 166, 1131, 3);
@@ -864,6 +874,7 @@
       const resultAddress = TEST_URL.replace(/^https?:\/\//, "").toUpperCase();
       rectangle(204, 1475, 672, 1, gold);
       label(resultAddress, 540, 1501, 23, cream);
+      ctx.restore();
       return canvas;
     }
 

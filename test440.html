@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5522499110435321" crossorigin="anonymous"></script>
+<title>테스트잇 아이돌 그룹 제작 테스트</title>
+<meta name="description" content="내가 아이돌 제작자라면? 얼굴부터 포지션까지 정해 내 그룹을 데뷔시켜 보자.">
+<link rel="canonical" href="https://test-it.co.kr/test440">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://test-it.co.kr/test440">
+<meta property="og:title" content="테스트잇 아이돌 그룹 제작 테스트">
+<meta property="og:description" content="내가 고른 멤버들, 데뷔하고 무슨 일이 벌어질까?">
+<!-- 메인 이미지 업로드 후 사용: <meta property="og:image" content="https://test-it.co.kr/img_main440.png"> -->
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+:root{--ink:#352c4d;--line:#6f6091;--lav:#eee8ff;--pink:#f9e2ee;--mint:#def3ec;--paper:#fffcff;--yellow:#fff2be}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.55 Galmuri14,"Malgun Gothic",sans-serif}
+a{color:inherit;text-decoration:none}
+h1,h2,p,figure{margin:0}
+h1,h2{font-weight:400;word-break:keep-all}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default;opacity:.5}
+:focus-visible{outline:2px solid #6751a1;outline-offset:3px}
+.site-header{border-bottom:1px solid #ded5eb;background:#faf6ff}
+.header-inner{max-width:900px;height:55px;margin:auto;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.site-nav{display:flex;gap:clamp(12px,4vw,25px);font-size:13px;white-space:nowrap}
+main{width:min(100% - 28px,550px);margin:32px auto 0}
+.window{border:1px solid var(--line);background:var(--paper)}
+.bar{min-height:36px;padding:7px 13px;background:var(--lav);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+.content{padding:clamp(15px,4vw,25px)}
+.cover{position:relative;overflow:hidden;text-align:center;padding:28px 12px 38px;background:#f3edff}
+.cover h1{font-size:clamp(24px,6vw,43px);line-height:1.2;letter-spacing:-.03em}
+.cover-mark{display:block;font-size:14px;letter-spacing:.19em;margin-bottom:9px}
+.cover p{font-size:13px;margin-top:19px}
+.cover-art{display:block;width:min(82%,320px);margin:4px auto 13px;image-rendering:pixelated}
+.actions{display:grid;gap:8px;margin:13px auto 0;width:min(100%,390px)}
+.button{display:block;width:100%;text-align:center;border:1px solid var(--line);background:#fff;padding:10px 12px;min-height:44px;line-height:1.5}
+.primary{background:#dfd2ff}
+.pink{background:var(--pink)}
+.mint{background:var(--mint)}
+.yellow{background:var(--yellow)}
+.hint,.status{font-size:13px;color:#5f5475}
+.heading{font-size:clamp(19px,4.8vw,25px);margin-bottom:8px}
+fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.options{display:flex;gap:6px;flex-wrap:wrap}
+.options label{flex:1;min-width:max-content}
+.options input{position:absolute;opacity:0}
+.options span{display:block;text-align:center;padding:9px 8px;border:1px solid #c9bddb;background:white}
+.options input:checked+span{border-color:var(--line);background:var(--lav)}
+.options input:focus-visible+span{outline:2px solid #6751a1;outline-offset:2px}
+#setup select,#group-name,.roles select{width:100%;min-width:0;background:white;border:1px solid #b9aacc;padding:8px}
+#group-name{font-size:17px}
+.name-random{margin-top:8px}
+#mixed-hint{margin-top:6px}
+.game-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start}
+.game-head .status{white-space:nowrap;padding-top:4px}
+progress{display:block;width:100%;height:7px;margin:4px 0 15px;appearance:none;border:0;background:var(--lav)}
+progress::-webkit-progress-bar{background:var(--lav)}
+progress::-webkit-progress-value{background:#9884c9}
+progress::-moz-progress-bar{background:#9884c9}
+.audition-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.audition-grid .portrait{aspect-ratio:1/1;object-position:center 34%}
+.audition-grid .pick span{padding:4px 3px}
+.audition-grid .pick-copy{font-size:12px}
+.pick[aria-pressed="true"]{background:var(--pink);outline:2px solid var(--line);outline-offset:-2px}
+.pick[aria-pressed="true"] .pick-copy{background:var(--lav)}
+.audition-note{margin:0 0 8px}
+.audition-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:7px}
+.selection{margin-top:13px;border-top:1px solid #d9cce7;padding-top:8px}
+.selection figure{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.selected-list{display:flex;gap:4px;flex-wrap:wrap}
+.selected-list button{background:var(--lav);border:1px solid #b9aacc;padding:4px 6px;font-size:12px}
+#audition-feedback{margin-top:7px}
+#audition-feedback:empty{margin-top:0}
+@media(min-width:600px){.audition-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.pick{display:grid;gap:0;padding:0;min-width:0;border:1px solid var(--line);background:white}
+.pick:hover{background:var(--pink)}
+.pick:disabled{opacity:1}
+.portrait{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;background:var(--lav)}
+.pick span{padding:7px 3px;text-align:center}
+.pick .pick-copy{border-top:1px solid #c5b8d9;padding:5px 3px;font-size:12px}
+.minis{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:10px 0 16px}
+.minis .portrait{width:clamp(35px,11vw,62px);border:1px solid #bbb0ce}
+.group-label{display:block;margin:8px 0 5px}
+.roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:13px 0}
+.role-card{background:white;border:1px solid #b9aacc;min-width:0}
+.role-card .portrait{aspect-ratio:4/3;object-position:center 34%}
+.role-card div{padding:7px}
+.role-card label{display:block;font-size:13px}
+.role-card select{margin:4px 0;font-size:13px}
+.role-card p{font-size:13px;margin-bottom:2px}
+.leads{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.leads label{font-size:13px}
+.loading{text-align:center;padding:15px 12px 20px;background:#f6efff}
+.debut-stage{display:block;width:100%;height:auto;margin:0 auto 15px;image-rendering:pixelated;border:1px solid #514173}
+.loading .heading{margin:0}
+#result-image,#save-preview{display:block;width:100%;height:auto}
+#save-image-link{display:block}
+#result-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#result-status,.guide{text-align:center}
+dialog{width:min(94vw,480px);max-height:90dvh;color:var(--ink);padding:0;border:1px solid var(--line);background:white}
+dialog::backdrop{background:#2720399c}
+dialog .guide{padding:9px;font-size:13px}
+dialog .close{border:1px solid var(--line);background:white;padding:0 8px}
+.coupang{width:min(100%,350px);height:150px;margin:30px auto 16px;overflow:hidden;text-align:center}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <a class="brand" href="https://test-it.co.kr/">테스트잇</a>
+  <nav class="site-nav" aria-label="카테고리"><a href="https://test-it.co.kr/test.html">성격</a><a href="https://test-it.co.kr/face.html">얼굴</a><a href="https://test-it.co.kr/etc.html">그외</a><a href="https://test-it.co.kr/saju.html">사주</a></nav>
+</div></header>
+<main>
+  <section id="home">
+    <div class="window"><div class="bar"><span>테스트잇</span><span aria-hidden="true">─ □ ×</span></div>
+      <div class="cover">
+        <canvas class="cover-art" id="cover-art" width="160" height="72" aria-hidden="true"></canvas>
+        <h1><span class="cover-mark">테스트잇</span>아이돌 그룹 제작 테스트</h1>
+        <p>아이돌 제작자가 되어 멤버를 뽑고 데뷔시켜 보세요.</p>
+      </div>
+    </div>
+    <div class="actions"><button class="button primary" id="start" type="button">시작하기</button></div>
+  </section>
+  <section id="setup" hidden>
+    <div class="window"><div class="bar">아이돌 그룹 제작 준비</div>
+      <form class="content" id="setup-form">
+        <fieldset><legend id="setup-title" tabindex="-1">어떤 그룹을 만들까요?</legend>
+          <div class="options">
+            <label><input type="radio" name="group" value="men" checked><span>남자 아이돌</span></label>
+            <label><input type="radio" name="group" value="women"><span>여자 아이돌</span></label>
+            <label><input type="radio" name="group" value="mixed"><span>혼성 그룹</span></label>
+          </div>
+        </fieldset>
+        <fieldset><legend>몇 명으로 데뷔할까요?</legend>
+          <select aria-label="데뷔 인원" name="size"><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select>
+        </fieldset>
+        <fieldset><legend>몇 강부터 시작할까요?</legend>
+          <div class="options">
+            <label><input type="radio" name="count" value="32" checked><span>32강</span></label>
+            <label><input type="radio" name="count" value="64"><span>64강</span></label>
+          </div>
+          <p id="mixed-hint" class="hint" hidden></p>
+        </fieldset>
+        <button class="button primary" type="submit">오디션 시작</button>
+      </form>
+    </div>
+  </section>
+  <section id="game" hidden>
+    <div class="window"><div class="bar">연습생 오디션</div>
+      <div class="content">
+        <div class="game-head"><h2 class="heading" id="game-title" tabindex="-1">오디션</h2><p class="status" id="progress-label" aria-live="polite"></p></div>
+        <progress id="progress" aria-label="오디션 진행률"></progress>
+        <p class="hint audition-note">마음에 드는 연습생을 선택하거나 다음 4명을 보세요.</p>
+        <div class="audition-grid">
+          <button class="pick" type="button" data-pick="0" aria-pressed="false"><img class="portrait" alt=""><span></span><span class="pick-copy">선택하기</span></button>
+          <button class="pick" type="button" data-pick="1" aria-pressed="false"><img class="portrait" alt=""><span></span><span class="pick-copy">선택하기</span></button>
+          <button class="pick" type="button" data-pick="2" aria-pressed="false"><img class="portrait" alt=""><span></span><span class="pick-copy">선택하기</span></button>
+          <button class="pick" type="button" data-pick="3" aria-pressed="false"><img class="portrait" alt=""><span></span><span class="pick-copy">선택하기</span></button>
+        </div>
+        <div class="selection">
+          <figure><figcaption class="hint" id="selection-count" aria-live="polite"></figcaption><div id="selected-list" class="selected-list"></div></figure>
+          <p class="hint" id="audition-feedback" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="actions audition-buttons">
+      <button type="button" class="button" id="previous-page">이전 4명</button>
+      <button type="button" class="button primary" id="next-page">다음 4명 보기</button>
+    </div>
+  </section>
+  <section id="naming" hidden>
+    <div class="window"><div class="bar">최종 라인업 확정</div>
+      <form id="name-form" class="content">
+        <h2 class="heading" id="name-title" tabindex="-1">이 아이돌 그룹의 이름을 만들어주세요</h2>
+        <div id="minis" class="minis"></div>
+        <label for="group-name" class="group-label">그룹명</label>
+        <input id="group-name" maxlength="18" placeholder="최대 18자" autocomplete="off" required>
+        <button class="button name-random" id="random-group-name" type="button">랜덤으로 정하기</button>
+        <p class="hint" id="name-hint" role="status"></p>
+        <div class="actions"><button class="button primary" type="submit">포지션 정하기</button></div>
+      </form>
+    </div>
+    <div class="actions"><button type="button" class="button" id="return-to-cast">멤버 다시 고르기</button></div>
+  </section>
+  <section id="positions" hidden>
+    <div class="window"><div class="bar" id="positions-bar">포지션 배정</div>
+      <form id="position-form" class="content">
+        <h2 class="heading" id="position-title" tabindex="-1">멤버들의 포지션을 정해주세요</h2>
+        <p class="hint">센터와 리더는 포지션과 별도로 고를 수 있음.</p>
+        <button class="button name-random" id="random-positions" type="button">포지션 랜덤으로 정하기</button>
+        <div class="roles" id="roles"></div>
+        <div class="leads">
+          <label>센터<select id="center" required></select></label>
+          <label>리더<select id="leader" required></select></label>
+        </div>
+        <div class="actions"><button class="button primary" type="submit">데뷔시키기</button></div>
+      </form>
+    </div>
+    <div class="actions"><button class="button" id="rename" type="button">그룹명 수정</button></div>
+  </section>
+  <section id="loading" hidden>
+    <div class="window"><div class="bar">데뷔 준비</div><div class="loading">
+      <canvas class="debut-stage" id="debut-stage" width="180" height="100" aria-hidden="true"></canvas>
+      <h2 class="heading" id="loading-title" tabindex="-1">첫 무대를 준비하는 중</h2>
+    </div></div>
+  </section>
+  <section id="result" hidden>
+    <h2 id="result-title" tabindex="-1">데뷔 결과</h2>
+    <div class="window"><img id="result-image" alt=""></div>
+    <div class="actions">
+      <button class="button primary" id="save" type="button">결과 이미지 저장하기</button>
+      <button class="button pink" id="restart" type="button">다시 해보기</button>
+      <a class="button mint" href="https://test-it.co.kr/">다른 테스트 해보기</a>
+      <button class="button yellow" id="share" type="button">테스트 공유하기</button>
+      <p class="status" id="result-status" role="status"></p>
+    </div>
+  </section>
+  <div class="coupang">
+    <script src="https://ads-partners.coupang.com/g.js"></script>
+    <script>
+      if(window.PartnersCoupang){
+        new PartnersCoupang.G({id:798186,trackingCode:"AF4391881",subId:null,template:"carousel",width:"350",height:"150"});
+      }
+    </script>
+  </div>
+</main>
+<dialog id="save-dialog" aria-labelledby="save-title">
+  <div class="bar"><span id="save-title">결과 이미지</span><form method="dialog"><button class="close" aria-label="닫기">×</button></form></div>
+  <p class="guide">이미지를 누르면 PNG 파일로 저장돼요.<br>우클릭하거나 꾹 눌러서도 저장할 수 있어요.</p>
+  <a id="save-image-link" download="test440-result.png" aria-label="데뷔 결과 이미지 PNG로 저장">
+    <img id="save-preview" alt="저장할 데뷔 결과 이미지">
+  </a>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const TEST_URL = "https://test-it.co.kr/test440";
+const GROUPS = {men:"남자 아이돌",women:"여자 아이돌",mixed:"혼성 그룹"};
+const ROLES = {vocal:"보컬",rap:"랩",dance:"댄스"};
+const GROUP_NAME_COMBINATIONS = [
+  {
+    prefix:"루미 달빛 새벽 푸른 여름 은빛 노을 별빛 분홍 초록 구름 파란 보랏빛 흰빛 자정 햇살 물빛 봄빛 새하얀 한낮",
+    suffix:"편지 항로 신호 파도 궤도 마중 산책 기록 주파수 잔상 정류장 조각 물결 장면 우체국 방과후 첫소절",
+    separator:" "
+  },
+  {
+    prefix:"슈가 코튼 베리 체리 소다 레몬 피치 멜로 버블 라임 라일락 민트 푸딩 젤리 루나 플럼 허니 스파클 캔디 키라",
+    suffix:"팝 웨이브 노트 라디오 포켓 트랙 필름 테이프 시그널 클럽 밤 빔 플래시 스텝 나잇 드림 페이즈",
+    separator:""
+  },
+  {
+    prefix:"Neon Lunar Mirror Velvet Ivory Orbit Violet Indigo Nova Silver Paper Static Retro Zero Night Amber Electric Echo Crimson Prism",
+    suffix:"Line Room Hour Signal Archive Cast Mode Loop Track Wave City Scene Frame Phase Drive Parade Theory",
+    separator:" "
+  },
+  {
+    prefix:"NOVA LUX ARIA ECHO AERO HALO IRIS FABLE MUSE PULSE ONYX TEMPO NOIR AZURE VANTA OPAL VIVID CHIME SOLA LYRA",
+    suffix:"ONE NOTE VIBE CODE CLUB BEAT LAB UNIT DISCO DOT FIVE PLAY POP TAPE LENS 404",
+    separator:"-"
+  }
+];
+const GROUP_NAMES = [...new Set([
+  "달의 주파수","데이라이트","루미노트","오프비트","미드나잇 클럽","스테레오 키스","플래시포인트",
+  "필름로그","포켓스타","애프터글로우","하이틴 코드","스위치온","올나잇","썬더테이프","먼데이문",
+  "퍼스트 프레임","구름 아래서","내일의 멤버","네모난 여름","낮잠 클럽","두 번째 달","일곱 번째 행성",
+  "널 처음 본 여름","여운만 남기고","반짝이는 오후","시차","아지트","일기장","먼 곳의 우리","새벽 배송",
+  "한밤의 요일","필름 한 장","굿나잇 서울","더스트 블루","버터플라이 룸","펄스 체크","홀리데이 라인",
+  "OFFSCREEN","MONOCHROME","NO REPLAY","SIDE A","ROOM 9","MADE IN MAY","PRELUDE","TINY RIOT",
+  ...GROUP_NAME_COMBINATIONS.flatMap(({prefix,suffix,separator})=>
+    prefix.split(" ").flatMap(first=>suffix.split(" ").map(last=>first+separator+last)))
+].filter(name=>name.length<=18))];
+let randomGroupNamePool=[];
+const PNG_PREFIX="data:image/png;base64,";
+const TONES = ["청량","단정","몽환","도회적","강렬","발랄","우아","시크"];
+const PERSONAS = ["중재형","순한형","마이페이스","승부욕","직설형"];
+const SCREENS = ["home","setup","game","naming","positions","loading","result"];
+const PORTRAIT_FILES = {men:["test440_men","male","남자"],women:["test440_women","female","여자"]};
+const photoCache = new Map();
+let game;
+let resultPngUrl="";
+let debutStageTimer;
+
+// 번호순으로 [포토카드 인상, 인상의 강도(1~5)]를 기록합니다.
+// TONES의 0번부터 청량, 단정, 몽환, 도회적, 강렬, 발랄, 우아, 시크입니다.
+// 성격은 사진에서 판단하지 않고 게임용 설정을 사용합니다.
+const FACE_PROFILES = {
+  men:[
+    [0,2], [7,3], [0,2], [1,2], [5,3], [3,4], [0,3], [4,5],
+    [5,2], [2,3], [1,2], [5,3], [4,4], [4,5], [2,4], [4,5],
+    [2,4], [5,3], [3,4], [5,3], [2,4], [0,3], [5,2], [7,3],
+    [0,3], [2,4], [1,3], [5,2], [1,3], [7,3], [5,2], [5,3],
+    [3,4], [2,3], [1,3], [0,2], [2,4], [5,3], [0,2], [5,3],
+    [3,2], [5,2], [6,4], [1,2], [0,3], [5,3], [7,4], [0,3],
+    [4,5], [2,3], [0,2], [7,4], [5,2], [0,3], [0,3], [5,3],
+    [0,3], [1,3], [3,3], [3,4], [5,2], [0,3], [3,4], [5,2],
+  ],
+  women:[
+    [0,2], [6,2], [7,3], [5,2], [6,2], [2,3], [0,2], [6,2],
+    [5,2], [0,3], [1,2], [5,3], [0,2], [0,3], [3,4], [2,4],
+    [4,5], [4,4], [5,3], [4,5], [0,2], [0,2], [7,4], [4,5],
+    [0,2], [7,4], [5,3], [5,3], [3,4], [5,3], [0,2], [5,3],
+    [4,5], [0,2], [5,2], [4,5], [3,4], [0,2], [0,2], [5,2],
+    [7,4], [0,2], [4,4], [5,2], [1,2], [4,5], [1,2], [4,5],
+    [5,3], [2,3], [6,2], [6,3], [2,4], [6,2], [5,3], [1,2],
+    [0,2], [5,3], [7,4], [4,4], [1,2], [5,2], [1,2], [4,5],
+  ]
+};
+const CANDIDATES = Object.fromEntries(["men","women"].map(group => [group,
+  FACE_PROFILES[group].map(([tone,intensity],index) => {
+    const n = index + 1;
+    const groupOffset = group === "women" ? 9 : 0;
+    const id = group + "-" + String(n).padStart(2,"0");
+    const value = salt => {
+      const seed = Math.imul(n + groupOffset * 80, 374761393) + Math.imul(salt, 668265263);
+      return ((Math.imul(seed ^ (seed >>> 13),1274126177) ^ (seed >>> 16)) >>> 0) % 100;
+    };
+    return {
+      id, group, n, tone, intensity,
+      persona:value(4) % PERSONAS.length,
+    };
+  })
+]));
+
+function portraitLabel(person) {
+  return (person.group === "men" ? "남" : "여") + " " + String(person.n).padStart(2,"0") + "번";
+}
+
+function randomGroupName(current,random=Math.random){
+  const name=current.trim();
+  if(!randomGroupNamePool.some(option=>option!==name)){
+    randomGroupNamePool=shuffled(GROUP_NAMES,random);
+  }
+  const index=randomGroupNamePool.findIndex(option=>option!==name);
+  return randomGroupNamePool.splice(index,1)[0];
+}
+
+function randomPositions(members,previous,random=Math.random){
+  const roles=Object.keys(ROLES);
+  const positions=["vocal",...shuffled(["rap","dance"],random)].slice(0,members.length);
+  while(positions.length<members.length){
+    positions.push(roles[Math.floor(random()*roles.length)]);
+  }
+  const choices=shuffled(positions,random);
+  if(choices.every((role,index)=>role===previous[members[index].id])){
+    const next=choices.findIndex(role=>role!==choices[0]);
+    [choices[0],choices[next]]=[choices[next],choices[0]];
+  }
+  return Object.fromEntries(members.map((person,index)=>[person.id,choices[index]]));
+}
+
+function shuffled(items, random = Math.random) {
+  const copy = [...items];
+  for(let i = copy.length - 1; i > 0; i--){
+    const j = Math.floor(random() * (i + 1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+  return copy;
+}
+
+const PAGE_SIZE=4;
+
+function buildRoster(group,count,random=Math.random){
+  if(group!=="mixed") return shuffled(CANDIDATES[group],random).slice(0,count);
+  const men=shuffled(CANDIDATES.men,random).slice(0,count/2);
+  const women=shuffled(CANDIDATES.women,random).slice(0,count/2);
+  const roster=[];
+  for(let i=0;i<men.length;i+=2){
+    roster.push(...shuffled([men[i],men[i+1],women[i],women[i+1]],random));
+  }
+  return roster;
+}
+
+function getPage(state,index=state.page){
+  const start=index*PAGE_SIZE;
+  return state.roster.slice(start,start+PAGE_SIZE);
+}
+
+function toggleMember(state,person){
+  if(state.active.includes(person)){
+    state.active=state.active.filter(member=>member!==person);
+    return "";
+  }
+  if(state.active.length>=state.size) return "자리가 꽉 찼어요. 아래에서 멤버 한 명을 빼면 새로 선택할 수 있어요.";
+  state.active.push(person);
+  return "";
+}
+
+function validateLineup(state){
+  if(state.active.length!==state.size) return "아직 "+(state.size-state.active.length)+"명이 부족해요. 사진을 누르거나 이전 후보를 다시 살펴보세요.";
+  if(state.group==="mixed" && new Set(state.active.map(member=>member.group)).size<2){
+    return "혼성 그룹은 남자와 여자 연습생을 각각 한 명 이상 골라주세요.";
+  }
+  return "";
+}
+
+function show(screen,focusId){
+  SCREENS.forEach(id => { $(id).hidden = id !== screen; });
+  clearInterval(debutStageTimer);
+  if(screen==="loading"){
+    let frame=0;
+    drawDebutStage(frame);
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+      debutStageTimer=setInterval(()=>drawDebutStage(++frame),170);
+    }
+  }
+  if(focusId) $(focusId).focus({preventScroll:true});
+}
+
+function drawCover(){
+  const ctx = $("cover-art").getContext("2d");
+  function box(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);}
+  box(0,0,160,72,"#f3edff");
+  box(24,58,112,2,"#8472ae"); box(33,60,94,5,"#dabffc"); box(33,65,94,2,"#8472ae");
+  [46,68,92,114].forEach((x,i) => {
+    const offset = i === 1 || i === 2 ? -6 : 0;
+    const y = 31+offset;
+    box(x-10,y+13,20,14-offset,["#c6afe9","#eab8d7","#a8d7cd","#e6c7f0"][i]);
+    box(x-6,y,12,14,["#85668c","#705572","#b18dab","#61516f"][i]);
+    box(x-4,y+4,8,8,"#ffe2d6");box(x-6,y,12,4,["#85668c","#705572","#b18dab","#61516f"][i]);
+    box(x-2,y+7,1,1,"#534267");box(x+2,y+7,1,1,"#534267");
+  });
+  [[25,19],[46,10],[80,15],[122,10],[137,25]].forEach(([x,y],i) => {
+    box(x-4,y,9,2,i%2?"#db9cc4":"#9f89c7");box(x,y-4,2,10,i%2?"#db9cc4":"#9f89c7");
+  });
+}
+
+const PIXEL_STAR=[
+  "....1....","...121...","...121...",".1122211.","122222221",
+  ".1222221.","..12121..","..11.11.."
+];
+const PIXEL_MIC=[
+  "..111...","..1221..","..1221..","...111..","...13...","..13....",".13.....",".1......"
+];
+const PIXEL_HEART=[
+  ".11.11.","1221221","1222221",".12221.","..121..","...1..."
+];
+const PIXEL_SPARK=[
+  "..1..","..1..","11211","..1..","..1.."
+];
+
+function pixelIcon(ctx,sprite,x,y,size,palette){
+  sprite.forEach((row,j)=>{
+    [...row].forEach((pixel,i)=>{
+      if(pixel===".") return;
+      ctx.fillStyle=palette[Number(pixel)-1];
+      ctx.fillRect(x+i*size,y+j*size,size,size);
+    });
+  });
+}
+
+function drawDebutStage(frame){
+  const ctx=$("debut-stage").getContext("2d");
+  const lights=["#ffe4a9","#ffbdda","#bff3df","#c6b4ff"];
+  function box(x,y,w,h,fill){ctx.fillStyle=fill;ctx.fillRect(x,y,w,h);}
+  box(0,0,180,100,"#251b46");
+  box(5,5,170,9,"#392955");
+  box(5,14,170,1,"#674d89");
+  [29,64,116,151].forEach((x,i)=>{
+    const color=lights[(i+Math.floor(frame/3))%lights.length];
+    const drift=(frame+i*2)%7-3;
+    for(let y=0;y<56;y+=3){
+      const center=x+Math.round((90-x)*y/79)+Math.round(drift*y/28);
+      const spread=3+Math.floor(y/5);
+      box(center-spread,16+y,spread*2,3,i%2?"#5c407a":"#464471");
+    }
+    box(x-6,8,12,7,"#9680b9");
+    box(x-4,13,8,4,color);
+  });
+  for(let i=0;i<30;i++){
+    const x=9+(i*41)%162;
+    const y=19+((i*19+frame*(i%3+1))%63);
+    box(x,y,i%4?2:3,i%5?2:3,lights[(i+Math.floor(frame/3))%4]);
+  }
+  [[13,29],[151,20],[20,57],[149,55],[78,19],[62,32],[111,30]].forEach(([x,y],i)=>{
+    const palette=[lights[(i+Math.floor(frame/3))%4],"#fff6fa"];
+    pixelIcon(ctx,PIXEL_SPARK,x,y,(i+frame)%3===0?3:2,palette);
+  });
+  pixelIcon(ctx,PIXEL_HEART,32,29,2,["#ad5f8b","#ffbdda"]);
+  pixelIcon(ctx,PIXEL_HEART,133,39,2,["#635cad","#c6b4ff"]);
+  pixelIcon(ctx,PIXEL_STAR,44,40,2,["#a57581","#ffe4a9"]);
+  pixelIcon(ctx,PIXEL_STAR,119,24,2,["#8061a1","#ffdf9e"]);
+  box(38,77,104,4,"#c0a5f0");
+  box(30,81,120,12,"#5e4a8a");
+  box(30,92,120,2,"#ba9ff0");
+  box(20,94,140,6,"#3d2e62");
+  for(let i=0;i<14;i++){
+    box(35+i*8,85,4,2,lights[(i+Math.floor(frame/2))%4]);
+  }
+  [67,90,113].forEach((x,i)=>{
+    const y=(i===1?45:51)-(frame+i)%3;
+    const suit=["#a9e9d6","#efd4ff","#ffb9d5"][i];
+    box(x-7,y+14,14,14,suit);
+    box(x-5,y+5,10,10,"#f5c9ba");
+    box(x-6,y+2,12,4,"#403054");
+    box(x-4,y,8,3,"#403054");
+    box(x-3,y+8,1,1,"#684962");
+    box(x+2,y+8,1,1,"#684962");
+    box(x-4,y+26,3,5,"#815b9f");
+    box(x+1,y+26,3,5,"#815b9f");
+    box(x-9,y+16,3,7,suit);
+    box(x+6,y+14,3,6,suit);
+  });
+  pixelIcon(ctx,PIXEL_MIC,105,54,1,["#4d356f","#ffe9f7","#a788c9"]);
+}
+
+function loadImage(src) {
+  return new Promise(resolve=>{
+    const image=new Image();
+    const timeout=setTimeout(()=>resolve(null),12000);
+    image.onload=()=>{clearTimeout(timeout);resolve(image);};
+    image.onerror=()=>{clearTimeout(timeout);resolve(null);};
+    image.src=src;
+  });
+}
+
+function portraitPaths(person){
+  const [folder,prefix,archiveFolder]=PORTRAIT_FILES[person.group];
+  const filename=prefix+"_"+String(person.n).padStart(2,"0")+".png";
+  const direct=folder+"/"+filename;
+  const nested=folder+"/"+archiveFolder+"/"+filename;
+  let pageFolder;
+  try{
+    pageFolder=new URL("./",document.baseURI);
+  }catch{
+    return [direct,nested];
+  }
+  const bases=[pageFolder];
+  if(location.protocol==="http:" || location.protocol==="https:"){
+    bases.push(new URL("/",location.href));
+  }
+  return [...new Set([direct,nested].flatMap(path=>
+    bases.map(base=>new URL(path,base).href)))];
+}
+
+async function findPhoto(person){
+  for(const path of portraitPaths(person)){
+    const photo=await loadImage(path);
+    if(photo) return photo;
+  }
+  photoCache.delete(person.id);
+  return null;
+}
+
+function getPhoto(person){
+  if(!photoCache.has(person.id)) photoCache.set(person.id,findPhoto(person));
+  return photoCache.get(person.id);
+}
+
+function setPortrait(img,person){
+  img.alt=portraitLabel(person)+" 연습생";
+  img.dataset.person=person.id;
+  img.removeAttribute("src");
+  return getPhoto(person).then(photo=>{
+    if(img.dataset.person===person.id){
+      if(photo) img.src=photo.src;
+      else img.alt=portraitLabel(person)+" 사진을 불러오지 못했어요.";
+    }
+    return Boolean(photo);
+  });
+}
+
+function renderSelection(){
+  const state=game.state;
+  const people=getPage(state);
+  document.querySelectorAll("[data-pick]").forEach((button,index)=>{
+    const selected=state.active.includes(people[index]);
+    button.setAttribute("aria-pressed",String(selected));
+    if(!button.disabled){
+      button.querySelector(".pick-copy").textContent=selected ? "✓ 선택됨" : "선택하기";
+    }
+  });
+  $("selection-count").textContent="선택한 멤버 "+state.active.length+" / "+state.size;
+  $("selected-list").replaceChildren(...state.active.map(person=>{
+    const button=document.createElement("button");
+    button.type="button";
+    button.textContent=portraitLabel(person)+" ×";
+    button.setAttribute("aria-label",portraitLabel(person)+" 선택 취소");
+    button.addEventListener("click",()=>{
+      toggleMember(state,person);
+      $("audition-feedback").textContent="";
+      renderSelection();
+      const first=$("selected-list").querySelector("button");
+      (first || $("game-title")).focus({preventScroll:true});
+    });
+    return button;
+  }));
+}
+
+function renderAudition(){
+  const state=game.state;
+  const {count,page}=state;
+  const people=getPage(state);
+  const total=count/PAGE_SIZE;
+  $("game-title").textContent=count+"명 오디션";
+  $("progress-label").textContent=(page+1)+" / "+total+" · "+(page*PAGE_SIZE+1)+"~"+((page+1)*PAGE_SIZE)+"번째";
+  $("progress").max=total;
+  $("progress").value=page+1;
+  $("audition-feedback").textContent="";
+  const buttons=[...document.querySelectorAll("[data-pick]")];
+  Promise.all(buttons.map((button,index)=>{
+    button.disabled=true;
+    const person=people[index];
+    button.querySelector("span").textContent=portraitLabel(person);
+    return setPortrait(button.querySelector("img"),person);
+  })).then(loaded=>{
+    if(game?.state!==state || state.page!==page || $("game").hidden) return;
+    buttons.forEach((button,index)=>{
+      button.disabled=!loaded[index];
+      const selected=state.active.includes(people[index]);
+      button.querySelector(".pick-copy").textContent=loaded[index]
+        ? (selected ? "✓ 선택됨" : "선택하기") : "사진을 불러오지 못했어요";
+    });
+    const missing=people.find((_,index)=>!loaded[index]);
+    if(missing){
+      const [folder,prefix]=PORTRAIT_FILES[missing.group];
+      const number=String(missing.n).padStart(2,"0");
+      $("audition-feedback").textContent=folder+"/"+prefix+"_"+number+".png 파일을 확인해 주세요.";
+    }
+  });
+  getPage(state,page+1).forEach(getPhoto);
+  $("previous-page").disabled=page===0;
+  $("next-page").textContent=page+1===total ? "최종 멤버 확정하기" : "다음 4명 보기";
+  renderSelection();
+}
+
+function renderNaming(){
+  $("minis").replaceChildren(...game.state.active.map(person=>{
+    const image=document.createElement("img");
+    image.className="portrait";
+    setPortrait(image,person);
+    return image;
+  }));
+  $("name-hint").textContent="";
+  show("naming","name-title");
+}
+
+function renderPositions(){
+  $("positions-bar").textContent=game.name+" · 포지션 배정";
+  $("roles").replaceChildren();
+  for(const person of game.state.active){
+    const card=document.createElement("div");
+    card.className="role-card";
+    const image=document.createElement("img");
+    image.className="portrait";
+    setPortrait(image,person);
+    const body=document.createElement("div");
+    const label=document.createElement("label");
+    label.textContent=portraitLabel(person)+" 포지션";
+    const select=document.createElement("select");
+    select.dataset.role=person.id;
+    select.required=true;
+    select.add(new Option("선택해주세요",""));
+    for(const [value,text] of Object.entries(ROLES)) select.add(new Option(text,value));
+    select.value=game.roles[person.id] || "";
+    label.append(select);body.append(label);card.append(image,body);
+    $("roles").append(card);
+  }
+  for(const [id,previous] of [["center",game.center],["leader",game.leader]]){
+    const select=$(id);
+    select.replaceChildren(new Option("선택해주세요",""));
+    for(const person of game.state.active) select.add(new Option(portraitLabel(person),person.id));
+    select.value=game.state.active.some(person=>person.id===previous) ? previous : "";
+  }
+  show("positions","position-title");
+}
+
+// 두 인상의 조합별 얼굴합. 같은 계열과 서로 돋보이는 배치를 모두 반영합니다.
+const FACE_MATCH = [
+  [90,89,77,54,52,96,70,60],
+  [89,89,88,72,66,78,92,70],
+  [77,88,91,78,65,62,92,90],
+  [54,72,78,89,92,66,85,96],
+  [52,66,65,92,87,58,75,94],
+  [96,78,62,66,58,88,74,57],
+  [70,92,92,85,75,74,90,87],
+  [60,70,90,96,94,57,87,87]
+];
+const CHEMISTRY = [
+  [91,96,87,86,86],
+  [96,91,86,75,68],
+  [87,86,77,68,63],
+  [86,75,68,44,32],
+  [86,68,63,32,35]
+];
+const clampScore = value => Math.round(Math.max(0,Math.min(100,value)));
+const average = values => values.reduce((a,b)=>a+b,0)/values.length;
+
+function analyzeLineup(members,roles,centerId,leaderId){
+  const center=members.find(person=>person.id===centerId);
+  const leader=members.find(person=>person.id===leaderId);
+  const facePairs=[];
+  const chemistryPairs=[];
+  for(let i=0;i<members.length;i++){
+    for(let j=i+1;j<members.length;j++){
+      const a=members[i],b=members[j];
+      const paceGap=Math.abs(a.intensity-b.intensity);
+      facePairs.push(FACE_MATCH[a.tone][b.tone]-Math.max(0,paceGap-1)*6);
+      chemistryPairs.push(CHEMISTRY[a.persona][b.persona]
+        - (roles[a.id]===roles[b.id] && a.persona>=3 && b.persona>=3 ? 14 : 0));
+    }
+  }
+  const weakPairs=facePairs.filter(score=>score<65).length;
+  const face=clampScore(average(facePairs)-12*weakPairs/facePairs.length);
+  const chemistry=clampScore(average(chemistryPairs)+[10,5,0,-5,-8][leader.persona]);
+  const success=clampScore((face+chemistry)/2);
+  return {face,chemistry,success,center};
+}
+
+function drawResult(members,photos,stats){
+  const canvas=document.createElement("canvas");
+  canvas.width=880;
+  const ctx=canvas.getContext("2d");
+  const paper="#fffcff",ink="#352c4d",line="#8673a3",lav="#eee8ff",pink="#f9e2ee";
+  const fonts='Galmuri14,"Malgun Gothic",sans-serif';
+  const font=size=>{ctx.font=size+"px "+fonts;};
+  const rowSizes={2:[2],3:[3],4:[2,2],5:[3,2],6:[3,3],7:[3,2,2]}[members.length];
+  const columns=Math.max(...rowSizes);
+  const cardWidth=columns===2 ? 378 : 262;
+  const photoHeight=Math.round(cardWidth*1.06);
+  const rowHeight=photoHeight+84;
+  const scoreY=219+rowSizes.length*rowHeight;
+  canvas.height=scoreY+258;
+  function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(x,y,w,h);}
+  function border(x,y,w,h,color=line){ctx.strokeStyle=color;ctx.lineWidth=2;ctx.strokeRect(x,y,w,h);}
+  function write(value,x,y,size,color=ink,align="center",maxWidth){
+    font(size);ctx.fillStyle=color;ctx.textAlign=align;ctx.textBaseline="middle";
+    if(maxWidth) ctx.fillText(value,x,y,maxWidth);
+    else ctx.fillText(value,x,y);
+  }
+  function crop(image,x,y,w,h){
+    if(!image) return;
+    const iw=image.naturalWidth,ih=image.naturalHeight;
+    const zoom=Math.max(w/iw,h/ih), sw=w/zoom, sh=h/zoom;
+    ctx.drawImage(image,(iw-sw)/2,(ih-sh)*.38,sw,sh,x,y,w,h);
+  }
+  function badge(label,x,y,w,color){
+    rect(x,y,w,35,color);border(x,y,w,35);write(label,x+w/2,y+18,22);
+  }
+  rect(0,0,880,canvas.height,paper);
+  rect(0,0,880,64,lav);
+  rect(0,64,880,2,line);
+  pixelIcon(ctx,PIXEL_STAR,33,12,5,["#9371ad","#ffdc9d"]);
+  pixelIcon(ctx,PIXEL_MIC,801,12,5,["#9371ad","#f7b6d4","#b09bd8"]);
+  write("테스트잇 아이돌 그룹 제작 테스트",440,33,34,"#261b3b","center",680);
+  rect(0,66,880,130,"#f6efff");
+  write(game.name,440,112,42,ink,"center",750);
+  write(GROUPS[game.state.group]+" · "+members.length+"인조",440,166,25);
+  const arranged=members.filter(person=>person.id!==game.center);
+  arranged.splice(rowSizes[0]===3 ? 1 : 0,0,stats.center);
+  let index=0;
+  for(const [row,number] of rowSizes.entries()){
+    const left=(880-number*cardWidth-(number-1)*16)/2;
+    for(let col=0;col<number;col++){
+      const person=arranged[index++];
+      const x=left+col*(cardWidth+16);
+      const y=207+row*rowHeight;
+      rect(x,y,cardWidth,photoHeight,lav);
+      crop(photos.get(person.id),x,y,cardWidth,photoHeight);
+      rect(x,y+photoHeight,cardWidth,66,"#fff");
+      border(x,y,cardWidth,photoHeight+66);
+      write(portraitLabel(person)+"  ·  "+ROLES[game.roles[person.id]],x+cardWidth/2,y+photoHeight+34,26,ink,"center",cardWidth-13);
+      if(person.id===game.center) badge("센터",x+7,y+8,72,pink);
+      if(person.id===game.leader) badge("리더",x+cardWidth-79,y+8,72,"#def3ec");
+    }
+  }
+  const scores=[["얼굴합",stats.face,"#f9e2ee"],["팀 케미",stats.chemistry,"#def3ec"]];
+  scores.forEach(([label,value,color],i)=>{
+    const x=42+i*407;
+    rect(x,scoreY,389,78,color);border(x,scoreY,389,78);
+    write(label,x+194.5,scoreY+22,24);
+    write(value+"점",x+194.5,scoreY+55,30);
+  });
+
+  const gaugeY=scoreY+95;
+  rect(42,gaugeY,796,99,"#f5efff");
+  border(42,gaugeY,796,99);
+  write("성공 가능성",66,gaugeY+25,26,ink,"left");
+  write(stats.success+"%",813,gaugeY+25,32,ink,"right");
+  const segmentWidth=31, gap=6, segments=20, segmentTop=gaugeY+59;
+  const fill=stats.success>=75?"#8fd1ba":stats.success>=50?"#b79ae1":"#e7a4c0";
+  for(let index=0;index<segments;index++){
+    const x=73+index*(segmentWidth+gap);
+    const active=Math.max(0,Math.min(1,stats.success/5-index));
+    rect(x,segmentTop,segmentWidth,19,"#e4daef");
+    rect(x,segmentTop,Math.round(segmentWidth*active),19,fill);
+  }
+  write("TEST-IT.CO.KR/TEST440",440,canvas.height-32,23);
+  border(1,1,canvas.width-2,canvas.height-2,"#000000");
+  return canvas;
+}
+
+function exportPng(canvas){
+  const url=canvas.toDataURL("image/png");
+  if(!url.startsWith(PNG_PREFIX)) throw new Error("Expected PNG media type");
+  const signature=atob(url.slice(PNG_PREFIX.length,PNG_PREFIX.length+12)).slice(0,8);
+  if(signature!=="\x89PNG\r\n\x1a\n") throw new Error("Expected PNG signature");
+  return url;
+}
+
+function openSavePreview(){
+  if(!resultPngUrl) return;
+  $("save-preview").src=resultPngUrl;
+  $("save-image-link").href=resultPngUrl;
+  $("save-dialog").showModal();
+}
+
+async function finishGame(){
+  show("loading","loading-title");
+  const members=game.state.active;
+  const stats=analyzeLineup(members,game.roles,game.center,game.leader);
+  const loadPhotos=Promise.all(members.map(async person=>[person.id,await getPhoto(person)]));
+  const fontReady=document.fonts ? Promise.race([
+    document.fonts.load("32px Galmuri14").catch(()=>[]),
+    new Promise(resolve=>setTimeout(resolve,3000))
+  ]) : Promise.resolve();
+  try{
+    const [entries]=await Promise.all([loadPhotos,fontReady,new Promise(resolve=>setTimeout(resolve,3000))]);
+    if(entries.some(([,photo])=>!photo)){
+      show("positions","position-title");
+      $("position-title").textContent="멤버 사진을 불러오지 못했어요. 다시 시도해 주세요.";
+      return;
+    }
+    resultPngUrl=exportPng(drawResult(members,new Map(entries),stats));
+    $("result-image").src=resultPngUrl;
+    const lineup=members.map(person=>portraitLabel(person)+" "+ROLES[game.roles[person.id]]).join(", ");
+    $("result-image").alt=game.name+" · "+lineup+
+      ". 얼굴합 "+stats.face+"점, 팀 케미 "+stats.chemistry+"점, 성공 가능성 "+stats.success+"%.";
+    $("result-title").textContent=game.name+" 데뷔 결과";
+    $("result-status").textContent="";
+    show("result","result-title");
+  }catch(error){
+    show("positions","position-title");
+    $("position-title").textContent=error.name==="SecurityError"
+      ? "사진이 들어간 결과를 만들려면 테스트를 웹 주소에서 열어 주세요."
+      : "결과 이미지를 만들지 못했어요. 다시 시도해 주세요.";
+  }
+}
+
+function clearSavePreview(){
+  $("save-preview").removeAttribute("src");
+  $("save-image-link").removeAttribute("href");
+}
+
+function reset(){
+  game=undefined;
+  $("setup-form").reset();
+  $("name-form").reset();
+  $("result-image").removeAttribute("src");
+  clearSavePreview();
+  resultPngUrl="";
+  show("home","start");
+}
+
+function readPositions(){
+  game.roles=Object.fromEntries([...document.querySelectorAll("[data-role]")].map(select=>[select.dataset.role,select.value]));
+  game.center=$("center").value;
+  game.leader=$("leader").value;
+}
+
+function updateMixedHint(){
+  const settings=new FormData($("setup-form"));
+  const mixed=settings.get("group")==="mixed";
+  $("mixed-hint").hidden=!mixed;
+  const half=Number(settings.get("count"))/2;
+  $("mixed-hint").textContent="남녀 "+half+"명씩 시작하고, 최종 그룹에 남녀가 각각 한 명 이상 포함됨.";
+}
+
+async function shareTest(){
+  const text=document.title+"\n"+TEST_URL;
+  try{
+    if(navigator.share){
+      try{await navigator.share({text});return;}
+      catch(error){if(error.name==="AbortError") return;}
+    }
+    if(navigator.clipboard){
+      await navigator.clipboard.writeText(text);
+    }else{
+      const area=document.createElement("textarea");
+      area.value=text;
+      area.style.position="fixed";
+      area.style.left="-9999px";
+      document.body.append(area);
+      area.select();
+      const copied=document.execCommand("copy");
+      area.remove();
+      if(!copied) throw new Error("Copy unavailable");
+    }
+    $("result-status").textContent="테스트 링크를 복사했어요.";
+  }catch{
+    $("result-status").textContent=TEST_URL;
+  }
+}
+
+function wire(){
+  drawCover();
+  $("start").addEventListener("click",()=>{updateMixedHint();show("setup","setup-title");});
+  $("setup-form").addEventListener("change",updateMixedHint);
+  $("setup-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const form=new FormData(event.currentTarget);
+    const group=form.get("group"),count=Number(form.get("count")),size=Number(form.get("size"));
+    const roster=buildRoster(group,count);
+    game={state:{group,count,size,roster,page:0,active:[]},name:"",roles:{},center:"",leader:""};
+    $("group-name").value="";
+    renderAudition();
+    show("game","game-title");
+  });
+  document.querySelectorAll("[data-pick]").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const state=game.state;
+      const person=getPage(state)[Number(button.dataset.pick)];
+      $("audition-feedback").textContent=toggleMember(state,person);
+      renderSelection();
+    });
+  });
+  $("previous-page").addEventListener("click",()=>{
+    if(game.state.page===0) return;
+    game.state.page--;
+    renderAudition();
+  });
+  $("next-page").addEventListener("click",()=>{
+    const state=game.state;
+    if(state.page+1<state.count/PAGE_SIZE){
+      state.page++;
+      renderAudition();
+      return;
+    }
+    const message=validateLineup(state);
+    $("audition-feedback").textContent=message;
+    if(!message) renderNaming();
+  });
+  $("return-to-cast").addEventListener("click",()=>{
+    renderAudition();
+    show("game","game-title");
+  });
+  $("group-name").addEventListener("input",()=>{$("name-hint").textContent="";});
+  $("random-group-name").addEventListener("click",()=>{
+    const input=$("group-name");
+    input.value=randomGroupName(input.value);
+    $("name-hint").textContent="";
+  });
+  $("name-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    const name=$("group-name").value.trim();
+    if(!name){
+      $("name-hint").textContent="그룹 이름을 입력해주세요.";
+      $("group-name").focus({preventScroll:true});
+      return;
+    }
+    game.name=name;
+    $("position-title").textContent="멤버들의 포지션을 정해주세요";
+    renderPositions();
+  });
+  $("rename").addEventListener("click",()=>{readPositions();renderNaming();});
+  $("random-positions").addEventListener("click",()=>{
+    readPositions();
+    game.roles=randomPositions(game.state.active,game.roles);
+    document.querySelectorAll("[data-role]").forEach(select=>{
+      select.value=game.roles[select.dataset.role];
+    });
+  });
+  $("position-form").addEventListener("submit",event=>{
+    event.preventDefault();
+    readPositions();
+    finishGame();
+  });
+  $("save").addEventListener("click",openSavePreview);
+  $("save-dialog").addEventListener("close",clearSavePreview);
+  $("restart").addEventListener("click",reset);
+  $("share").addEventListener("click",shareTest);
+}
+wire();
+</script>
+</body>
+</html>

@@ -1,0 +1,977 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>테스트잇 성격 연말정산 테스트</title>
+<meta name="description" content="올해 나는 어떤 사람이었을까? 12문제를 풀고 내 성격을 한 장의 보고서로 확인해 보세요.">
+<link rel="canonical" href="https://test-it.co.kr/test441">
+<link rel="icon" type="image/png" href="https://test-it.co.kr/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://test-it.co.kr/test441">
+<meta property="og:title" content="테스트잇 성격 연말정산 테스트">
+<meta property="og:description" content="올해 내 성격에 동그라미! 12문제로 완성하는 나의 성격 연말정산 보고서.">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5522499110435321" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<style>
+@font-face {
+  font-family: "TerrarumSansBitmap";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2606-1@1.1/TerrarumSansBitmap.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #253022;
+  --berry: #7d1725;
+  --red: #c9192f;
+  --holiday-green: #187744;
+  --holiday-deep: #124d32;
+  --holiday-yellow: #ffda4d;
+  --pink: #fff0ed;
+  --paper: #fffefa;
+  --page: #fdf3ed;
+  --line: #3b4937;
+  --soft-line: #dfd9ce;
+  --muted: #665044;
+  --font-family: "TerrarumSansBitmap", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.65 var(--font-family); word-break: keep-all; overflow-wrap: anywhere; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-weight: 400; line-height: 1.32; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.site-header { background: var(--paper); border-bottom: 1px solid var(--soft-line); }
+.header-inner { width: min(930px, calc(100% - 32px)); min-height: 56px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { color: var(--berry); font-size: 24px; letter-spacing: -1px; white-space: nowrap; }
+.site-header nav { display: flex; gap: clamp(8px, 3.1vw, 23px); font-size: 16px; white-space: nowrap; }
+.site-header a:hover { color: var(--red); }
+main { width: min(570px, calc(100% - 28px)); margin: clamp(26px, 6vw, 51px) auto 0; }
+.sheet { position: relative; background: var(--paper); border: 1px solid var(--line); }
+.form-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 13px; min-height: 38px; background: var(--pink); border-bottom: 1px solid var(--soft-line); font-size: 15px; color: var(--berry); }
+.form-bar span:last-child { white-space: nowrap; }
+.pixel { display: block; image-rendering: pixelated; object-fit: contain; }
+.pixel.tiny { width: 20px; height: 20px; }
+.pixel.small { width: 28px; height: 28px; }
+.cover-inner { padding: 26px clamp(12px, 5.5vw, 37px) 18px; text-align: center; }
+.cover-title { color: var(--berry); font-size: clamp(37px, 8.7vw, 59px); letter-spacing: -.075em; }
+.cover-title span { display: block; color: var(--muted); font-size: 16px; letter-spacing: 0; margin-bottom: 7px; }
+.cover-title strong { font-weight: 400; }
+.cover-copy { margin-top: 11px; color: var(--muted); font-size: clamp(15px, 4vw, 18px); }
+.cover-art { display: flex; align-items: end; justify-content: center; gap: 3px; width: min(100%, 340px); min-height: 114px; margin: 14px auto 9px; padding: 3px 0 6px; border-bottom: 1px dashed var(--soft-line); }
+.cover-art .tree { width: 110px; height: 110px; }
+.cover-art .gift { width: 56px; height: 56px; margin-bottom: 2px; }
+.cover-art .flake { width: 28px; height: 28px; align-self: start; margin-top: 19px; }
+.cover-art .star { width: 33px; height: 33px; align-self: start; margin-top: 33px; }
+.cover-bottom { color: var(--muted); font-size: 13px; }
+.actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+.button { display: flex; justify-content: center; align-items: center; min-height: 47px; padding: 8px 12px; border: 1px solid var(--line); background: var(--paper); color: var(--berry); font-size: 17px; text-align: center; }
+.button.primary { border-color: var(--berry); background: var(--berry); color: #fff7f9; }
+.button:hover { background: var(--pink); }
+.button.primary:hover { background: #73213e; }
+.button:disabled { opacity: .7; cursor: wait; }
+.quiz-inner { padding: 19px clamp(13px, 5.5vw, 33px) 20px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 15px; color: var(--berry); margin-bottom: 5px; }
+.question { margin-top: 20px; padding-top: 14px; border-top: 1px dashed var(--soft-line); font-size: clamp(24px, 5.3vw, 34px); }
+.question-number { display: block; width: max-content; padding: 2px 8px; border: 1px solid var(--soft-line); background: var(--pink); color: var(--berry); margin-bottom: 8px; font-size: 13px; }
+.answers { display: grid; gap: 9px; margin-top: 16px; }
+.answer { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 10px; width: 100%; min-height: 59px; padding: 9px 12px; background: #fffefd; border: 1px solid var(--soft-line); font-size: clamp(17px, 4.25vw, 19px); text-align: left; }
+.answer-number { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid var(--line); border-radius: 50%; color: var(--berry); font-size: 12px; }
+.answer[data-selected="true"] { border-color: var(--red); background: var(--pink); }
+.answer[data-selected="true"] .answer-number { border: 2px solid var(--red); }
+@media (hover: hover) { .answer:hover { border-color: var(--line); background: var(--pink); } }
+#cover .sheet, #quiz .sheet { background: var(--holiday-green); color: #fffefa; }
+#quiz .form-bar, #loading .form-bar { background: var(--holiday-deep); border-color: var(--holiday-deep); color: #fffefa; }
+#quiz .form-bar .pixel { width: 23px; height: 23px; }
+#quiz .progress-label { color: inherit; }
+.progress-track { --completion: 0%; position: relative; margin: 9px 0 0; }
+.progress-track progress {
+  display: block;
+  width: 100%;
+  height: 13px;
+  appearance: none;
+  border: 1px solid #a3c5ae;
+  border-radius: 7px;
+  background: #114b33;
+  color: #f9d2d9;
+  overflow: hidden;
+}
+.progress-track progress::-webkit-progress-bar { background: #114b33; }
+.progress-track progress::-webkit-progress-value { background: repeating-linear-gradient(135deg, #ffecf0 0 5px, #cf294b 5px 10px); }
+.progress-track progress::-moz-progress-bar { background: repeating-linear-gradient(135deg, #ffecf0 0 5px, #cf294b 5px 10px); }
+.progress-track .progress-gift {
+  position: absolute;
+  top: 50%;
+  left: clamp(13px, var(--completion), calc(100% - 13px));
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: left .2s ease-out;
+}
+#quiz .question { border-top-color: #b2dabd; }
+#quiz .question-number { background: #e7f4e9; border-color: var(--holiday-deep); color: var(--holiday-deep); border-radius: 4px; }
+#quiz .answer { background: #fffefa; border-color: var(--holiday-deep); border-radius: 7px; color: #263525; }
+#quiz .answer[data-selected="true"] { background: #e7f4e9; }
+@media (hover: hover) { #quiz .answer:hover { background: #e7f4e9; } }
+
+#loading .sheet { background: #12364b; color: #fff; }
+.loading-inner { position: relative; overflow: hidden; padding: 15px 15px 31px; text-align: center; }
+.loading-inner h2 { position: relative; font-size: clamp(20px, 5.4vw, 25px); font-weight: 700; }
+.loading-scene {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: min(100%, 320px);
+  min-height: 138px;
+  margin: 0 auto 15px;
+  padding-bottom: 9px;
+}
+.loading-scene::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 4%;
+  width: 92%;
+  height: 24px;
+  border: 1px solid #c6e2f2;
+  border-radius: 50%;
+  background: #edf9ff;
+}
+.loading-scene .pixel { position: relative; }
+.loading-scene .tree { width: 111px; height: 111px; margin-inline: -6px; }
+.loading-scene .santa { width: 67px; height: 67px; }
+.loading-scene .gift { width: 49px; height: 49px; margin-bottom: 4px; }
+.loading-line { position: relative; display: block; overflow: hidden; width: min(218px, 100%); margin: 17px auto 0; height: 8px; border: 1px solid #b8d9df; border-radius: 4px; background: #244b5e; }
+.loading-line::after { content: ""; display: block; height: 100%; background: repeating-linear-gradient(135deg, #fff 0 5px, #dc4b64 5px 10px); animation: fill 3s linear both; }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+.snow-layer { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.snow-layer i { position: absolute; width: var(--flake-size); height: var(--flake-size); border-radius: 50%; background: #fff; opacity: var(--flake-opacity); }
+.snow-layer.falling i { animation: snowfall var(--fall-time) linear var(--fall-delay) infinite; }
+@keyframes snowfall {
+  from { transform: translate(0, -280px); }
+  to { transform: translate(var(--drift), 300px); }
+}
+body:has(#result:not([hidden])) { background: #f4f8f4; }
+.holiday-report {
+  --advent-cream: #fff4e6;
+  --advent-mint: #d5ecdb;
+  --advent-green: #10754a;
+  --advent-dark: #0e5237;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #13844f;
+  border-radius: 8px;
+  padding: 0 clamp(12px, 4.5vw, 26px) 15px;
+  background: var(--advent-green);
+  color: var(--advent-cream);
+}
+.report-heading { padding: 0 0 15px; text-align: center; }
+.report-lights { display: block; width: min(100%, 450px); height: auto; margin: 0 auto 4px; }
+.report-heading h2 {
+  position: relative;
+  margin: 0;
+  padding: clamp(9px, 3vw, 14px) 6px;
+  border: 2px solid #ffdea3;
+  border-radius: 6px;
+  background: #b91d32;
+  color: #fff8ed;
+  font-size: clamp(14px, 4.85vw, 27px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.report-heading h2::after {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #ffa7a2;
+  border-radius: 3px;
+  pointer-events: none;
+  content: "";
+}
+.report-inner { display: grid; gap: 19px; }
+.report-block h3 { color: var(--advent-cream); font-size: clamp(16px, 4.15vw, 19px); font-weight: 650; }
+.traits-block { padding: 9px; border: 1px solid #c1e0ba; border-radius: 7px; background: #08663f; }
+.traits-block h3 { margin-bottom: 8px; }
+.traits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.trait-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 2px;
+  min-width: 0;
+  padding: 5px 6px 9px;
+  border: 1px dashed #a9d4a6;
+  border-radius: 7px;
+  background: var(--advent-dark);
+}
+.trait-card:nth-child(2), .trait-card:nth-child(3) { background: #126040; }
+.trait-card::before, .trait-card::after { position: absolute; top: 50%; width: 8px; height: 11px; background: var(--advent-green); content: ""; transform: translateY(-50%); }
+.trait-card::before { left: -1px; border-radius: 0 8px 8px 0; border-right: 1px solid #a9d4a6; }
+.trait-card::after { right: -1px; border-radius: 8px 0 0 8px; border-left: 1px solid #a9d4a6; }
+.trait-art { display: block; width: clamp(31px, 10vw, 45px); max-width: 96%; height: auto; }
+.trait-choices { display: flex; align-items: center; justify-content: center; gap: clamp(9px, 3vw, 17px); }
+.trait-choices .mark {
+  position: relative;
+  display: inline-block;
+  min-width: 23px;
+  text-align: center;
+  color: #e0efe1;
+  font-size: clamp(15px, 3.8vw, 17px);
+  font-weight: 400;
+  line-height: 23px;
+}
+.trait-choices .is-circled { background: #bd2437; color: #fff; border-radius: 50%; }
+.trait-choices .is-circled::after { content: ""; position: absolute; inset: 0; border: 1px solid #f5ddbb; border-radius: 50%; }
+.summary-block { padding: 12px clamp(11px, 4.2vw, 22px) 15px; border: 1px solid #ffd99f; border-radius: 7px; background: #b51e32; }
+.summary-block h3 { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; border-bottom: 1px solid #e98e91; }
+.summary-block h3::before { content: "✦"; color: #ffe2a5; font-size: 12px; }
+.report-summary { margin-top: 8px; color: #fff5ee; font-size: clamp(17px, 4.2vw, 19px); line-height: 1.72; white-space: pre-line; }
+.report-footer { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--advent-mint); font-size: 13px; line-height: 1.3; }
+.report-footer .pixel { width: 17px; height: 17px; }
+#result .actions { gap: 8px; }
+#result .actions .button { border-color: #94ad9c; color: #164a35; background: #fff; }
+#result .actions .button:hover { background: #edf5ef; }
+#result .actions .primary { border-color: #087144; background: #087144; color: #fff; }
+#result .actions .primary:hover { background: #0c5a39; }
+.status { min-height: 1.5em; margin-top: 7px; color: var(--muted); text-align: center; font-size: 13px; }
+.coupang { width: min(100%, 350px); min-height: 150px; margin: 27px auto 15px; overflow: hidden; text-align: center; }
+dialog { width: min(94vw, 515px); max-height: 90dvh; padding: 0; margin: auto; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
+dialog::backdrop { background: #43273799; }
+.dialog-inner { padding: 10px; }
+.dialog-close { background: var(--paper); border: 1px solid var(--line); padding: 2px 10px; }
+.save-image { display: block; width: auto; max-width: 100%; max-height: 57dvh; object-fit: contain; margin: 8px auto 0; border: 1px solid var(--soft-line); -webkit-touch-callout: default; }
+.guide { text-align: center; font-size: 12px; margin: 7px 0 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .loading-line::after { animation: none; width: 100%; }
+  .snow-layer.falling i { animation: none; }
+  .progress-track .progress-gift { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="https://test-it.co.kr/">테스트잇</a>
+    <nav aria-label="카테고리">
+      <a href="https://test-it.co.kr/test.html">성격</a>
+      <a href="https://test-it.co.kr/face.html">얼굴</a>
+      <a href="https://test-it.co.kr/etc.html">그외</a>
+      <a href="https://test-it.co.kr/saju.html">사주</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section id="cover" aria-labelledby="cover-title">
+    <div class="sheet">
+      <div class="form-bar"><span>연말 성격 시험지</span><span data-year>2026</span></div>
+      <div class="cover-inner">
+        <h1 class="cover-title" id="cover-title" tabindex="-1" aria-label="테스트잇 성격 연말정산 테스트"><span>테스트잇</span> <strong>성격 연말정산<br>테스트</strong></h1>
+        <p class="cover-copy">올해 나는 어떤 사람이었을까?</p>
+        <div class="cover-art" aria-hidden="true">
+          <canvas class="pixel flake" data-pixel="flake" width="96" height="96" aria-hidden="true"></canvas>
+          <canvas class="pixel santa" data-pixel="santa" width="96" height="96"></canvas>
+          <canvas class="pixel tree" data-pixel="tree" width="96" height="96" aria-hidden="true"></canvas>
+          <canvas class="pixel reindeer" data-pixel="reindeer" width="96" height="96"></canvas>
+          <canvas class="pixel star" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas>
+        </div>
+        <p class="cover-bottom">총 12문항 · 결과 보고서 1장</p>
+      </div>
+    </div>
+    <div class="actions"><button class="button primary" id="start" type="button">테스트 시작하기</button></div>
+  </section>
+  <section id="quiz" hidden>
+    <div class="sheet">
+      <div class="form-bar"><span>테스트잇 성격 연말정산 테스트</span><canvas class="pixel tiny" data-pixel="candy" width="96" height="96" aria-hidden="true"></canvas></div>
+      <div class="quiz-inner">
+        <div class="progress-label"><label for="progress">답변 진행</label><span id="progress-text"></span></div>
+        <div class="progress-track" id="progress-track">
+          <progress id="progress" value="0" max="12" aria-describedby="progress-text"></progress>
+          <canvas class="pixel progress-gift" data-pixel="gift" width="96" height="96" aria-hidden="true"></canvas>
+        </div>
+        <h2 class="question" id="question" tabindex="-1">
+          <span class="question-number" id="question-number"></span>
+          <span id="question-text"></span>
+        </h2>
+        <div class="answers" id="answers" role="group" aria-labelledby="question-text"></div>
+      </div>
+    </div>
+  </section>
+  <section id="loading" hidden>
+    <div class="sheet">
+      <div class="form-bar"><span>답안 확인 중</span><canvas class="pixel tiny" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas></div>
+      <div class="loading-inner">
+        <div class="snow-layer falling" aria-hidden="true"></div>
+        <div class="loading-scene" aria-hidden="true">
+          <canvas class="pixel santa" data-pixel="santa" width="96" height="96" aria-hidden="true"></canvas>
+          <canvas class="pixel tree" data-pixel="tree" width="96" height="96" aria-hidden="true"></canvas>
+          <canvas class="pixel gift" data-pixel="gift" width="96" height="96" aria-hidden="true"></canvas>
+        </div>
+        <h2 id="loading-title" tabindex="-1">결과를 정리하고 있어요</h2>
+        <div class="loading-line" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+  <section id="result" hidden>
+    <article class="holiday-report" id="report" aria-labelledby="result-title">
+      <div class="report-heading">
+        <canvas class="report-lights" id="report-lights" width="450" height="49" aria-hidden="true"></canvas>
+        <h2 id="result-title" tabindex="-1">테스트잇 성격 연말정산 테스트</h2>
+      </div>
+      <div class="report-inner">
+        <section class="report-block traits-block" aria-labelledby="traits-title">
+          <h3 id="traits-title">올해 나의 성격</h3>
+          <ul class="traits" id="traits" role="list"></ul>
+        </section>
+        <section class="report-block summary-block" aria-labelledby="summary-title">
+          <h3 id="summary-title">올해 성격정산</h3>
+          <p class="report-summary" id="summary"></p>
+        </section>
+        <div class="report-footer">
+          <canvas class="pixel" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas>
+          <span>test-it.co.kr/test441</span>
+          <canvas class="pixel" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas>
+        </div>
+      </div>
+    </article>
+    <div class="actions">
+      <button class="button primary" type="button" id="save">결과 이미지 저장하기</button>
+      <button class="button" type="button" id="restart">다시 해보기</button>
+      <a class="button" href="https://test-it.co.kr/">다른 테스트 해보기</a>
+      <button class="button" type="button" id="share">테스트 공유하기</button>
+    </div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+  <div class="coupang">
+    <script src="https://ads-partners.coupang.com/g.js"></script>
+    <script>
+      if (window.PartnersCoupang) {
+        new PartnersCoupang.G({
+          id: 798186,
+          trackingCode: "AF4391881",
+          subId: null,
+          template: "carousel",
+          width: "350",
+          height: "150"
+        });
+      }
+    </script>
+  </div>
+</main>
+<dialog id="save-dialog" aria-labelledby="save-title">
+  <div class="form-bar"><h2 id="save-title" style="font-size:inherit">결과 이미지</h2><button class="dialog-close" id="close-save" type="button">닫기</button></div>
+  <div class="dialog-inner">
+    <img class="save-image" id="save-preview" alt="성격 연말정산 결과 보고서">
+    <p class="guide">이미지를 꾹 누르거나 우클릭해서 저장할 수 있어요.</p>
+    <a class="button primary" id="download" download="test441-result.png">PNG 다운로드</a>
+    <button class="button" id="share-image" type="button" style="width:100%;margin-top:8px" hidden>이미지 공유하기</button>
+  </div>
+</dialog>
+<script>
+"use strict";
+
+const TEST_URL = "https://test-it.co.kr/test441";
+const PNG_NAME = "test441-result.png";
+const YEAR = 2026;
+const questions = [
+  {
+    text: "올해 낯선 모임에 갔을 때 어땠나요?",
+    options: [
+      ["E", "먼저 말을 걸며 금방 어울렸어요"],
+      ["I", "조용히 있다가 편한 사람과 얘기했어요"]
+    ]
+  },
+  {
+    text: "올해 처음 쓰는 물건은 어떻게 익혔나요?",
+    options: [
+      ["S", "설명서를 보며 순서대로 써 봤어요"],
+      ["N", "일단 눌러 보며 기능을 찾아봤어요"]
+    ]
+  },
+  {
+    text: "올해 누군가 나에게 아쉬운 점을 말했을 때 어땠나요?",
+    options: [
+      ["T", "맞는 말인지 아닌지부터 따져 봤어요"],
+      ["F", "맞는 말이어도 말투가 차가우면 먼저 속상했어요"]
+    ]
+  },
+  {
+    text: "올해 내 방이나 책상은 어떤 편이었나요?",
+    options: [
+      ["J", "어지러워지면 바로 치워야 편했어요"],
+      ["P", "어디 있는지만 알면 크게 신경 안 썼어요"]
+    ]
+  },
+  {
+    text: "올해 유난히 지친 날 어떻게 쉬었나요?",
+    options: [
+      ["I", "혼자 조용한 공간에서 푹 쉬었어요"],
+      ["E", "사람을 만나 얘기하며 기분을 풀었어요"]
+    ]
+  },
+  {
+    text: "올해 영화나 드라마를 보고 나면 어땠나요?",
+    options: [
+      ["N", "뒷이야기나 숨은 뜻을 상상해 봤어요"],
+      ["S", "기억에 남는 장면이나 연기를 얘기했어요"]
+    ]
+  },
+  {
+    text: "올해 누군가와 다퉜을 때 뭐가 먼저였나요?",
+    options: [
+      ["F", "서로 마음 상할까 봐 먼저 걱정했어요"],
+      ["T", "어디서 잘못됐는지 따져 보는 게 먼저였어요"]
+    ]
+  },
+  {
+    text: "올해 장을 보거나 쇼핑할 때 어땠나요?",
+    options: [
+      ["P", "돌아보다 마음에 드는 걸 바로 담았어요"],
+      ["J", "살 걸 미리 적어 두고 필요한 것만 샀어요"]
+    ]
+  },
+  {
+    text: "올해 가장 즐거웠던 시간은 언제였나요?",
+    options: [
+      ["E", "여럿이 모여 시끌벅적하게 놀 때요"],
+      ["I", "혼자 좋아하는 것에 푹 빠져 있을 때요"]
+    ]
+  },
+  {
+    text: "올해 버스나 지하철에서 주로 무슨 생각을 했나요?",
+    options: [
+      ["S", "오늘 할 일이나 창밖 풍경을 떠올렸어요"],
+      ["N", "엉뚱한 상상이나 앞으로의 일을 그렸어요"]
+    ]
+  },
+  {
+    text: "올해 중요한 선택을 할 때 뭘 더 믿었나요?",
+    options: [
+      ["T", "앞뒤를 차분히 따져 본 결과요"],
+      ["F", "내가 끌리고 마음이 가는 쪽이요"]
+    ]
+  },
+  {
+    text: "올해 잠자리에 들 때 주로 어땠나요?",
+    options: [
+      ["J", "내일 할 일을 미리 정리해 두고 잤어요"],
+      ["P", "내일 일은 내일 생각하자며 편히 잤어요"]
+    ]
+  }
+];
+
+const reportRows = [["E", "I"], ["S", "N"], ["T", "F"], ["J", "P"]];
+
+const yearSummaries = {
+  ESTJ: "올해는 할 일이 쌓여 있는 걸 못 보고 하나씩 빨리 끝내야 직성이 풀리는 한 해였어요. 약속 시간이나 정해진 규칙을 안 지키는 걸 보면 속으로 답답해질 때가 많았고, 여럿이 움직일 때는 결국 내가 나서서 정리하고 챙기는 역할을 맡곤 했어요. 빙빙 돌려 말하기보다 맞는 말은 똑 부러지게 전하는 편이라 가끔 차갑다는 오해를 받기도 했지만, 사실은 일이 잘 풀리길 바라는 마음이 컸어요. 뜬구름 잡는 이야기보다 지금 당장 써먹을 수 있는 확실한 방법을 믿었고, 내가 챙겨야 한다고 생각한 사람은 끝까지 책임지는 모습이 돋보였어요.",
+  ESTP: "올해는 오래 앉아서 고민하기보다 일단 부딪혀 보고 해결하는 쪽이 훨씬 편했던 한 해였어요. 낯선 자리에서도 금방 분위기를 읽고 농담을 건네며 사람들과 어울렸고, 갑작스러운 일이 터져도 당황하기보다 지금 할 수 있는 일부터 빠르게 찾아 움직였어요. 꽉 짜인 계획대로만 움직이면 금세 지루해져서 그날그날 재미있는 일을 찾아다니며 기운을 얻었어요. 쓸데없이 눈치를 보거나 뒤에서 말을 돌리지 않고 솔직하게 털어놓는 편이라, 주변 사람들이 함께 있으면 시원하고 즐겁다고 느끼는 순간이 많았어요.",
+  ESFJ: "올해는 주변 사람들과 어울리며 정을 나누는 시간에서 가장 큰 힘을 얻은 한 해였어요. 모임이 있으면 다들 불편한 점은 없는지 먼저 챙기고, 누가 말하지 않아도 표정만 보고 기분이 안 좋은 걸 금방 알아채곤 했어요. 한 번 잡은 약속이나 맡은 일은 미리 정리해 두고 끝까지 잘 해내야 마음이 놓였어요. 가까운 사람에게 서운한 일이 생겨도 관계가 어색해질까 봐 먼저 웃으며 넘긴 적이 적지 않았을 거예요. 남을 배려하는 마음이 워낙 커서 주변에 사람이 끊이지 않고, 고맙다는 말을 자주 들을 만한 모습이었어요.",
+  ESFP: "올해는 사람들과 어울려 웃고 떠드는 순간이 많을수록 기운이 펄펄 났던 한 해였어요. 아직 오지 않은 미래를 미리 걱정하기보다 오늘 하루를 재미있고 즐겁게 보내는 데 마음을 쏟았어요. 꼼꼼하게 계획을 세워 두어도 막상 그날 기분에 따라 일정을 바꾸는 일이 잦았고, 그렇게 자유롭게 움직일 때 오히려 더 즐거운 기억이 많이 남았어요. 주변 분위기가 가라앉아 있으면 자연스럽게 밝은 이야기를 꺼내 띄우곤 했고, 상대방의 감정에 잘 맞춰 주면서도 솔직하고 꾸밈없는 매력으로 사랑받았어요.",
+  ENTJ: "올해는 하고 싶은 목표가 생기면 머뭇거리지 않고 어떻게 이뤄 낼지 큰 그림부터 그렸던 한 해였어요. 일을 대충 넘기거나 시간만 끄는 상황을 가장 답답해했고, 더 빠르고 나은 방법이 보이면 망설이지 않고 방식을 바꿨어요. 여러 사람이 함께할 때는 자연스럽게 중심을 잡고 방향을 정해 주었으며, 기분에 휘둘리기보다 앞뒤가 맞는지를 먼저 따져 보고 결정했어요. 스스로에게도 기준이 꽤 높은 편이라 쉴 틈 없이 바쁘게 달려온 날이 많았지만, 그만큼 원하는 결과를 손에 쥐려고 끝까지 밀어붙이는 힘이 강했어요.",
+  ENTP: "올해는 늘 하던 대로 똑같이 굴러가는 일상보다 새롭고 재미있는 생각이 떠오를 때 눈이 반짝였던 한 해였어요. 남들이 당연하다고 넘기는 일에도 정말 그런지 한 번 더 물어보고, 다른 사람과 생각을 주고받으며 이야기를 넓혀 가는 걸 즐겼어요. 하고 싶은 게 한꺼번에 여러 개 떠올라 이것저것 시작해 두는 일이 많았고, 꽉 막힌 규칙이나 틀에 갇혀 있는 걸 유독 답답해했어요. 예상치 못한 문제가 생겨도 남들과 다른 시각에서 기발한 해결책을 찾아내는 힘이 있어, 주변에 신선한 자극을 자주 주었어요.",
+  ENFJ: "올해는 주변 사람들이 잘 지내는 모습을 볼 때 나까지 기분이 좋아졌던 한 해였어요. 누가 힘들어 보이거나 혼자 떨어져 있으면 그냥 지나치지 못하고 먼저 말을 걸며 챙겨 주곤 했어요. 사람들과 함께 더 좋은 방향으로 나아가고 싶다는 마음이 커서, 해야 할 일은 미리 정리해 두고 성실하게 움직이는 편이었어요. 다만 남의 기분을 살피고 맞춰 주느라 정작 내가 지친 건 뒤늦게 알아차릴 때도 있었을 거예요. 진심으로 응원해 주고 다정하게 이끌어 주는 모습 덕분에 주변에서 의지하는 사람이 많았어요.",
+  ENFP: "올해는 머릿속에 하고 싶은 일과 재미있는 상상이 끊이지 않아 하루가 금방 지나갔던 한 해였어요. 새로운 사람이나 낯선 경험을 만날 때마다 설렘을 크게 느꼈고, 틀에 박힌 일정보다 그날의 기분과 끌림대로 움직일 때 가장 생기가 돌았어요. 누군가 고민을 이야기하면 진심으로 공감하고 밝은 말로 힘을 북돋아 주었지만, 막상 혼자 있을 때는 생각이 꼬리에 꼬리를 물고 깊어질 때도 있었어요. 관심이 자주 옮겨 가며 바쁘게 움직인 날도 많았지만, 특유의 밝은 기운으로 주변을 환하게 만들었어요.",
+  ISTJ: "올해는 요란하게 드러내기보다 조용히 내 자리에서 맡은 일을 끝까지 해낸 한 해였어요. 한 번 한 약속은 무슨 일이 있어도 지키려 애썼고, 미리 정해 둔 순서대로 차근차근 움직일 때 가장 마음이 편했어요. 갑자기 계획이 틀어지거나 근거 없이 말만 앞서는 상황은 유독 피곤하게 느꼈고, 눈앞의 사실과 직접 겪어 본 경험을 믿고 차분하게 결정했어요. 속마음을 겉으로 자주 표현하는 편은 아니라 무뚝뚝해 보일 때도 있지만, 말보다 행동으로 믿음을 보여 주며 주변에서 든든하게 의지하는 사람이었어요.",
+  ISTP: "올해는 남의 눈치를 보며 억지로 어울리기보다 혼자만의 시간을 방해받지 않고 편하게 보낼 때 가장 좋았던 한 해였어요. 꼭 필요한 말이 아니면 길게 설명하지 않는 편이었고, 겉으로 보이는 분위기보다 실제로 어떻게 돌아가는지 직접 해 보며 익히는 게 훨씬 빨랐어요. 갑자기 문제가 생겨도 크게 당황하지 않고 차분하게 해결 방법을 찾아냈고, 꽉 짜인 일정에 묶이는 것보다 내 속도에 맞춰 자유롭게 움직일 때 일도 잘 풀렸어요. 겉으로는 무심해 보여도 필요한 순간에는 조용히 제 몫을 톡톡히 해냈어요.",
+  ISFJ: "올해는 시끌벅적한 자리보다 마음 맞는 가까운 사람들과 조용히 어울릴 때 가장 편안했던 한 해였어요. 주변 사람들이 지나가듯 한 말이나 작은 취향까지 기억해 두었다가 챙겨 주는 세심한 모습이 돋보였어요. 정해진 약속과 하루 할 일은 성실하게 지켜야 마음이 놓였고, 눈에 띄지 않는 곳에서도 묵묵히 제 할 일을 다했어요. 누군가와 부딪히는 걸 싫어해서 내 속마음을 꾹 참고 상대에게 맞춰 준 순간도 적지 않았을 거예요. 조용하지만 한결같은 다정함으로 곁을 지켜 주는 믿음직한 사람이었어요.",
+  ISFP: "올해는 남과 비교하며 서두르기보다 나만의 속도로 잔잔하게 하루를 채워 간 한 해였어요. 혼자 좋아하는 것을 보고 쉬는 시간이 꼭 필요했고, 꽉 짜인 일정대로 움직이기보다 그날의 기분과 흐름에 맞춰 자연스럽게 보내는 게 훨씬 편했어요. 겉으로 큰 소리를 내거나 나서지는 않지만, 상대방의 기분 변화를 섬세하게 알아채고 조용히 배려하는 편이었어요. 하기 싫은 일을 억지로 할 때는 금방 지치기도 했지만, 내 마음이 가는 것에는 누구보다 진심을 담아 몰두하는 따뜻한 모습이었어요.",
+  INTJ: "올해는 여럿이 시끌벅적하게 보내기보다 혼자 조용히 생각을 정리하며 내가 세운 목표에 집중한 시간이 많았던 한 해였어요. 어떤 일을 시작하기 전에 앞으로 어떤 일이 생길지 미리 내다보고, 가장 군더더기 없는 순서를 차분히 짜 두는 편이었어요. 남들이 다 그렇게 한다고 무조건 따르기보다 앞뒤가 맞는지 스스로 따져 본 뒤에 움직였고, 한 번 방향을 정하면 꿋꿋하게 밀고 나갔어요. 겉으로는 조용하고 차분해 보여도 머릿속에서는 늘 더 나은 방법을 고민하며 부지런히 움직였어요.",
+  INTP: "올해는 혼자 조용히 앉아 궁금한 걸 끝까지 파고들거나 머릿속으로 여러 생각을 이어 갈 때 시간이 가장 빨리 흘렀던 한 해였어요. 남들이 그냥 넘어가는 일도 왜 그런지 한 번 더 따져 보고, 내 머리로 완전히 이해해야 마음이 편했어요. 정해진 일정에 억지로 맞추기보다 관심이 확 생길 때 깊이 빠져들어 해내는 편이라, 겉으로는 느긋해 보여도 머릿속은 늘 바쁘게 돌아갔어요. 쓸데없는 인사치레보다 솔직하고 편하게 생각을 나눌 수 있는 대화를 좋아하며 나만의 세계를 넓혀 갔어요.",
+  INFJ: "올해는 사람들과 함께 있을 때 상대의 기분과 분위기를 누구보다 잘 읽어 내며 다정하게 맞춰 주었지만, 집에 돌아와서는 혼자 조용히 쉬며 마음을 정리하는 시간이 꼭 필요했던 한 해였어요. 눈앞에 보이는 모습보다 그 안에 담긴 진짜 의미나 앞으로의 방향을 깊이 생각하는 편이었어요. 겉으로 쉽게 드러내지는 않아도 속으로는 뚜렷한 기준을 품고 하루를 차분히 정돈하며 지냈어요. 남의 고민은 진심으로 들어 주면서도 정작 내 속마음은 아주 가까운 사람에게만 조심스럽게 꺼내는 깊은 사람이었어요.",
+  INFP: "올해는 시끄러운 자리보다 혼자 조용히 생각에 잠기거나 내가 좋아하는 것들에 빠져 있을 때 가장 편안했던 한 해였어요. 머릿속에 풍부한 상상과 이야기가 가득했고, 남들의 기준이나 정해진 틀보다 내가 진짜로 소중하게 여기는 마음을 따르고 싶었어요. 상대방의 작은 말투나 표정 변화에도 깊이 마음을 써 주는 따뜻한 사람이라, 혼자서 이것저것 떠올리며 밤늦게까지 생각을 곱씹은 날도 있었을 거예요. 겉으로는 부드럽고 조용해 보여도 내가 진심으로 아끼는 가치만큼은 끝까지 지키려 애썼어요."
+};
+
+const byId = (id) => document.getElementById(id);
+const screens = ["cover", "quiz", "loading", "result"];
+const selections = Array(questions.length).fill(null);
+const saveDialog = byId("save-dialog");
+let currentQuestion = 0;
+let ignoreClickUntil = 0;
+let imageUrl = "";
+let imageFile = null;
+let exportWidth = 0;
+let preparingImage = false;
+let resultVersion = 0;
+
+for (const yearLabel of document.querySelectorAll("[data-year]")) {
+  yearLabel.textContent = YEAR;
+}
+const pixelColors = {
+  d: "#533144", g: "#3b796c", m: "#75ad92", h: "#a5ccb1",
+  s: "#fff7e6", y: "#ffdd89", r: "#d86583", p: "#f7acc0",
+  b: "#9dcee6", a: "#d6edff", w: "#fcf8ff", c: "#b52835",
+  j: "#126443", l: "#87bc78", q: "#bae0ed", k: "#293b46", o: "#f69355"
+};
+
+const sprites = {
+  parcel: [
+    "................",
+    "....cc...cc.....",
+    "...crrccc.rrc...",
+    "....crryrrcc....",
+    ".....ccycc......",
+    "..cccccycccccc..",
+    "..rrrrryrrrrrc..",
+    "..cccccycccccc..",
+    "...crrryrrrc....",
+    "...ryyyyyyyc....",
+    "...crrryrrrc....",
+    "...crrryrrrc....",
+    "...crrryrrrc....",
+    "...ccccycccc....",
+    "................",
+    "................"
+  ],
+  winterTree: [
+    "................",
+    ".......y........",
+    "......yyy.......",
+    ".......y........",
+    "......ljj.......",
+    ".....llmjj......",
+    "....llwmjjj.....",
+    ".....lmjjj......",
+    "....lmlmmjj.....",
+    "...llmyjmjjj....",
+    "....lljmjjj.....",
+    "...llmwmjcrj....",
+    "..llcmmjjgjjj...",
+    "...jjjjjjjjj....",
+    "......oo........",
+    "................"
+  ],
+  wreath: [
+    "................",
+    ".....jjjj.......",
+    "...jjlllljj.....",
+    "..jjllllljjj....",
+    "..jlll..lllj....",
+    ".jjly....llyj...",
+    ".jll......llj...",
+    ".jlc......llj...",
+    ".jll......llj...",
+    "..jll....lyj....",
+    "...jjl..ljj.....",
+    "....jjccjj......",
+    "....crrrrc......",
+    "...cc.rr.cc.....",
+    ".......cc.......",
+    "................"
+  ],
+  snowman: [
+    "................",
+    "......w.........",
+    ".....ccc........",
+    "....crrrc.......",
+    "....crrrc.......",
+    "...wwwwwww......",
+    "....wkwkw.......",
+    "....wwwow.......",
+    ".....www........",
+    "....ccrrc.......",
+    "...wwwwrcw......",
+    "..wwwwwwrww.....",
+    "..wwwkwwwww.....",
+    "...wwwwwqq......",
+    "....qqqqq.......",
+    "................"
+  ],
+  candy: [
+    "............",
+    ".....dddd...",
+    "....dscrdd..",
+    "...ddrrssd..",
+    "...dsd.drd..",
+    "...dd..dcd..",
+    ".......dsd..",
+    ".......drd..",
+    ".......dcd..",
+    ".......dsd..",
+    ".......drd..",
+    ".......ddd.."
+  ],
+  santa: [
+    "......ddd...",
+    "....ddrrd...",
+    "...dcrrrrd..",
+    "..drrrrrsd..",
+    "..ddddsdssd.",
+    "..dsssssddd.",
+    "..dydydyd...",
+    "..dspppsd...",
+    "...dswsd....",
+    "..dcrcrcd...",
+    "..dcdydcd...",
+    "..ddddddd..."
+  ],
+  reindeer: [
+    ".d..d..d..d.",
+    ".dd.d..d.dd.",
+    "..dddddddd..",
+    ".ddyyyyyydd.",
+    "dyydyyyydyyd",
+    ".ddyddyddd..",
+    "...dyyyyd...",
+    "...dpcrpd...",
+    "....dddd....",
+    "...dmgmd....",
+    "...dyyyd....",
+    "...dddddd..."
+  ],
+  tree: [
+    "......d.....",
+    ".....dyd....",
+    "....ddydd...",
+    ".....dgd....",
+    "....dgmgd...",
+    "...dgrmmgd..",
+    "...dmgsgd...",
+    "..dgmmgmgd..",
+    ".dgsmygrmgd.",
+    ".dggmggmmgd.",
+    "dddddddddddd",
+    ".....drd...."
+  ],
+  gift: [
+    "..ddd..ddd..",
+    "..drddddrd..",
+    "...ddrrdd...",
+    ".dddddddddd.",
+    ".dprryrrrpd.",
+    ".ddddyddddd.",
+    "..dppyppd...",
+    "..dpryrpd...",
+    "..dpryrpd...",
+    "..dppyppd...",
+    "..ddddddd...",
+    "............"
+  ],
+  flake: [
+    ".....bb.....",
+    "..b..aa..b..",
+    "...b.aa.b...",
+    "....baab....",
+    ".b...aa...b.",
+    "baaaawwaaaab",
+    "baaaawwaaaab",
+    ".b...aa...b.",
+    "....baab....",
+    "...b.aa.b...",
+    "..b..aa..b..",
+    ".....bb....."
+  ],
+  star: [
+    "............",
+    ".....dd.....",
+    ".....yd.....",
+    "....dyyd....",
+    ".dddyssyddd.",
+    "..dysssyyd..",
+    "...dsyyyd...",
+    "...dyydyd...",
+    "..dyyddyd...",
+    "..ddd..dd...",
+    "............",
+    "............"
+  ]
+};
+
+function drawPixel(canvas, name) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const grid = sprites[name];
+  const size = canvas.width / grid.length;
+  grid.forEach((row, y) => {
+    Array.from(row).forEach((color, x) => {
+      if (!pixelColors[color]) return;
+      context.fillStyle = pixelColors[color];
+      context.fillRect(x * size, y * size, size, size);
+    });
+  });
+}
+
+for (const canvas of document.querySelectorAll("[data-pixel]")) {
+  drawPixel(canvas, canvas.dataset.pixel);
+}
+
+for (const layer of document.querySelectorAll(".snow-layer")) {
+  const flakes = document.createDocumentFragment();
+  for (let index = 0; index < 33; index += 1) {
+    const flake = document.createElement("i");
+    flake.style.left = ((index * 43 + 11) % 97) + "%";
+    flake.style.top = ((index * 29 + 7) % 92) + "%";
+    flake.style.setProperty("--flake-size", (2 + index % 4) + "px");
+    flake.style.setProperty("--flake-opacity", String(0.27 + (index % 5) * 0.12));
+    flake.style.setProperty("--fall-time", (4 + (index % 6) * 0.45) + "s");
+    flake.style.setProperty("--fall-delay", -((index * 19 % 47) / 10) + "s");
+    flake.style.setProperty("--drift", (-20 + index % 7 * 8) + "px");
+    flakes.append(flake);
+  }
+  layer.append(flakes);
+}
+
+byId("progress").max = questions.length;
+
+const reportPattern = document.createElement("canvas");
+reportPattern.width = reportPattern.height = 160;
+const pattern = reportPattern.getContext("2d");
+if (pattern) {
+  pattern.fillStyle = "#10754a";
+  pattern.fillRect(0, 0, 160, 160);
+  pattern.fillStyle = "#198053";
+  for (const [x, y] of [[0, 0], [160, 0], [80, 80], [0, 160], [160, 160]]) {
+    pattern.save();
+    pattern.translate(x, y);
+    pattern.rotate(Math.PI / 4);
+    pattern.fillRect(-55, -55, 110, 110);
+    pattern.restore();
+  }
+  pattern.strokeStyle = "#23915f";
+  pattern.lineWidth = 1;
+  pattern.setLineDash([3, 6]);
+  pattern.stroke(new Path2D("M0 80 L80 0 160 80 80 160 Z"));
+  byId("report").style.backgroundImage = "url(" + reportPattern.toDataURL("image/png") + ")";
+}
+
+const lightCanvas = byId("report-lights");
+const lightInk = lightCanvas.getContext("2d");
+if (lightInk) {
+  const bulbColors = ["#ffce6f", "#ff6374", "#e9fbec", "#ffd072", "#91e7a8"];
+  const hangingY = (x) => 8 + 17 * Math.abs(Math.sin(Math.PI * x / 150));
+  lightInk.beginPath();
+  for (let x = 0; x <= lightCanvas.width; x += 3) {
+    if (x === 0) lightInk.moveTo(x, hangingY(x));
+    else lightInk.lineTo(x, hangingY(x));
+  }
+  lightInk.strokeStyle = "#c0df8b";
+  lightInk.lineWidth = 2;
+  lightInk.stroke();
+  for (let index = 0; index < 15; index += 1) {
+    const x = 15 + 30 * index;
+    const y = Math.round(hangingY(x));
+    const color = bulbColors[index % bulbColors.length];
+    lightInk.fillStyle = "#2c6848";
+    lightInk.fillRect(x - 3, y, 6, 5);
+    lightInk.fillStyle = color;
+    lightInk.fillRect(x - 4, y + 5, 8, 7);
+    lightInk.fillRect(x - 2, y + 12, 4, 3);
+    lightInk.fillStyle = "#fff8e8";
+    lightInk.fillRect(x - 2, y + 6, 2, 3);
+  }
+}
+
+const traitIcons = ["snowman", "wreath", "winterTree", "parcel"];
+
+function openScreen(screen, heading) {
+  for (const id of screens) {
+    byId(id).hidden = id !== screen;
+  }
+  window.scrollTo(0, 0);
+  byId(heading).focus({ preventScroll: true });
+}
+
+function renderQuestion() {
+  const question = questions[currentQuestion];
+  const completed = selections.filter(Boolean).length;
+  byId("question-number").textContent = String(currentQuestion + 1).padStart(2, "0") + "번";
+  byId("question-text").textContent = question.text;
+  byId("progress").value = completed;
+  byId("progress-track").style.setProperty("--completion", (100 * completed / questions.length) + "%");
+  byId("progress-text").textContent = completed + " / " + questions.length;
+
+  const options = question.options.map(([value, text], index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+    button.type = "button";
+    button.dataset.choice = value;
+    button.dataset.selected = String(selections[currentQuestion] === value);
+    button.setAttribute("aria-pressed", button.dataset.selected);
+
+    const number = document.createElement("span");
+    number.className = "answer-number";
+    number.textContent = String(index + 1);
+    number.setAttribute("aria-hidden", "true");
+
+    const label = document.createElement("span");
+    label.textContent = text;
+    button.append(number, label);
+    return button;
+  });
+  byId("answers").replaceChildren(...options);
+  byId("question").focus({ preventScroll: true });
+}
+
+function renderTraitCard(container, labels, selected, iconName) {
+  const card = document.createElement("li");
+  card.className = "trait-card";
+
+  const icon = document.createElement("canvas");
+  icon.className = "pixel trait-art";
+  icon.width = icon.height = 96;
+  icon.setAttribute("aria-hidden", "true");
+  drawPixel(icon, iconName);
+
+  const choices = document.createElement("div");
+  choices.className = "trait-choices";
+  labels.forEach((text, index) => {
+    const label = document.createElement("span");
+    label.textContent = text;
+    label.className = index === selected ? "mark is-circled" : "mark";
+    if (index === selected) {
+      label.setAttribute("role", "img");
+      label.setAttribute("aria-label", text + ", 선택됨");
+    }
+    choices.append(label);
+  });
+  card.append(icon, choices);
+  container.append(card);
+}
+
+function showResult() {
+  const scores = Object.fromEntries(reportRows.flat().map((value) => [value, 0]));
+  for (const answer of selections) {
+    scores[answer] += 1;
+  }
+
+  const traits = byId("traits");
+  traits.replaceChildren();
+  const type = reportRows.map(([first, second], index) => {
+    const selected = Number(scores[second] > scores[first]);
+    renderTraitCard(traits, [first, second], selected, traitIcons[index]);
+    return selected === 0 ? first : second;
+  }).join("");
+  byId("summary").textContent = yearSummaries[type];
+  openScreen("result", "result-title");
+}
+
+function resetImage() {
+  if (imageUrl) URL.revokeObjectURL(imageUrl);
+  imageUrl = "";
+  imageFile = null;
+  exportWidth = 0;
+  byId("save-preview").removeAttribute("src");
+  byId("download").removeAttribute("href");
+  byId("share-image").hidden = true;
+}
+
+byId("start").addEventListener("click", () => {
+  openScreen("quiz", "question");
+  renderQuestion();
+});
+byId("answers").addEventListener("click", (event) => {
+  const answer = event.target.closest("button[data-choice]");
+  if (!answer || performance.now() < ignoreClickUntil) return;
+
+  selections[currentQuestion] = answer.dataset.choice;
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion += 1;
+    ignoreClickUntil = performance.now() + 160;
+    renderQuestion();
+    return;
+  }
+  openScreen("loading", "loading-title");
+  window.setTimeout(showResult, 3000);
+});
+byId("restart").addEventListener("click", () => {
+  selections.fill(null);
+  currentQuestion = 0;
+  ignoreClickUntil = 0;
+  byId("status").textContent = "";
+  resultVersion += 1;
+  resetImage();
+  openScreen("cover", "cover-title");
+});
+
+async function prepareResultImage() {
+  const report = byId("report");
+  const version = resultVersion;
+  await document.fonts.ready;
+  if (version !== resultVersion) return;
+  const width = report.offsetWidth;
+  if (imageUrl && exportWidth === width) return;
+  if (typeof window.html2canvas !== "function") throw new Error("Image renderer unavailable");
+
+  const canvas = await window.html2canvas(report, {
+    scale: 3,
+    backgroundColor: null,
+    onclone: (clonedDocument) => {
+      clonedDocument.getElementById("result-title").blur();
+    }
+  });
+
+  const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  if (!blob || blob.type !== "image/png") throw new Error("PNG export failed");
+
+  const signature = new Uint8Array(await blob.slice(0, 8).arrayBuffer());
+  const pngHeader = [137, 80, 78, 71, 13, 10, 26, 10];
+  if (!pngHeader.every((byte, index) => byte === signature[index])) {
+    throw new Error("Invalid PNG signature");
+  }
+
+  if (version !== resultVersion) return;
+  resetImage();
+  imageFile = new File([blob], PNG_NAME, { type: "image/png" });
+  imageUrl = URL.createObjectURL(imageFile);
+  exportWidth = width;
+  byId("save-preview").src = imageUrl;
+  byId("download").href = imageUrl;
+  byId("share-image").hidden = !navigator.canShare?.({ files: [imageFile] });
+}
+
+byId("save").addEventListener("click", async () => {
+  if (preparingImage) return;
+  preparingImage = true;
+  byId("save").disabled = true;
+  byId("status").textContent = "이미지를 만드는 중이에요.";
+  try {
+    await prepareResultImage();
+    if (!byId("result").hidden && imageUrl) {
+      byId("status").textContent = "";
+      saveDialog.showModal();
+    }
+  } catch {
+    if (!byId("result").hidden) {
+      byId("status").textContent = "이미지를 만들지 못했어요. 잠시 뒤 다시 눌러 주세요.";
+    }
+  } finally {
+    preparingImage = false;
+    byId("save").disabled = false;
+  }
+});
+byId("close-save").addEventListener("click", () => saveDialog.close());
+saveDialog.addEventListener("close", () => byId("save").focus());
+byId("share-image").addEventListener("click", async () => {
+  try {
+    await navigator.share({ files: [imageFile] });
+  } catch (error) {
+    if (error.name !== "AbortError") byId("download").focus();
+  }
+});
+byId("share").addEventListener("click", async () => {
+  const text = document.title + "\n" + TEST_URL;
+  byId("status").textContent = "";
+  if (navigator.share) {
+    try {
+      await navigator.share({ text });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    byId("status").textContent = "테스트 제목과 링크를 복사했어요.";
+  } catch {
+    window.prompt("테스트 제목과 링크를 복사해 주세요.", text);
+  }
+});
+</script>
+</body>
+</html>

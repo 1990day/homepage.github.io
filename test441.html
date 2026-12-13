@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>테스트잇 성격 연말정산 테스트</title>
+<title>테스트잇 2026년 연말정산 성격 테스트</title>
 <meta name="description" content="올해 나는 어떤 사람이었을까? 12문제를 풀고 내 성격을 한 장의 보고서로 확인해 보세요.">
 <link rel="canonical" href="https://test-it.co.kr/test441">
 <link rel="icon" type="image/png" href="https://test-it.co.kr/favicon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://test-it.co.kr/test441">
-<meta property="og:title" content="테스트잇 성격 연말정산 테스트">
+<meta property="og:title" content="테스트잇 2026년 연말정산 성격 테스트">
 <meta property="og:description" content="올해 내 성격에 동그라미! 12문제로 완성하는 나의 성격 연말정산 보고서.">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5522499110435321" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
@@ -38,19 +38,19 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.65 var(--font-family); word-break: keep-all; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 18px/1.65 var(--font-family); letter-spacing: .045em; word-break: keep-all; overflow-wrap: anywhere; }
 h1, h2, h3, p { margin: 0; }
 h1, h2, h3 { font-weight: 400; line-height: 1.32; }
 a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 [tabindex="-1"]:focus { outline: none; }
 .site-header { background: var(--paper); border-bottom: 1px solid var(--soft-line); }
-.header-inner { width: min(930px, calc(100% - 32px)); min-height: 56px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.brand { color: var(--berry); font-size: 24px; letter-spacing: -1px; white-space: nowrap; }
-.site-header nav { display: flex; gap: clamp(8px, 3.1vw, 23px); font-size: 16px; white-space: nowrap; }
+.header-inner { width: min(930px, calc(100% - 24px)); min-height: 56px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: clamp(19px, 6vw, 24px); }
+.brand { color: var(--berry); letter-spacing: .02em; white-space: nowrap; }
+.site-header nav { display: flex; gap: clamp(6px, 2.35vw, 19px); white-space: nowrap; }
 .site-header a:hover { color: var(--red); }
-main { width: min(570px, calc(100% - 28px)); margin: clamp(26px, 6vw, 51px) auto 0; }
+main { width: min(570px, calc(100% - 28px)); margin: clamp(26px, 6vw, 51px) auto 0; overflow-anchor: none; }
 .sheet { position: relative; background: var(--paper); border: 1px solid var(--line); }
 .form-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 13px; min-height: 38px; background: var(--pink); border-bottom: 1px solid var(--soft-line); font-size: 15px; color: var(--berry); }
 .form-bar span:last-child { white-space: nowrap; }
@@ -58,8 +58,8 @@ main { width: min(570px, calc(100% - 28px)); margin: clamp(26px, 6vw, 51px) auto
 .pixel.tiny { width: 20px; height: 20px; }
 .pixel.small { width: 28px; height: 28px; }
 .cover-inner { padding: 26px clamp(12px, 5.5vw, 37px) 18px; text-align: center; }
-.cover-title { color: var(--berry); font-size: clamp(37px, 8.7vw, 59px); letter-spacing: -.075em; }
-.cover-title span { display: block; color: var(--muted); font-size: 16px; letter-spacing: 0; margin-bottom: 7px; }
+.cover-title { color: var(--berry); font-size: clamp(37px, 8.7vw, 59px); letter-spacing: .015em; }
+.cover-title span { display: block; color: var(--muted); font-size: 16px; letter-spacing: .045em; margin-bottom: 7px; }
 .cover-title strong { font-weight: 400; }
 .cover-copy { margin-top: 11px; color: var(--muted); font-size: clamp(15px, 4vw, 18px); }
 .cover-art { display: flex; align-items: end; justify-content: center; gap: 3px; width: min(100%, 340px); min-height: 114px; margin: 14px auto 9px; padding: 3px 0 6px; border-bottom: 1px dashed var(--soft-line); }
@@ -115,9 +115,10 @@ main { width: min(570px, calc(100% - 28px)); margin: clamp(26px, 6vw, 51px) auto
 }
 #quiz .question { border-top-color: #b2dabd; }
 #quiz .question-number { background: #e7f4e9; border-color: var(--holiday-deep); color: var(--holiday-deep); border-radius: 4px; }
-#quiz .answer { background: #fffefa; border-color: var(--holiday-deep); border-radius: 7px; color: #263525; }
-#quiz .answer[data-selected="true"] { background: #e7f4e9; }
-@media (hover: hover) { #quiz .answer:hover { background: #e7f4e9; } }
+#quiz .answer { background: #7f2336; border-color: #e49b8a; border-radius: 7px; color: #fff3dc; }
+#quiz .answer-number { border-color: #ebad95; color: #fff3dc; }
+#quiz .answer[data-selected="true"] { background: #a23744; }
+@media (hover: hover) { #quiz .answer:hover { background: #973044; } }
 
 #loading .sheet { background: #12364b; color: #fff; }
 .loading-inner { position: relative; overflow: hidden; padding: 15px 15px 31px; text-align: center; }
@@ -162,7 +163,6 @@ body:has(#result:not([hidden])) { background: #f4f8f4; }
   --advent-cream: #fff4e6;
   --advent-mint: #d5ecdb;
   --advent-green: #10754a;
-  --advent-dark: #0e5237;
   position: relative;
   overflow: hidden;
   border: 1px solid #13844f;
@@ -173,30 +173,27 @@ body:has(#result:not([hidden])) { background: #f4f8f4; }
 }
 .report-heading { padding: 0 0 15px; text-align: center; }
 .report-lights { display: block; width: min(100%, 450px); height: auto; margin: 0 auto 4px; }
-.report-heading h2 {
-  position: relative;
-  margin: 0;
-  padding: clamp(9px, 3vw, 14px) 6px;
+.report-title-frame {
+  padding: 3px;
   border: 2px solid #ffdea3;
   border-radius: 6px;
   background: #b91d32;
-  color: #fff8ed;
-  font-size: clamp(14px, 4.85vw, 27px);
-  font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -.055em;
-  white-space: nowrap;
 }
-.report-heading h2::after {
-  position: absolute;
-  inset: 3px;
+.report-heading h2 {
+  margin: 0;
+  padding: clamp(5px, 1.9vw, 10px) 3px;
   border: 1px solid #ffa7a2;
   border-radius: 3px;
-  pointer-events: none;
-  content: "";
+  color: #fff8ed;
+  font-size: clamp(11px, 4.25vw, 24px);
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: .025em;
+  white-space: nowrap;
 }
 .report-inner { display: grid; gap: 19px; }
-.report-block h3 { color: var(--advent-cream); font-size: clamp(16px, 4.15vw, 19px); font-weight: 650; }
+.report-block h3 { display: flex; align-items: center; gap: 6px; color: var(--advent-cream); font-size: clamp(16px, 4.15vw, 19px); font-weight: 650; }
+.report-block h3 .pixel { width: 22px; height: 22px; flex: 0 0 22px; }
 .traits-block { padding: 9px; border: 1px solid #c1e0ba; border-radius: 7px; background: #08663f; }
 .traits-block h3 { margin-bottom: 8px; }
 .traits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -205,39 +202,36 @@ body:has(#result:not([hidden])) { background: #f4f8f4; }
   display: grid;
   justify-items: center;
   align-content: end;
-  gap: 2px;
+  gap: 4px;
   min-width: 0;
-  padding: 5px 6px 9px;
-  border: 1px dashed #a9d4a6;
+  padding: 7px 6px 10px;
+  border: 1px dashed #c3d9a8;
   border-radius: 7px;
-  background: var(--advent-dark);
+  background: #134737;
 }
-.trait-card:nth-child(2), .trait-card:nth-child(3) { background: #126040; }
-.trait-card::before, .trait-card::after { position: absolute; top: 50%; width: 8px; height: 11px; background: var(--advent-green); content: ""; transform: translateY(-50%); }
-.trait-card::before { left: -1px; border-radius: 0 8px 8px 0; border-right: 1px solid #a9d4a6; }
-.trait-card::after { right: -1px; border-radius: 8px 0 0 8px; border-left: 1px solid #a9d4a6; }
-.trait-art { display: block; width: clamp(31px, 10vw, 45px); max-width: 96%; height: auto; }
+.trait-card::before, .trait-card::after { position: absolute; top: 50%; width: 8px; height: 11px; background: #08663f; content: ""; transform: translateY(-50%); }
+.trait-card::before { left: -1px; border-radius: 0 8px 8px 0; }
+.trait-card::after { right: -1px; border-radius: 8px 0 0 8px; }
+.trait-art { display: block; width: clamp(44px, 13.4vw, 60px); max-width: 96%; height: auto; }
 .trait-choices { display: flex; align-items: center; justify-content: center; gap: clamp(9px, 3vw, 17px); }
 .trait-choices .mark {
   position: relative;
   display: inline-block;
   min-width: 23px;
   text-align: center;
-  color: #e0efe1;
+  color: #fff3df;
   font-size: clamp(15px, 3.8vw, 17px);
   font-weight: 400;
   line-height: 23px;
 }
-.trait-choices .is-circled { background: #bd2437; color: #fff; border-radius: 50%; }
-.trait-choices .is-circled::after { content: ""; position: absolute; inset: 0; border: 1px solid #f5ddbb; border-radius: 50%; }
+.trait-choices .is-circled { background: #fff0d2; color: #8c1c2d; border-radius: 50%; font-weight: 700; }
 .summary-block { padding: 12px clamp(11px, 4.2vw, 22px) 15px; border: 1px solid #ffd99f; border-radius: 7px; background: #b51e32; }
-.summary-block h3 { display: flex; align-items: center; gap: 7px; padding-bottom: 7px; border-bottom: 1px solid #e98e91; }
-.summary-block h3::before { content: "✦"; color: #ffe2a5; font-size: 12px; }
+.summary-block h3 { padding-bottom: 7px; border-bottom: 1px solid #e98e91; }
 .report-summary { margin-top: 8px; color: #fff5ee; font-size: clamp(17px, 4.2vw, 19px); line-height: 1.72; white-space: pre-line; }
-.report-footer { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--advent-mint); font-size: 13px; line-height: 1.3; }
+.report-footer { display: flex; align-items: center; justify-content: center; gap: 5px; color: var(--advent-mint); font-size: 15px; line-height: 1.3; }
 .report-footer .pixel { width: 17px; height: 17px; }
 #result .actions { gap: 8px; }
-#result .actions .button { border-color: #94ad9c; color: #164a35; background: #fff; }
+#result .actions .button { border-color: #94ad9c; color: #164a35; background: #fff; font-size: 19px; }
 #result .actions .button:hover { background: #edf5ef; }
 #result .actions .primary { border-color: #087144; background: #087144; color: #fff; }
 #result .actions .primary:hover { background: #0c5a39; }
@@ -247,8 +241,20 @@ dialog { width: min(94vw, 515px); max-height: 90dvh; padding: 0; margin: auto; b
 dialog::backdrop { background: #43273799; }
 .dialog-inner { padding: 10px; }
 .dialog-close { background: var(--paper); border: 1px solid var(--line); padding: 2px 10px; }
-.save-image { display: block; width: auto; max-width: 100%; max-height: 57dvh; object-fit: contain; margin: 8px auto 0; border: 1px solid var(--soft-line); -webkit-touch-callout: default; }
+.save-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 57dvh; object-fit: contain; margin: 8px auto 0; border: 1px solid var(--soft-line); -webkit-touch-callout: none; user-select: none; touch-action: pan-y; }
 .guide { text-align: center; font-size: 12px; margin: 7px 0 10px; }
+.image-save-menu {
+  position: fixed;
+  z-index: 2;
+  max-width: calc(100vw - 16px);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fffefa;
+  box-shadow: 0 3px 12px #213b3030;
+}
+.image-save-menu button { display: block; min-height: 35px; padding: 4px 10px; border: 0; background: transparent; color: #164a35; text-align: left; font-size: 15px; }
+.image-save-menu button:hover { background: #edf5ef; }
 @media (prefers-reduced-motion: reduce) {
   .loading-line::after { animation: none; width: 100%; }
   .snow-layer.falling i { animation: none; }
@@ -273,7 +279,7 @@ dialog::backdrop { background: #43273799; }
     <div class="sheet">
       <div class="form-bar"><span>연말 성격 시험지</span><span data-year>2026</span></div>
       <div class="cover-inner">
-        <h1 class="cover-title" id="cover-title" tabindex="-1" aria-label="테스트잇 성격 연말정산 테스트"><span>테스트잇</span> <strong>성격 연말정산<br>테스트</strong></h1>
+        <h1 class="cover-title" id="cover-title" tabindex="-1" aria-label="테스트잇 2026년 연말정산 성격 테스트"><span>테스트잇</span> <strong>2026년 연말정산<br>성격 테스트</strong></h1>
         <p class="cover-copy">올해 나는 어떤 사람이었을까?</p>
         <div class="cover-art" aria-hidden="true">
           <canvas class="pixel flake" data-pixel="flake" width="96" height="96" aria-hidden="true"></canvas>
@@ -289,7 +295,7 @@ dialog::backdrop { background: #43273799; }
   </section>
   <section id="quiz" hidden>
     <div class="sheet">
-      <div class="form-bar"><span>테스트잇 성격 연말정산 테스트</span><canvas class="pixel tiny" data-pixel="candy" width="96" height="96" aria-hidden="true"></canvas></div>
+      <div class="form-bar"><span>테스트잇 2026년 연말정산 성격 테스트</span><canvas class="pixel tiny" data-pixel="candy" width="96" height="96" aria-hidden="true"></canvas></div>
       <div class="quiz-inner">
         <div class="progress-label"><label for="progress">답변 진행</label><span id="progress-text"></span></div>
         <div class="progress-track" id="progress-track">
@@ -323,15 +329,17 @@ dialog::backdrop { background: #43273799; }
     <article class="holiday-report" id="report" aria-labelledby="result-title">
       <div class="report-heading">
         <canvas class="report-lights" id="report-lights" width="450" height="49" aria-hidden="true"></canvas>
-        <h2 id="result-title" tabindex="-1">테스트잇 성격 연말정산 테스트</h2>
+        <div class="report-title-frame">
+          <h2 id="result-title" tabindex="-1">테스트잇 2026년 연말정산 성격 테스트</h2>
+        </div>
       </div>
       <div class="report-inner">
         <section class="report-block traits-block" aria-labelledby="traits-title">
-          <h3 id="traits-title">올해 나의 성격</h3>
+          <h3 id="traits-title"><canvas class="pixel" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas>올해 나의 성격</h3>
           <ul class="traits" id="traits" role="list"></ul>
         </section>
         <section class="report-block summary-block" aria-labelledby="summary-title">
-          <h3 id="summary-title">올해 성격정산</h3>
+          <h3 id="summary-title"><canvas class="pixel" data-pixel="star" width="96" height="96" aria-hidden="true"></canvas>올해 성격 정산</h3>
           <p class="report-summary" id="summary"></p>
         </section>
         <div class="report-footer">
@@ -368,10 +376,13 @@ dialog::backdrop { background: #43273799; }
 <dialog id="save-dialog" aria-labelledby="save-title">
   <div class="form-bar"><h2 id="save-title" style="font-size:inherit">결과 이미지</h2><button class="dialog-close" id="close-save" type="button">닫기</button></div>
   <div class="dialog-inner">
-    <img class="save-image" id="save-preview" alt="성격 연말정산 결과 보고서">
-    <p class="guide">이미지를 꾹 누르거나 우클릭해서 저장할 수 있어요.</p>
+    <canvas class="save-image" id="save-preview" role="img" aria-label="테스트잇 2026년 연말정산 성격 테스트 결과"></canvas>
+    <p class="guide">휴대폰에서는 이미지를 꾹 눌렀다 떼고, PC에서는 우클릭 메뉴에서 PNG로 저장할 수 있어요.</p>
     <a class="button primary" id="download" download="test441-result.png">PNG 다운로드</a>
     <button class="button" id="share-image" type="button" style="width:100%;margin-top:8px" hidden>이미지 공유하기</button>
+  </div>
+  <div class="image-save-menu" id="image-save-menu" hidden>
+    <button type="button" id="context-download">이미지를 PNG로 저장</button>
   </div>
 </dialog>
 <script>
@@ -492,6 +503,9 @@ const byId = (id) => document.getElementById(id);
 const screens = ["cover", "quiz", "loading", "result"];
 const selections = Array(questions.length).fill(null);
 const saveDialog = byId("save-dialog");
+const savePreview = byId("save-preview");
+const downloadLink = byId("download");
+const imageSaveMenu = byId("image-save-menu");
 let currentQuestion = 0;
 let ignoreClickUntil = 0;
 let imageUrl = "";
@@ -499,6 +513,7 @@ let imageFile = null;
 let exportWidth = 0;
 let preparingImage = false;
 let resultVersion = 0;
+let previewPress = null;
 
 for (const yearLabel of document.querySelectorAll("[data-year]")) {
   yearLabel.textContent = YEAR;
@@ -773,7 +788,6 @@ function openScreen(screen, heading) {
   for (const id of screens) {
     byId(id).hidden = id !== screen;
   }
-  window.scrollTo(0, 0);
   byId(heading).focus({ preventScroll: true });
 }
 
@@ -856,8 +870,8 @@ function resetImage() {
   imageUrl = "";
   imageFile = null;
   exportWidth = 0;
-  byId("save-preview").removeAttribute("src");
-  byId("download").removeAttribute("href");
+  savePreview.width = savePreview.height = 1;
+  downloadLink.removeAttribute("href");
   byId("share-image").hidden = true;
 }
 
@@ -909,6 +923,7 @@ async function prepareResultImage() {
   const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
   if (!blob || blob.type !== "image/png") throw new Error("PNG export failed");
 
+  // Give the verified PNG a filename before routing any save or share action to it.
   const signature = new Uint8Array(await blob.slice(0, 8).arrayBuffer());
   const pngHeader = [137, 80, 78, 71, 13, 10, 26, 10];
   if (!pngHeader.every((byte, index) => byte === signature[index])) {
@@ -916,12 +931,16 @@ async function prepareResultImage() {
   }
 
   if (version !== resultVersion) return;
+  const previewContext = savePreview.getContext("2d");
+  if (!previewContext) throw new Error("Image preview unavailable");
   resetImage();
+  savePreview.width = canvas.width;
+  savePreview.height = canvas.height;
+  previewContext.drawImage(canvas, 0, 0);
   imageFile = new File([blob], PNG_NAME, { type: "image/png" });
   imageUrl = URL.createObjectURL(imageFile);
   exportWidth = width;
-  byId("save-preview").src = imageUrl;
-  byId("download").href = imageUrl;
+  downloadLink.href = imageUrl;
   byId("share-image").hidden = !navigator.canShare?.({ files: [imageFile] });
 }
 
@@ -946,12 +965,54 @@ byId("save").addEventListener("click", async () => {
   }
 });
 byId("close-save").addEventListener("click", () => saveDialog.close());
-saveDialog.addEventListener("close", () => byId("save").focus());
+saveDialog.addEventListener("close", () => {
+  previewPress = null;
+  imageSaveMenu.hidden = true;
+  byId("save").focus({ preventScroll: true });
+});
+saveDialog.addEventListener("pointerdown", (event) => {
+  if (!imageSaveMenu.contains(event.target)) imageSaveMenu.hidden = true;
+});
+saveDialog.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || imageSaveMenu.hidden) return;
+  event.preventDefault();
+  imageSaveMenu.hidden = true;
+  downloadLink.focus({ preventScroll: true });
+});
+savePreview.addEventListener("pointerdown", (event) => {
+  if (!imageUrl || !event.isPrimary || event.pointerType === "mouse") return;
+  previewPress = { id: event.pointerId, time: performance.now(), x: event.clientX, y: event.clientY };
+});
+savePreview.addEventListener("pointermove", (event) => {
+  if (previewPress?.id !== event.pointerId) return;
+  if (Math.hypot(event.clientX - previewPress.x, event.clientY - previewPress.y) > 12) previewPress = null;
+});
+savePreview.addEventListener("pointercancel", (event) => {
+  if (previewPress?.id === event.pointerId) previewPress = null;
+});
+savePreview.addEventListener("pointerup", (event) => {
+  if (previewPress?.id !== event.pointerId) return;
+  const held = performance.now() - previewPress.time;
+  previewPress = null;
+  if (held >= 500 && imageUrl) downloadLink.click();
+});
+savePreview.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+  if (!imageUrl || previewPress || event.pointerType === "touch" || event.pointerType === "pen" || event.sourceCapabilities?.firesTouchEvents) return;
+  imageSaveMenu.hidden = false;
+  imageSaveMenu.style.left = Math.max(8, Math.min(event.clientX, window.innerWidth - imageSaveMenu.offsetWidth - 8)) + "px";
+  imageSaveMenu.style.top = Math.max(8, Math.min(event.clientY, window.innerHeight - imageSaveMenu.offsetHeight - 8)) + "px";
+  byId("context-download").focus({ preventScroll: true });
+});
+byId("context-download").addEventListener("click", () => {
+  imageSaveMenu.hidden = true;
+  if (imageUrl) downloadLink.click();
+});
 byId("share-image").addEventListener("click", async () => {
   try {
     await navigator.share({ files: [imageFile] });
   } catch (error) {
-    if (error.name !== "AbortError") byId("download").focus();
+    if (error.name !== "AbortError") downloadLink.focus({ preventScroll: true });
   }
 });
 byId("share").addEventListener("click", async () => {

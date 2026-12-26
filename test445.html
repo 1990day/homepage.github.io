@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>테스트잇 신년 사주 빙고판 테스트</title>
+<title>테스트잇 2027 신년 사주 빙고판 테스트</title>
 <meta name="description" content="내 사주 성격 빙고판과 2027년 신년운세 빙고판을 확인해 보세요.">
 <meta name="theme-color" content="#f9f6ef">
 <meta property="og:type" content="website">
-<meta property="og:title" content="테스트잇 신년 사주 빙고판 테스트">
+<meta property="og:title" content="테스트잇 2027 신년 사주 빙고판 테스트">
 <meta property="og:description" content="내 사주 성격과 2027년 신년운세 빙고판을 확인해 보세요.">
 <meta property="og:url" content="https://test-it.co.kr/test445">
 <meta property="og:image" content="https://test-it.co.kr/img_main445.png">
@@ -10444,6 +10444,47 @@ byId('restart-button').addEventListener('click', () => {
   showStage('start', 'main-title');
 });
 
+// Render the two caption bars at their exact visual center in the saved PNG.
+function centerSavedBoardHeadings(canvas, paper) {
+  const context = canvas.getContext('2d');
+  const paperRect = paper.getBoundingClientRect();
+  const scaleX = canvas.width / paperRect.width;
+  const scaleY = canvas.height / paperRect.height;
+  context.save();
+  context.setTransform(scaleX, 0, 0, scaleY, 0, 0);
+  for (const heading of paper.querySelectorAll('.board h3')) {
+    const rect = heading.getBoundingClientRect();
+    const style = getComputedStyle(heading);
+    const x = rect.left - paperRect.left;
+    const y = rect.top - paperRect.top;
+    const text = heading.textContent.trim();
+    context.save();
+    context.beginPath();
+    context.rect(x, y, rect.width, rect.height);
+    context.clip();
+    context.fillStyle = style.backgroundColor;
+    context.fillRect(x, y, rect.width, rect.height);
+    context.font = style.fontWeight + ' ' + style.fontSize + ' ' + style.fontFamily;
+    if ('letterSpacing' in context && style.letterSpacing !== 'normal') context.letterSpacing = style.letterSpacing;
+    context.fillStyle = style.color;
+    context.textAlign = 'center';
+    context.textBaseline = 'alphabetic';
+    const ink = context.measureText(text);
+    const centerX = x + rect.width / 2;
+    const centerY = y + rect.height / 2;
+    if (Number.isFinite(ink.actualBoundingBoxAscent) && Number.isFinite(ink.actualBoundingBoxDescent)) {
+      const baseline = centerY + (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+      const inkOffset = (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
+      context.fillText(text, centerX - inkOffset, baseline);
+    } else {
+      context.textBaseline = 'middle';
+      context.fillText(text, centerX, centerY);
+    }
+    context.restore();
+  }
+  context.restore();
+}
+
 saveButton.addEventListener('click', async () => {
   const revision = reportRevision;
   showMessage('action-status');
@@ -10458,6 +10499,7 @@ saveButton.addEventListener('click', async () => {
       const {width, height} = paper.getBoundingClientRect();
       const scale = Math.min(2.5, Math.sqrt(4800000 / (width * height)), 4096 / height);
       const canvas = await html2canvas(paper, {scale, backgroundColor: '#f7f3ed', logging: false});
+      centerSavedBoardHeadings(canvas, paper);
       const dataUrl = canvas.toDataURL('image/png');
       if (!dataUrl || !dataUrl.startsWith('data:image/png')) throw new Error('PNG 생성 실패');
 

@@ -186,13 +186,20 @@ main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
 .saju-pill.rose{background:#faeaf0;border-color:#d2a8b8;color:#7b3554}
 .saju-pill.mint{background:#eaf4ee;border-color:#b2cfb9;color:#345941}
 .saju-pill.lav{background:#f0ebf8;border-color:#c4b7dc;color:#523e73}
-.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.month-card{border:1px solid #a6949d;min-height:91px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:3px;background:#fff;width:100%;min-width:0}
-.month-head{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 3px;gap:2px}
-.month-card .month{font-size:15px;font-weight:300;line-height:1.2}
+.calendar-sheet{min-width:0;border:1px solid #a6949d;background:#f6f0f3;padding:5px;display:grid;gap:5px}
+.calendar-binding{display:flex;justify-content:space-around;align-items:center;height:17px;padding:0 8px}
+.calendar-binding i{display:block;width:12px;height:17px;border:1px solid #9e8391;background:#fff;border-radius:5px;box-shadow:inset 0 -4px 0 #eadde5}
+.month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.month-card{border:1px solid #a6949d;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;width:100%;min-width:0;overflow:hidden}
+.month-head{display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 5px;gap:2px;background:#f4dce5;border-bottom:1px solid #c2acb7}
+.month-card:nth-child(n+4):nth-child(-n+6) .month-head{background:#e3eee4}
+.month-card:nth-child(n+7):nth-child(-n+9) .month-head{background:#fbefd3}
+.month-card:nth-child(n+10) .month-head{background:#eae3f3}
+.month-card .month{font-size:16px;font-weight:300;line-height:1.2;white-space:nowrap}
+.month-card .month-sub{font-size:12px;color:#665762;line-height:1.2;font-weight:300;white-space:nowrap}
+.month-fortune{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px 6px;min-height:67px}
 .month-card img{width:29px;height:29px;image-rendering:pixelated;display:block}
 .month-card .month-label{font-size:clamp(13px,3.5vw,15px);line-height:1.4;color:var(--ink);font-weight:300}
-.month-card .month-sub{font-size:13px;color:#665762;line-height:1.2;font-weight:300}
 #report-details{margin-top:16px;background:var(--paper);border:1px solid #82717a;padding:13px;display:grid;gap:10px;word-break:keep-all;overflow-wrap:break-word}
 .detail-section-title{margin:0;padding:9px 5px;border:1px solid #a5959e;background:#f2dce5;text-align:center;font-size:17px;font-weight:300;line-height:1.35}
 .monthly-details{display:grid;gap:9px;min-width:0}
@@ -223,19 +230,20 @@ main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
 .report-box{border:1px solid #a5959e;background:#fff}.report-box h3{margin:0;text-align:center;background:#f2dce5;border-bottom:1px solid #a5959e;padding:7px 5px;line-height:1.35;font-size:14px}.report-box p{margin:0;padding:10px 11px;font-size:15px;line-height:1.65;letter-spacing:0}.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.detail{border:1px solid #aa9ba2;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;min-height:79px}.detail b{display:flex;align-items:center;justify-content:center;width:100%;min-height:29px;padding:5px 3px;line-height:1.4;font-size:13px;background:#f9edd1;border-bottom:1px solid #aa9ba2}.detail:nth-child(2n) b{background:#eae2f6}.detail span{display:flex;align-items:center;justify-content:center;flex:1;padding:7px 6px;font-size:14px;line-height:1.5}
 .actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:12px}.actions>.action{width:100%;flex:none}.actions .action:last-child{background:#f1e9f6}.ad-slot{margin:0 auto 18px;text-align:center;display:flex;justify-content:center;max-width:100%;overflow:hidden;min-height:150px}
 dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px;width:min(92vw,480px);max-height:90vh;overflow:auto}dialog::backdrop{background:rgba(49,40,49,.52)}.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}.dialog-top b{font-size:15px}.close{border:1px solid var(--line);background:white;font-size:18px;width:32px;height:32px;cursor:pointer}#saved-image{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#faf6f4;border:1px solid #d3c6ce;margin-bottom:10px}.dialog-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px}.dialog-actions>.action{width:100%;flex:none;font-size:13px}#share-address{width:100%;min-height:80px;border:1px solid var(--line);padding:8px}
-@media(max-width:370px){main{padding:12px 9px 20px}.header-inner{padding:12px 10px}.brand{font-size:17px}nav{gap:11px;font-size:12px}#report-paper,#report-details{padding:8px;gap:8px}.month-card{min-height:88px;padding:5px 2px 6px}.month-grid,.summary-grid,.details-grid{gap:4px}.month-meters{grid-template-columns:repeat(2,minmax(0,1fr))}.report-box p{font-size:14px}.report-title{font-size:clamp(13px,4.05vw,15px)}.cover-preview div{padding:3px}.cover-calendar{padding:9% 5% 5%}}
+@media(max-width:370px){main{padding:12px 9px 20px}.header-inner{padding:12px 10px}.brand{font-size:17px}nav{gap:11px;font-size:12px}#report-paper,#report-details{padding:8px;gap:8px}.calendar-sheet{padding:3px;gap:4px}.month-head{padding:5px 3px}.month-card .month{font-size:14px}.month-card .month-sub{font-size:11px}.month-fortune{padding:4px 2px;min-height:62px}.month-grid,.summary-grid,.details-grid{gap:4px}.month-meters{grid-template-columns:repeat(2,minmax(0,1fr))}.report-box p{font-size:14px}.report-title{font-size:clamp(13px,4.05vw,15px)}.cover-preview div{padding:3px}.cover-calendar{padding:9% 5% 5%}}
 
 /* 결과 이미지 전용: 실제 결과 페이지와 독립적인 고정 폭 요약 카드 */
 .share-paper{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:480px;max-width:none;min-width:480px;padding:12px;display:grid;gap:7px;background:#fffcf5;border:1px solid #82717a;color:#30252c;font-family:'Fillet',Galmuri11,'Malgun Gothic',sans-serif;font-weight:300;line-height:1.4;text-align:center;word-break:keep-all;overflow-wrap:break-word}
 .share-paper *{box-sizing:border-box;font-weight:300}
 .share-paper .share-title{margin:0;background:#f4d2df;border:1px solid #a6949d;padding:9px 4px;font-size:19px;line-height:1.4;letter-spacing:0;white-space:nowrap}
 .share-paper .share-headline{margin:0;background:#fff9f9;border:1px solid #a6949d;padding:10px 7px;font-size:21px;line-height:1.4;color:#813c59}
-.share-paper .share-calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
-.share-paper .share-month{min-width:0;min-height:91px;background:#fff;border:1px solid #a6949d;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.share-paper .share-month-top{display:flex;justify-content:space-between;align-items:center;width:100%;padding:0 4px;color:#30252c;font-size:14px}
-.share-paper .share-score{font-size:13px;color:#665762}
-.share-paper .share-icon{width:29px;height:29px;object-fit:contain;display:block;image-rendering:pixelated}
-.share-paper .share-month-label{font-size:15px;line-height:1.4;color:#30252c}
+.share-paper .calendar-sheet{padding:5px;gap:5px}
+.share-paper .month-grid{gap:5px}
+.share-paper .month-head{padding:6px 5px}
+.share-paper .month-card .month{font-size:16px}
+.share-paper .month-card .month-sub{font-size:12px}
+.share-paper .month-fortune{min-height:67px;padding:5px 3px 6px}
+.share-paper .month-card .month-label{font-size:15px;line-height:1.4}
 .share-paper .share-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 .share-paper .share-highlight{border:1px solid #a6949d;background:#fff;min-height:57px;padding:5px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:14px}
 .share-paper .share-highlight:nth-child(1){background:#edf5ee}
@@ -277,7 +285,7 @@ dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px
 <article id="report-paper">
 <h2 class="report-title" id="report-title" tabindex="-1">테스트잇 2027년 내 인생 미리보기 테스트</h2>
 <div class="report-intro"><small>2027년은 나에게 어떤 해가 될까?</small><strong id="annual-headline"></strong></div>
-<div class="month-grid" id="month-grid"></div>
+<div class="calendar-sheet"><div class="calendar-binding" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="month-grid" id="month-grid"></div></div>
 <div class="summary-grid" id="summary-grid"></div>
 <div class="report-box"><h3>2027년 내 인생 총평</h3><p id="annual-text"></p></div>
 <div class="details-grid" id="details-grid"></div>
@@ -10469,6 +10477,20 @@ function showMonthDetail(idx) {
   byId('monthly-details').replaceChildren(createMonthDetailPanel(months[selectedMonthIdx]));
 }
 
+function createCalendarMonth(m, usedIcons) {
+  const card = el('div', 'month-card');
+  const head = el('div', 'month-head');
+  head.append(el('span', 'month', m.label), el('span', 'month-sub', m.overallPct + '점'));
+
+  const fortune = el('div', 'month-fortune');
+  const img = el('img');
+  img.src = chooseMonthIcon(m, m.good, usedIcons);
+  img.alt = '';
+  fortune.append(img, el('span', 'month-label', m.text));
+  card.append(head, fortune);
+  return card;
+}
+
 function renderReport(a) {
   const d = reportData(a);
   currentReportData = d;
@@ -10477,23 +10499,7 @@ function renderReport(a) {
   renderSajuStrip(a);
 
   const usedMonthIcons = new Set();
-  byId('month-grid').replaceChildren(...d.months.map(m => {
-    const card = el('div', 'month-card');
-    const head = el('div', 'month-head');
-    head.append(
-      el('span', 'month', m.label),
-      el('span', 'month-sub', m.overallPct + '점')
-    );
-    const img = el('img');
-    img.src = chooseMonthIcon(m, m.good, usedMonthIcons);
-    img.alt = '';
-    card.append(
-      head,
-      img,
-      el('span', 'month-label', m.text)
-    );
-    return card;
-  }));
+  byId('month-grid').replaceChildren(...d.months.map(m => createCalendarMonth(m, usedMonthIcons)));
 
   showMonthDetail(0);
 
@@ -10525,18 +10531,14 @@ function buildSharePaper(d) {
     el('h2', 'share-title', '테스트잇 2027년 내 인생 미리보기 테스트'),
     el('p', 'share-headline', d.headline)
   );
-  const calendar = el('div', 'share-calendar');
+  const calendar = el('div', 'calendar-sheet');
+  const binding = el('div', 'calendar-binding');
+  binding.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 4; i++) binding.append(el('i'));
+  const grid = el('div', 'month-grid');
   const usedIcons = new Set();
-  for (const m of d.months) {
-    const card = el('div', 'share-month');
-    const top = el('div', 'share-month-top');
-    top.append(el('span', '', m.label), el('span', 'share-score', m.overallPct + '점'));
-    const icon = el('img', 'share-icon');
-    icon.src = chooseMonthIcon(m, m.good, usedIcons);
-    icon.alt = '';
-    card.append(top, icon, el('span', 'share-month-label', m.text));
-    calendar.append(card);
-  }
+  grid.append(...d.months.map(m => createCalendarMonth(m, usedIcons)));
+  calendar.append(binding, grid);
   const highlights = el('div', 'share-highlights');
   for (const [label, month] of [
     ['최고의 행운이 찾아올 달', d.best.label],

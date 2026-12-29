@@ -192,11 +192,20 @@ main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
 .month-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .month-card{border:1px solid #a6949d;display:flex;flex-direction:column;align-items:stretch;text-align:center;background:#fff;width:100%;min-width:0;overflow:hidden}
 .month-head{display:flex;align-items:center;justify-content:space-between;width:100%;padding:6px 5px;gap:2px;background:#f4dce5;border-bottom:1px solid #c2acb7}
-.month-card:nth-child(n+4):nth-child(-n+6) .month-head{background:#e3eee4}
-.month-card:nth-child(n+7):nth-child(-n+9) .month-head{background:#fbefd3}
-.month-card:nth-child(n+10) .month-head{background:#eae3f3}
+.month-card:nth-child(1) .month-head{background:#F0A9C1}
+.month-card:nth-child(2) .month-head{background:#F6D16F}
+.month-card:nth-child(3) .month-head{background:#A5C9EA}
+.month-card:nth-child(4) .month-head{background:#A6CE9E}
+.month-card:nth-child(5) .month-head{background:#F4B29B}
+.month-card:nth-child(6) .month-head{background:#C7B1E5}
+.month-card:nth-child(7) .month-head{background:#91CEC9}
+.month-card:nth-child(8) .month-head{background:#F6C595}
+.month-card:nth-child(9) .month-head{background:#E5A4C9}
+.month-card:nth-child(10) .month-head{background:#CEDD91}
+.month-card:nth-child(11) .month-head{background:#A5B7DE}
+.month-card:nth-child(12) .month-head{background:#B5DCC5}
 .month-card .month{font-size:16px;font-weight:300;line-height:1.2;white-space:nowrap}
-.month-card .month-sub{font-size:12px;color:#665762;line-height:1.2;font-weight:300;white-space:nowrap}
+.month-card .month-sub{font-size:12px;color:#382e36;line-height:1.2;font-weight:300;white-space:nowrap}
 .month-fortune{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:5px 3px 6px;min-height:67px}
 .month-card img{width:29px;height:29px;image-rendering:pixelated;display:block}
 .month-card .month-label{font-size:clamp(13px,3.5vw,15px);line-height:1.4;color:var(--ink);font-weight:300}
@@ -259,6 +268,57 @@ dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px
 .share-paper .share-details .detail b{font-size:14px;font-weight:300}
 .share-paper .share-details .detail span{font-size:15px;line-height:1.45;font-weight:300}
 
+
+/* 결과 전체 팔레트: 달력과 동일한 색상 계열, 설명 본문은 흰색 유지 */
+#result #report-paper,.share-paper{background:#fffaf1}
+#result #report-details{background:#fffaf1}
+#result .report-title,.share-paper .share-title{background:#F0A9C1;color:#382e36}
+#result .report-intro,.share-paper .share-headline{background:#FFF0CB}
+#result .report-intro strong,.share-paper .share-headline{color:#684432}
+#result .calendar-sheet,.share-paper .calendar-sheet{background:#F5E9ED}
+#result .summary-card:nth-child(1),.share-paper .share-highlight:nth-child(1){background:#B5DCC5}
+#result .summary-card:nth-child(2),.share-paper .share-highlight:nth-child(2){background:#C7B1E5}
+#result .summary-card:nth-child(3),.share-paper .share-highlight:nth-child(3){background:#F6D16F}
+#result .summary-card:nth-child(4),.share-paper .share-highlight:nth-child(4){background:#F0A9C1}
+#result .summary-card strong,.share-paper .share-highlight-month{color:#382e36}
+#result .report-box h3,.share-paper .share-summary h3{background:#A5C9EA;color:#382e36}
+#result .report-box,.share-paper .share-summary{background:#fff}
+#result .detail b,.share-paper .share-details .detail b{color:#382e36}
+#result .detail:nth-child(1) b,.share-paper .share-details .detail:nth-child(1) b{background:#F4B29B}
+#result .detail:nth-child(2) b,.share-paper .share-details .detail:nth-child(2) b{background:#91CEC9}
+#result .detail:nth-child(3) b,.share-paper .share-details .detail:nth-child(3) b{background:#C7B1E5}
+#result .detail:nth-child(4) b,.share-paper .share-details .detail:nth-child(4) b{background:#F6D16F}
+#result .detail:nth-child(5) b,.share-paper .share-details .detail:nth-child(5) b{background:#A6CE9E}
+#result .detail:nth-child(6) b,.share-paper .share-details .detail:nth-child(6) b{background:#E5A4C9}
+#result .detail:nth-child(7) b,.share-paper .share-details .detail:nth-child(7) b{background:#F6C595}
+#result .detail:nth-child(8) b,.share-paper .share-details .detail:nth-child(8) b{background:#A5B7DE}
+#result #report-details .detail-section-title{background:#91CEC9;color:#382e36}
+#result #report-details .detail-section-title:nth-of-type(2){background:#A5C9EA}
+#result .saju-pillar:nth-child(1){background:#FCE1E9}
+#result .saju-pillar:nth-child(2){background:#FFF0C7}
+#result .saju-pillar:nth-child(3){background:#D9ECE1}
+#result .saju-pillar:nth-child(4){background:#E3DCF3}
+#result .saju-pillar small,#result .saju-pillar span{color:#51434b}
+#result .saju-pill{background:#FFF0C7;color:#51434b}
+#result .saju-pill.rose{background:#F4BDD0;color:#573143}
+#result .saju-pill.mint{background:#B5DCC5;color:#315442}
+#result .saju-pill.lav{background:#D4C3EC;color:#48345f}
+#result .month-detail-head{background:#A5C9EA}
+#result .month-detail-title strong{color:#382e36}
+#result .month-tag.pos{background:#C8E3CA}
+#result .month-tag.neg{background:#E0D1F1}
+#result .month-tag.key{background:#F9DC85}
+#result .month-meter:nth-child(1){background:#FFF0C7}
+#result .month-meter:nth-child(2){background:#FCE1E9}
+#result .month-meter:nth-child(3){background:#DCECF8}
+#result .month-meter:nth-child(4){background:#D9ECE1}
+#result .month-meter b{color:#382e36}
+#result .month-detail-tip{background:#FBE2C6;border-left-color:#D49464}
+#result .actions>.action{color:#382e36}
+#result .actions>.action:nth-child(1){background:#F0A9C1}
+#result .actions>.action:nth-child(2){background:#A5C9EA}
+#result .actions>.action:nth-child(3){background:#B5DCC5}
+#result .actions>.action:nth-child(4){background:#C7B1E5}
 </style>
 </head>
 <body>

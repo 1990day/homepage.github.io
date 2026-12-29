@@ -139,19 +139,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 }
 :root{--ink:#30252c;--line:#85767d;--paper:#fffcf5;--pink:#f4d2df;--mint:#dcebe1;--lav:#e7dff2;--yellow:#f9ebc8;--rose:#8d3e60;font-family:'Fillet',Galmuri11,'Malgun Gothic',sans-serif;font-synthesis:none;font-weight:300;color:var(--ink);background:white;font-size:15px}
 *{box-sizing:border-box}h1,h2,h3,h4,strong,b,legend{font-weight:300}body{margin:0}button,select,input,textarea{font:inherit;color:inherit}button,a,select,label{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}a{color:inherit;text-decoration:none}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #aa658b;outline-offset:2px}[hidden]{display:none!important}
-.site-header{border-bottom:1px solid #e2dce0;background:#fff}.header-inner{max-width:600px;padding:14px 14px 13px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-size:19px;font-weight:300;white-space:nowrap}nav{display:flex;gap:17px;font-size:13px;white-space:nowrap}
+.site-header{border-bottom:1px solid #e2dce0;background:#fff}.header-inner{max-width:600px;padding:14px 14px 13px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:19px;font-weight:300}.brand{font-size:inherit;font-weight:inherit;white-space:nowrap}nav{display:flex;gap:17px;font-size:inherit;font-weight:inherit;white-space:nowrap}
 main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
-.main-image{display:block;width:100%;height:auto;border:0}.cover-art{position:relative;aspect-ratio:1;background:#f5e9e9;border:1px solid #9d8795;padding:7%;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.cover-art:before{content:"";position:absolute;inset:12px;border:1px dashed #c7a8b8;pointer-events:none}
-.cover-calendar{position:relative;width:93%;height:92%;background:var(--paper);border:1px solid #806c77;box-shadow:5px 5px 0 #d6b9c7;padding:9% 6% 6%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
-.rings{position:absolute;display:flex;justify-content:space-around;top:-13px;width:87%;left:6.5%;height:24px}.rings i{display:block;background:#fff9e9;width:10px;height:24px;border:1px solid #806c77;border-radius:5px}
-.cover-brand{font-weight:300;font-size:clamp(13px,3vw,19px);color:var(--rose);letter-spacing:.07em}
-.cover-year{font-size:clamp(45px,12vw,81px);line-height:1.08;color:#9a5677;font-weight:300;letter-spacing:.02em}
-.cover-art h1{font-size:clamp(19px,4.6vw,31px);line-height:1.28;margin:0;word-break:keep-all}
-.cover-preview{display:grid;width:100%;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
-.cover-preview div{display:flex;align-items:center;justify-content:space-between;gap:1px;min-height:27px;padding:4px 5px;border:1px solid #a9969e;font-size:clamp(9px,2.5vw,13px);background:var(--pink)}
-.cover-preview div:nth-child(4n+2){background:var(--yellow)}.cover-preview div:nth-child(4n+3){background:var(--mint)}.cover-preview div:nth-child(4n){background:var(--lav)}
-.cover-preview b{font-weight:300;color:#9f5179}.cover-note{font-size:clamp(10px,2.8vw,14px);margin:3px 0 0;color:#76596a}
+.main-image{display:block;width:100%;height:auto;border:0}
 .action{display:flex;align-items:center;justify-content:center;width:100%;min-height:49px;border:1px solid #91808b;border-radius:0;background:white;text-align:center;padding:10px;line-height:1.35;font-weight:300;font-size:15px;margin:0}.action.primary{background:#efc9d8;color:#624052}.action:active{transform:translateY(1px)}#start-button,#view-report-button{margin-top:12px}
 .sheet{border:1px solid var(--line);background:var(--paper)}.sheet-title{margin:0;padding:14px 8px;background:var(--pink);border-bottom:1px solid var(--line);text-align:center;font-size:clamp(17px,4.4vw,22px);font-weight:300;line-height:1.35}
 .form-body{padding:20px 17px;display:grid;gap:20px}fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;margin-bottom:9px;font-weight:300;font-size:17px}.choice-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.choice-row.two{grid-template-columns:repeat(2,minmax(0,1fr))}.choice-row label{position:relative;cursor:pointer}.choice-row input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0}.choice-row span{display:block;text-align:center;border:1px solid #9c8993;padding:13px 3px;background:white;font-size:16px}.choice-row input:checked+span{background:var(--pink);border-color:#8e5273}.choice-row input:focus-visible+span{outline:2px solid #aa658b;outline-offset:2px}.date-row{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:6px}select{height:48px;background:white;border:1px solid #9c8993;border-radius:0;padding:6px;width:100%;min-width:0;font-size:18px;letter-spacing:.65px;font-variant-numeric:tabular-nums}#birth-form select option{font-family:Fillet,Galmuri11,'Malgun Gothic',sans-serif;font-weight:300;font-size:18px;letter-spacing:.65px;font-variant-numeric:tabular-nums}.hint,.error,.status{font-size:12px;line-height:1.55;margin:8px 0 0;color:#78636e;word-break:keep-all}.error{color:#a23155}.status{text-align:center;color:#8b4668}#details .hint,#details .error{font-size:14px;color:var(--ink)}#details .error{color:#a23155}#details #view-report-button{font-size:17px}
@@ -213,10 +203,10 @@ main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
 .detail-section-title{margin:0;padding:9px 5px;border:1px solid #a5959e;background:#f2dce5;text-align:center;font-size:17px;font-weight:300;line-height:1.35}
 .monthly-details{display:grid;gap:9px;min-width:0}
 .month-detail{border:1px solid #9c8290;background:#fff;display:grid}
-.month-detail-head{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;background:#f6e3eb;border-bottom:1px solid #a5959e;flex-wrap:wrap}
-.month-detail-title{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--ink)}
+.month-detail-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:7px 9px;background:#f6e3eb;border-bottom:1px solid #a5959e}
+.month-detail-title{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;gap:6px;font-size:14px;color:var(--ink)}
 .month-detail-title strong{color:var(--rose);font-size:16px}
-.month-detail-nav{display:flex;align-items:center;gap:4px}
+.month-detail-nav{display:flex;align-items:center;justify-content:center;gap:4px}
 .month-nav-btn{border:1px solid #9d8592;background:#fff;padding:4px 8px;font-size:13px;line-height:1.4;min-height:30px}
 .month-nav-btn:hover{background:#fff3f8}
 .month-detail-body{padding:10px 11px;display:grid;gap:8px}
@@ -239,7 +229,7 @@ main{max-width:600px;margin:0 auto;padding:18px 14px 24px}
 .report-box{border:1px solid #a5959e;background:#fff}.report-box h3{margin:0;text-align:center;background:#f2dce5;border-bottom:1px solid #a5959e;padding:7px 5px;line-height:1.35;font-size:14px}.report-box p{margin:0;padding:10px 11px;font-size:15px;line-height:1.65;letter-spacing:0}.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.detail{border:1px solid #aa9ba2;display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;min-height:79px}.detail b{display:flex;align-items:center;justify-content:center;width:100%;min-height:29px;padding:5px 3px;line-height:1.4;font-size:13px;background:#f9edd1;border-bottom:1px solid #aa9ba2}.detail:nth-child(2n) b{background:#eae2f6}.detail span{display:flex;align-items:center;justify-content:center;flex:1;padding:7px 6px;font-size:14px;line-height:1.5}
 .actions{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin-top:12px}.actions>.action{width:100%;flex:none}.actions .action:last-child{background:#f1e9f6}.ad-slot{margin:0 auto 18px;text-align:center;display:flex;justify-content:center;max-width:100%;overflow:hidden;min-height:150px}
 dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px;width:min(92vw,480px);max-height:90vh;overflow:auto}dialog::backdrop{background:rgba(49,40,49,.52)}.dialog-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}.dialog-top b{font-size:15px}.close{border:1px solid var(--line);background:white;font-size:18px;width:32px;height:32px;cursor:pointer}#saved-image{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#faf6f4;border:1px solid #d3c6ce;margin-bottom:10px}.dialog-actions{display:flex;flex-direction:column;align-items:stretch;gap:7px}.dialog-actions>.action{width:100%;flex:none;font-size:13px}#share-address{width:100%;min-height:80px;border:1px solid var(--line);padding:8px}
-@media(max-width:370px){main{padding:12px 9px 20px}.header-inner{padding:12px 10px}.brand{font-size:17px}nav{gap:11px;font-size:12px}#report-paper,#report-details{padding:8px;gap:8px}.calendar-sheet{padding:3px;gap:4px}.month-head{padding:5px 3px}.month-card .month{font-size:14px}.month-card .month-sub{font-size:11px}.month-fortune{padding:4px 2px;min-height:62px}.month-grid,.summary-grid,.details-grid{gap:4px}.month-meters{grid-template-columns:repeat(2,minmax(0,1fr))}.report-box p{font-size:14px}.report-title{font-size:clamp(13px,4.05vw,15px)}.cover-preview div{padding:3px}.cover-calendar{padding:9% 5% 5%}}
+@media(max-width:370px){main{padding:12px 9px 20px}.header-inner{padding:12px 10px;font-size:17px}nav{gap:11px}#report-paper,#report-details{padding:8px;gap:8px}.calendar-sheet{padding:3px;gap:4px}.month-head{padding:5px 3px}.month-card .month{font-size:14px}.month-card .month-sub{font-size:11px}.month-fortune{padding:4px 2px;min-height:62px}.month-grid,.summary-grid,.details-grid{gap:4px}.month-meters{grid-template-columns:repeat(2,minmax(0,1fr))}.report-box p{font-size:14px}.report-title{font-size:clamp(13px,4.05vw,15px)}}
 
 /* 결과 이미지 전용: 실제 결과 페이지와 독립적인 고정 폭 요약 카드 */
 .share-paper{position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;box-sizing:border-box;width:480px;max-width:none;min-width:480px;padding:12px;display:grid;gap:7px;background:#fffcf5;border:1px solid #82717a;color:#30252c;font-family:'Fillet',Galmuri11,'Malgun Gothic',sans-serif;font-weight:300;line-height:1.4;text-align:center;word-break:keep-all;overflow-wrap:break-word}
@@ -293,7 +283,7 @@ dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px
 #result .detail:nth-child(7) b,.share-paper .share-details .detail:nth-child(7) b{background:#F6C595}
 #result .detail:nth-child(8) b,.share-paper .share-details .detail:nth-child(8) b{background:#A5B7DE}
 #result #report-details .detail-section-title{background:#91CEC9;color:#382e36}
-#result #report-details .detail-section-title:nth-of-type(2){background:#A5C9EA}
+#result #report-details .detail-section-title:nth-of-type(2){background:#F0A9C1}
 #result .saju-pillar:nth-child(1){background:#FCE1E9}
 #result .saju-pillar:nth-child(2){background:#FFF0C7}
 #result .saju-pillar:nth-child(3){background:#D9ECE1}
@@ -325,11 +315,7 @@ dialog{border:1px solid #9d8995;background:#fffdf8;color:var(--ink);padding:13px
 <header class="site-header"><div class="header-inner"><a class="brand" href="https://test-it.co.kr/">테스트잇</a><nav aria-label="카테고리"><a href="https://test-it.co.kr/test.html">성격</a><a href="https://test-it.co.kr/face.html">얼굴</a><a href="https://test-it.co.kr/etc.html">그외</a><a href="https://test-it.co.kr/saju.html">사주</a></nav></div></header>
 <main>
 <section id="start">
-<div class="cover-art" id="cover-art" role="img" aria-label="테스트잇 2027년 내 인생 미리보기 테스트">
- <div class="cover-calendar"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
- <div class="cover-brand">✦ 테스트잇 ✦</div><div class="cover-year">2027</div><h1 id="main-title" tabindex="-1">내 인생 미리보기<br>테스트</h1>
- <div class="cover-preview" aria-hidden="true"></div><p class="cover-note">새해에는 어떤 일이 찾아올까?</p></div>
-</div>
+<img class="main-image" src="img_main446.png" alt="테스트잇 2027년 내 인생 미리보기 테스트">
 <button class="action primary" id="start-button" type="button">테스트 시작하기</button>
 </section>
 <section id="details" hidden><div class="sheet"><h2 class="sheet-title" id="form-title" tabindex="-1">2027년 내 인생 미리보기</h2>
@@ -10622,12 +10608,6 @@ function showMessage(id, message = '') {
   const n = byId(id);
   n.textContent = message;
   n.hidden = !message;
-}
-const cover = document.querySelector('.cover-preview');
-for (let i = 1; i <= 12; i++) {
-  const n = el('div');
-  n.append(el('span', '', i + '월'), el('b', '', ['♥', '✦', '●', '★'][i % 4]));
-  cover.append(n);
 }
 setOptions(yearSelect, '연도 선택', range(1900, Math.min(today.year, 2027)).reverse().map(y => [y, y + '년']));
 setOptions(hourSelect, '시간 선택', [['unknown', '모름'], ...HOUR_SLOTS.map((s, i) => [i, toClock(s.start) + '~' + toClock(s.end) + ' ' + s.label])]);

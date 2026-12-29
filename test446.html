@@ -10610,15 +10610,7 @@ function buildSharePaper(d) {
     card.append(el('span', '', label), el('span', 'share-highlight-month', month));
     highlights.append(card);
   }
-  const summary = el('div', 'share-summary');
-  summary.append(el('h3', '', '2027년 내 인생 총평'), el('p', '', d.summary));
-  const details = el('div', 'details-grid share-details');
-  for (const [label, value] of d.details) {
-    const card = el('div', 'detail');
-    card.append(el('b', '', label), el('span', '', value));
-    details.append(card);
-  }
-  paper.append(calendar, highlights, summary, details);
+  paper.append(calendar, highlights);
   return paper;
 }
 
